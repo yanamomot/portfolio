@@ -1,0 +1,58 @@
+export const STEP = {
+  FOUNDATION: 1,
+  BORDER: 2,
+  CUT_AND_SEW: 3,
+  SUPERVISOR: 4,
+  FOAM: 5,
+  SPRING: 6,
+  CLOSER: 7,
+  FLATPACK: 9,
+  ROLLPACK: 10,
+  PICKING: 11,
+  SHIPPING: 12,
+} as const;
+
+export const MAX_STEP = 12;
+
+export type WorkflowCode =
+  | 'W00' | 'W1' | 'W2' | 'W3' | 'W4' | 'W5' | 'W6'
+  | 'W7' | 'W8' | 'W9' | 'W10' | 'W11' | 'W12' | 'W13';
+
+const { FOUNDATION, BORDER, CUT_AND_SEW, SUPERVISOR, FOAM, SPRING, CLOSER, FLATPACK, ROLLPACK, PICKING, SHIPPING } = STEP;
+
+/** Steps of every active workflow; mirrors frontend e2e/helpers/steps.ts WORKFLOW_STEPS. */
+export const WORKFLOWS: Record<WorkflowCode, readonly number[]> = {
+  W00: [PICKING, SHIPPING],
+  W1: [FOUNDATION, FLATPACK, PICKING, SHIPPING],
+  W2: [BORDER, SUPERVISOR, SPRING, CLOSER, ROLLPACK, PICKING, SHIPPING],
+  W3: [BORDER, SUPERVISOR, SPRING, CLOSER, FLATPACK, PICKING, SHIPPING],
+  W4: [BORDER, SUPERVISOR, FOAM, CLOSER, FLATPACK, PICKING, SHIPPING],
+  W5: [BORDER, SUPERVISOR, FOAM, CLOSER, ROLLPACK, PICKING, SHIPPING],
+  W6: [CUT_AND_SEW, SUPERVISOR, SPRING, CLOSER, FLATPACK, PICKING, SHIPPING],
+  W7: [CUT_AND_SEW, SUPERVISOR, SPRING, CLOSER, ROLLPACK, PICKING, SHIPPING],
+  W8: [CUT_AND_SEW, SUPERVISOR, FOAM, CLOSER, ROLLPACK, PICKING, SHIPPING],
+  W9: [CUT_AND_SEW, SUPERVISOR, FOAM, CLOSER, FLATPACK, PICKING, SHIPPING],
+  W10: [BORDER, SUPERVISOR, FOAM, SPRING, CLOSER, ROLLPACK, PICKING, SHIPPING],
+  W11: [BORDER, SUPERVISOR, FOAM, SPRING, CLOSER, FLATPACK, PICKING, SHIPPING],
+  W12: [CUT_AND_SEW, SUPERVISOR, FOAM, FLATPACK, PICKING, SHIPPING],
+  W13: [CUT_AND_SEW, SUPERVISOR, FOAM, ROLLPACK, PICKING, SHIPPING],
+};
+
+const NAMES: Record<number, string> = {
+  [FOUNDATION]: 'Foundation',
+  [BORDER]: 'Border',
+  [CUT_AND_SEW]: 'Cut and sew',
+  [SUPERVISOR]: 'Supervisor',
+  [FOAM]: 'Foam builder',
+  [SPRING]: 'Spring builder',
+  [CLOSER]: 'Closer',
+  [FLATPACK]: 'Flatpack',
+  [ROLLPACK]: 'Rollpack',
+  [PICKING]: 'Picking',
+  [SHIPPING]: 'Shipping',
+};
+
+/** Human step name; unknown numbers fall back to "Step N". */
+export function stepName(step: number): string {
+  return NAMES[step] ?? `Step ${step}`;
+}

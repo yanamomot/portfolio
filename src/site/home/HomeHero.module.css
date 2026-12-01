@@ -1,0 +1,139 @@
+/* The hero scene: pine, inset to --canvas with the --gutter, starting under the header tab, lower corners
+   56, the 32 px drafting grid and a 16 % marigold glow in the lower right. */
+.hero {
+  composes: scene from '../../ui/Scene.module.css';
+  position: relative;
+  overflow: hidden;
+  /* slides under the header tab like the About hero; the header's height is added back as air above the content */
+  margin: calc(-1 * var(--head-h)) var(--canvas-margin) 0;
+  padding: calc(var(--head-h) + var(--scene-pad)) var(--canvas-pad) var(--scene-pad);
+  border-radius: 0 0 var(--r-scene) var(--r-scene);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: var(--s-10);
+  align-items: center;
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+.title {
+  margin-top: var(--s-4);
+  font-family: var(--font-display);
+  font-size: var(--t-hero);
+  line-height: var(--lh-hero);
+  font-weight: var(--w-hero);
+  letter-spacing: -0.035em;
+  color: var(--on-dark);
+}
+
+.accent {
+  color: var(--accent-on-dark);
+}
+
+.lead {
+  margin-top: var(--s-6);
+  max-width: 770px;
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--on-dark-2);
+}
+
+.permit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  font: 500 1rem / 1.4 var(--font-text);
+  color: var(--on-dark);
+}
+
+.permit::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--action);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--action) 25%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transition: transform 150ms var(--ease-state);
+  }
+
+  .go:hover .arrow {
+    transform: translateX(4px);
+  }
+}
+
+.mini {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  max-width: 520px;
+  margin: var(--s-7) 0 0;
+}
+
+.ava {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--on-action);
+  font: 700 0.8125rem / 34px var(--font-display);
+  text-align: center;
+}
+
+.mini p {
+  font-size: var(--t-small);
+  line-height: 21px;
+  color: var(--on-dark);
+}
+
+.mini blockquote {
+  margin: 0;
+}
+
+.mini figcaption {
+  display: block;
+  margin-top: var(--s-1);
+  font-size: 0.8125rem;
+  color: var(--on-dark-2);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    border-radius: 0 0 var(--r-card) var(--r-card);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+  }
+}
+
+/* narrow screens and large text: a button label may wrap rather than push past the scene */
+@media (max-width: 480px) {
+  .actions > a {
+    max-width: 100%;
+    white-space: normal;
+  }
+}

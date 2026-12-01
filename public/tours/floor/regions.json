@@ -1,0 +1,267 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "calendar": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "view": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "office-good": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "office-not-in-workflow": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "office-out-of-sequence": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "office-already-scanned": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "kiosk": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "kiosk-good": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "kiosk-already-scanned": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  },
+  "beats": {
+    "calendar": {
+      "image": "calendar",
+      "regions": {
+        "calendar": {
+          "x": 708,
+          "y": 177,
+          "width": 730,
+          "height": 486
+        }
+      }
+    },
+    "view": {
+      "image": "view",
+      "regions": {
+        "grid": {
+          "x": 0,
+          "y": 135,
+          "width": 1920,
+          "height": 925
+        }
+      }
+    },
+    "overview-office": {
+      "image": "office-good",
+      "regions": {
+        "modal": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "band-status": {
+          "x": 78,
+          "y": 483,
+          "width": 257,
+          "height": 52
+        }
+      }
+    },
+    "event-good": {
+      "image": "office-good",
+      "regions": {
+        "answer": {
+          "x": 16,
+          "y": 43,
+          "width": 381,
+          "height": 859
+        },
+        "band-status": {
+          "x": 78,
+          "y": 483,
+          "width": 257,
+          "height": 52
+        },
+        "band-truck-counts": {
+          "x": 86,
+          "y": 826,
+          "width": 241,
+          "height": 77
+        }
+      }
+    },
+    "event-not-in-workflow": {
+      "image": "office-not-in-workflow",
+      "regions": {
+        "answer": {
+          "x": 16,
+          "y": 43,
+          "width": 381,
+          "height": 859
+        },
+        "band-status": {
+          "x": 79,
+          "y": 446,
+          "width": 254,
+          "height": 102
+        },
+        "band-truck-counts": {
+          "x": 86,
+          "y": 826,
+          "width": 241,
+          "height": 77
+        }
+      }
+    },
+    "event-out-of-sequence": {
+      "image": "office-out-of-sequence",
+      "regions": {
+        "answer": {
+          "x": 16,
+          "y": 43,
+          "width": 381,
+          "height": 859
+        },
+        "band-status": {
+          "x": 91,
+          "y": 386,
+          "width": 231,
+          "height": 102
+        },
+        "band-truck-counts": {
+          "x": 86,
+          "y": 826,
+          "width": 241,
+          "height": 77
+        }
+      }
+    },
+    "event-already-scanned": {
+      "image": "office-already-scanned",
+      "regions": {
+        "answer": {
+          "x": 16,
+          "y": 43,
+          "width": 381,
+          "height": 859
+        },
+        "band-status": {
+          "x": 102,
+          "y": 434,
+          "width": 208,
+          "height": 102
+        },
+        "band-truck-counts": {
+          "x": 86,
+          "y": 826,
+          "width": 241,
+          "height": 77
+        }
+      }
+    },
+    "overview-kiosk": {
+      "image": "kiosk",
+      "regions": {
+        "kiosk": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      }
+    },
+    "focus": {
+      "image": "kiosk",
+      "regions": {
+        "answer": {
+          "x": 60,
+          "y": 104,
+          "width": 1709,
+          "height": 941
+        },
+        "claim-kiosk-fields": {
+          "x": 60,
+          "y": 269,
+          "width": 617,
+          "height": 98
+        },
+        "band-kiosk-barcode": {
+          "x": 286,
+          "y": 144,
+          "width": 240,
+          "height": 36
+        },
+        "band-kiosk-step": {
+          "x": 1101,
+          "y": 988,
+          "width": 209,
+          "height": 57
+        }
+      }
+    },
+    "event-kiosk-good": {
+      "image": "kiosk-good",
+      "regions": {
+        "curtain": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "claim-curtain-text": {
+          "x": 458,
+          "y": 439,
+          "width": 1004,
+          "height": 201
+        }
+      }
+    },
+    "event-kiosk-already-scanned": {
+      "image": "kiosk-already-scanned",
+      "regions": {
+        "curtain": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "claim-curtain-text": {
+          "x": 145,
+          "y": 343,
+          "width": 1629,
+          "height": 393
+        }
+      }
+    }
+  }
+}

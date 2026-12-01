@@ -1,0 +1,52 @@
+/* Sage panel with the ink drafting grid; the kiosk screen in a dark bezel beside its
+   caption; one column on a phone. Concentric all the way in: panel 36, 16 padding, bezel 20, 10 bezel, screen 10. */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-7);
+  align-items: center;
+  margin: var(--s-7) 0 0;
+  padding: var(--nest-btn);
+  border-radius: var(--r-card);
+  background-color: var(--tint-1);
+  background-image: var(--mat-light);
+  background-size: var(--mat-size);
+}
+
+.kiosk {
+  padding: var(--nest-small);
+  border-radius: var(--r-btn);
+  background: var(--ink);
+  box-shadow: var(--shadow-ring);
+}
+
+.kiosk img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-small);
+}
+
+.title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.body {
+  max-width: 600px;
+  margin-top: var(--s-4);
+  font-size: var(--t-read);
+  line-height: var(--lh-read);
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

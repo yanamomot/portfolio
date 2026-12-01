@@ -1,0 +1,103 @@
+/* Design tokens ("drafting mat": pine ground, marigold action, Red Hat faces).
+   Contrast (WCAG): ink 15.7 and ink-2 7.6 on bg, ink-2 7.0 on tint; state 5.8 on bg; ink on action 11.3;
+   white on dark 11.9; on-dark-2 7.9 on dark; accent-on-dark (marigold) 9.4 on dark. */
+:root {
+  /* type: Red Hat Display for headings, Red Hat Text for the rest; no mono face on the site chrome */
+  --font-display: var(--font-rh-display), "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-rh-text), "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-text);
+
+  /* colour roles */
+  --bg: #FAFAF7;            /* page */
+  --surface: #FFFFFF;       /* cards */
+  --tint: #E9EFEA;         /* tinted sections */
+  --tint-2: #F2F5F2;        /* paler tint */
+  --dark: #123F35;          /* pine: hero, steps, CTA, footer */
+  --dark-2: #1E5C4B;        /* gradient end on dark */
+  --ink: #16261F;           /* text, headings */
+  --ink-2: #45564F;         /* body copy */
+  --ink-3: #45564F;         /* secondary */
+  --ink-4: #5F6F68;         /* meta, captions */
+  --on-dark: #FFFFFF;
+  --on-dark-2: #B8CEC5;
+  --line: #DCE3DE;
+  --line-soft: #E9EFEA;
+  --line-dash: #C3CEC7;
+  --action: #FFC21A;        /* marigold: the one action colour, fills, "you are here" on dark */
+  --action-hover: #FFD24F;
+  --on-action: #16261F;
+  --state: #8A5B00;         /* links, active, hover, tags (deep marigold) */
+  --state-soft: #FFE7A3;
+  --accent-on-dark: #FFC21A; /* eyebrows and figures on dark */
+  --focus: var(--state);    /* focus ring; dark surfaces switch it to --accent-on-dark */
+  --tint-1: #CFE0D3;  /* illustration stages (tint-2 is the pale tint above) */
+  --ok: #117f4b; --bad: #d23a4a;  /* ok: 5.1:1 on white, 4.6:1 on bg */
+
+  /* type scale in rem (1rem = 16px at the default browser text size, so the visitor's text-size setting scales it), desktop; the media queries below step it down at 900 and 639 px */
+  --t-hero: 4.25rem;  --lh-hero: 1.0441;   /* home H1 */
+  --t-thesis: 4.75rem; --lh-thesis: 1.0132;                 /* thesis H2 */
+  --t-h2: 3.5rem;    --lh-h2: 1.0714;
+  --t-h2-s: 2.75rem;  --lh-h2-s: 1.1;
+  --t-read-h2: 1.875rem; --lh-read-h2: 1.33;
+  --t-h3: 1.5rem;    --lh-h3: 1.3333;
+  --t-sub: 1.25rem;   --lh-sub: 1.4;
+  --t-lead: 1.25rem;  --lh-lead: 1.4;
+  --t-read: 1.125rem;  --lh-read: 1.6111;  /* case and article body */
+  --t-body: 1rem;  --lh-body: 1.5;
+  --t-small: 0.875rem; --lh-small: 1.43;
+  --t-button: 1.125rem; --lh-button: 1.75rem; --t-nav: 0.9375rem;
+  --t-micro: 0.75rem; --lh-micro: 1.33; --track-micro: 0.12em;
+  --track-display: -0.03em; --track-h3: -0.02em;
+  --w-display: 600; --w-hero: 700; --w-text-strong: 600; --w-link: 500;
+
+  /* space, grid */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px;
+  --s-8: 40px; --s-9: 48px; --s-10: 56px; --s-11: 64px; --s-12: 80px; --s-13: 96px; --s-14: 112px;
+  /* vertical rhythm: one gap between sections, the scenes' own block padding */
+  --section: var(--s-14);          /* between sections; 80 at 900 px and below */
+  --scene-pad: var(--s-13);        /* top (under the header's height) and bottom padding of a pine scene; 48 at 900 px and below */
+  /* one content axis: canvases (hero, CTA) are --canvas wide with a --gutter outside, their text sits --canvas-pad in;
+     every section's content (--wrap) starts on that same line, and the header brand too (SiteHeader) */
+  --gutter: var(--s-5);            /* viewport edge to a canvas edge; 12 at 900 px and below */
+  --canvas: 1320px;
+  --canvas-pad: var(--s-11);       /* canvas edge to its text: the content axis; 20 at 900 px and below */
+  --canvas-margin: max(var(--gutter), (100% - var(--canvas)) / 2);
+  --content: calc(var(--canvas) - 2 * var(--canvas-pad));                         /* 1192 */
+  --wrap: min(100% - 2 * (var(--gutter) + var(--canvas-pad)), var(--content));   /* use as width with margin-inline: auto */
+  --container: var(--content);
+  --col-read: 768px; --col-case: 848px; --rail: 220px;
+  --head-h: 72px; --target: 44px;
+  --head-stuck: var(--head-h); /* what the sticky header covers at the top of the viewport; 0 where it does not stick */
+
+  /* shape */
+  --r-pill: 9999px; --r-scene: 56px; --r-card: 36px; --r-btn: 20px; --r-frame: 14px; --r-small: 10px;
+  --r-sub: 26px; --r-input: 8px;  /* legacy, outside the site (tours); the site uses the five above */
+  /* concentric nesting: inner radius = outer radius minus the padding between them, so the padding is derived */
+  --nest-frame: calc(var(--r-card) - var(--r-frame));  /* 22: a 14 screen frame inside a 36 panel */
+  --nest-btn: calc(var(--r-card) - var(--r-btn));      /* 16: a 20 card or bezel inside a 36 panel */
+  --nest-small: calc(var(--r-btn) - var(--r-small));   /* 10: a 10 frame or button inside a 20 card */
+  --shadow-ring: 0 0 0 1px rgba(22, 38, 31, 0.06), 0 14px 32px -14px rgba(22, 38, 31, 0.18);
+  --ring: var(--shadow-ring);
+  --mat: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);  /* 32px drafting grid on pine */
+  --mat-light: linear-gradient(rgba(22, 38, 31, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 38, 31, 0.06) 1px, transparent 1px);
+  --mat-size: 32px 32px;
+  --ring-dark: 0 0 0 7px rgb(255 255 255 / 0.3), 0 30px 70px -18px rgb(22 38 31 / 0.55);
+  --lift: 0 0 0 1px rgb(22 38 31 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --action-ring: 0 0 0 5px color-mix(in srgb, var(--action) 25%, transparent);
+  --action-ring-hover: 0 0 0 7px color-mix(in srgb, var(--action) 30%, transparent);
+
+  /* motion (measured) */
+  --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-large: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-lift: cubic-bezier(0.22, 1, 0.36, 1);
+  --d-colour: 150ms; --d-button: 200ms; --d-text: 500ms; --d-card: 500ms; --d-large: 700ms;
+  --rise-text: 16px; --stagger: 90ms;
+}
+@media (max-width: 900px)  { :root { --section: var(--s-12); --scene-pad: var(--s-9); --gutter: var(--s-3); --canvas-pad: var(--s-5); } }
+@media (max-width: 900px)  { :root { --t-hero: 2.5rem; --lh-hero: 1; --t-thesis: 2.875rem; --t-h2: 2.25rem; --lh-h2: 1.1111; --t-h2-s: 2.25rem; --lh-h2-s: 1.1111; } }
+@media (max-width: 639px)  { :root { --t-hero: 2.5rem; --t-thesis: 2.5rem; --t-h2: 2.25rem; --t-h2-s: 2rem; --t-read-h2: 1.5rem; --t-sub: 1.125rem; --t-lead: 1.125rem; --t-read: 1rem; --lh-read: 1.625; } }
+/* a short viewport (phone landscape, 200–400 % zoom): the header scrolls away instead of covering a fifth of the screen or more */
+@media (max-height: 500px) { :root { --head-stuck: 0px; } }
+/* print: the dark sections and the hero are painted from these tokens, so swapping them turns them all to ink on white */
+@media print { :root { --dark: var(--surface); --dark-2: var(--surface); --on-dark: var(--ink); --on-dark-2: var(--ink-2); --accent-on-dark: var(--state); } }

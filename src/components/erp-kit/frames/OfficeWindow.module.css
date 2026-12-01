@@ -1,0 +1,91 @@
+/*
+ * ModulesLayout: Header.scss (.header 50px, .header-nav-link 14px uppercase,
+ * padding 15px 10px, active: --header-active-bg + inset 0 -2px border, 500)
+ * and HeaderSubMenu.module.scss (.SubMenu, .Tab 14px/500 uppercase 0.4px,
+ * padding 8px 10px, active: white + inset 0 -2px border).
+ * Frame: device frame (10px, 3px erp-frame border, no shadow).
+ */
+.window {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--erp-frame);
+  border-radius: 10px;
+  background: var(--erp-page);
+  color: var(--erp-fg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--erp-header-h);
+  padding-inline: var(--erp-gap-s);
+  background-color: var(--erp-header-bg);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  height: var(--erp-header-h);
+  padding: 15px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--erp-header-fg);
+  background-color: var(--erp-header-active);
+  box-shadow: inset 0 -2px 0 var(--erp-header-active-line);
+}
+
+/* the header's right end: a gap from the module link, the page's 20px edge on the right (header 10 + 10);
+   a taller (wrapped) item hangs down from the top instead of being cut by the window corner */
+.headerEnd {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: safe center;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-width: 0;
+  padding-inline: var(--erp-gap-l) var(--erp-gap-s);
+}
+
+/* aligned under the module link, as --header-sub-menu-offset does */
+.subMenu {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  padding-left: var(--erp-gap-s);
+  background-color: var(--erp-submenu-bg);
+  border-bottom: 1px solid var(--erp-submenu-line);
+  overflow: hidden;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--erp-submenu-fg);
+}
+
+.tab[aria-current="page"] {
+  color: var(--erp-submenu-active-fg);
+  background-color: var(--erp-submenu-active-bg);
+  box-shadow: inset 0 -2px 0 var(--erp-submenu-active-line);
+}
+
+.main {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--erp-page);
+}

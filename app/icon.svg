@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The top bar's nine route ticks on its navy, waiting tiles white (the field colour), the
+       current stop in the step red (step 6 of 9; this red lives only here and in the share image, it is
+       not a page token). The other colours are the site token values, as an
+       icon file cannot read CSS variables. Corners: the 4px radius on the ground, scaled down on the tiles. A comment
+       must not hold two hyphens in a row (XML), so no token is written with its leading dashes here. -->
+  <rect width="32" height="32" rx="4" fill="#1b4380"/>
+  <g fill="#ffffff">
+    <rect x="4.25" y="4.25" width="6.5" height="6.5" rx="1"/>
+    <rect x="12.75" y="4.25" width="6.5" height="6.5" rx="1"/>
+    <rect x="21.25" y="4.25" width="6.5" height="6.5" rx="1"/>
+    <rect x="4.25" y="12.75" width="6.5" height="6.5" rx="1"/>
+    <rect x="12.75" y="12.75" width="6.5" height="6.5" rx="1"/>
+    <rect x="4.25" y="21.25" width="6.5" height="6.5" rx="1"/>
+    <rect x="12.75" y="21.25" width="6.5" height="6.5" rx="1"/>
+    <rect x="21.25" y="21.25" width="6.5" height="6.5" rx="1"/>
+  </g>
+  <rect x="21.25" y="12.75" width="6.5" height="6.5" rx="1" fill="#e01b1b"/>
+</svg>

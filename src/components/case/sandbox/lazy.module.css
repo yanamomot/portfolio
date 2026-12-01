@@ -1,0 +1,52 @@
+/* The placeholder holds the height the sandbox will take, so nothing below moves when the chunk arrives (a deep link
+   into the case page used to land ~250 px off). The sandbox's height follows its own width (labels wrap) and the
+   899px switch from one column to two; the numbers are the measured heights at those widths (2026-11-27, route pills in two rows when they do not fit). Re-measure after a change to the sandbox's layout. */
+.slot {
+  container-type: inline-size;
+}
+
+.hold {
+  min-height: 648px;
+}
+
+@container (max-width: 470px) {
+  .hold {
+    min-height: 668px;
+  }
+}
+
+@container (max-width: 400px) {
+  .hold {
+    min-height: 716px;
+  }
+}
+
+@container (max-width: 300px) {
+  .hold {
+    min-height: 790px;
+  }
+}
+
+@container (max-width: 230px) {
+  .hold {
+    min-height: 858px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hold {
+    min-height: 462px;
+  }
+
+  @container (max-width: 600px) {
+    .hold {
+      min-height: 492px;
+    }
+  }
+
+  @container (max-width: 500px) {
+    .hold {
+      min-height: 530px;
+    }
+  }
+}

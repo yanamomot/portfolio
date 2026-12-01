@@ -1,0 +1,48 @@
+/* The 5 / 7 split: heading left, content right; the same grid as Home's practical part. */
+.section {
+  padding-block: var(--section);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--s-11);
+  width: var(--wrap);
+  margin: 0 auto;
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+.grid > :first-child > p:first-child {
+  margin-bottom: var(--s-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--w-display);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+  }
+}
+
+.lead {
+  margin-top: var(--s-6);
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.flush {
+  padding-top: 0;
+}

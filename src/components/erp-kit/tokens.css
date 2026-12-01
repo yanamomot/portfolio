@@ -1,0 +1,282 @@
+/*
+ * ERP tokens: the real product (frontend) look, used only inside ERP windows
+ * and kiosks. Values come from frontend src/assets/styles/variables.scss
+ * (light :root and the .body-dark-theme subset the kiosk needs). Where a real text colour falls under 4.5:1 the text is
+ * darkened or swapped to the product's dark ink; the surface stays real.
+ * Each such change is marked "AA:" with the original value.
+ */
+:root {
+  /* ---- product surfaces used by the screen tours ---- */
+  --erp-frame: #070b16;
+  --erp-on-blue: #06213f; /* text on the blue primary button */
+
+  /* ---- kit scale (frontend: 14px text, 36px controls, 5px radius, gaps 10/15/20) ---- */
+  --erp-font: var(--font-product), "Inter", system-ui, sans-serif;
+  --erp-text-size: 14px;
+  --erp-control: 36px;
+  --erp-radius: 5px;
+  /* ERP UI fidelity, not the site system */
+  --erp-r: 4px;
+  --erp-gap-s: 10px;
+  --erp-gap-m: 15px;
+  --erp-gap-l: 20px;
+  --erp-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* ---- kit colour roles: light theme ---- */
+  --erp-page: #ffffff; /* --general-row-even */
+  --erp-fg: #000000; /* --general-text-color */
+  --erp-focus: #1976d2; /* --btn-custom-focus-outline */
+
+  /* BtnCustomLayout: apply+blue, link&calendar, apply+red */
+  --erp-btn-primary-bg: #60b1fe;
+  --erp-btn-primary-hover: #4b98e0;
+  --erp-btn-primary-fg: var(--erp-on-blue); /* AA: real #fff (2.3:1) */
+  --erp-btn-cancel-fg: #666666;
+  --erp-btn-cancel-line: rgba(0, 0, 0, 0.12);
+  --erp-btn-cancel-hover: rgba(0, 0, 0, 0.05);
+  --erp-btn-danger-bg: #bb2e2e;
+  --erp-btn-danger-hover: #a72626;
+  --erp-btn-danger-fg: #ffffff;
+  --erp-btn-green-bg: #2e7d32; /* --general-btn-dark-green */
+  --erp-btn-green-hover: #206323;
+  --erp-btn-green-fg: #ffffff;
+  --erp-btn-shadow-1: rgba(0, 0, 0, 0.12);
+  --erp-btn-shadow-2: rgba(0, 0, 0, 0.14);
+  --erp-btn-shadow-3: rgba(0, 0, 0, 0.2);
+
+  /* Toast (CustomToastInfo) */
+  --erp-toast-success: #2e7d32;
+  --erp-toast-error: #bb2e2e;
+  --erp-toast-fg: #ffffff;
+  --erp-toast-shadow: rgba(0, 0, 0, 0.15);
+
+  /* Step colours: backend step table (steps 0-12) as served to themedColors.ts.
+     AA: tile text swapped to black where the backend's white fails 4.5:1
+     (steps 3, 4, 6, 8, 9, 12). */
+  --erp-step-0-bg: #d5ffff;
+  --erp-step-0-border: #ffffff;
+  --erp-step-0-end: var(--erp-step-0-border);
+  --erp-step-0-fg: #000000;
+  --erp-step-1-bg: #ffff80;
+  --erp-step-1-border: #e9ab00;
+  --erp-step-1-end: var(--erp-step-1-border);
+  --erp-step-1-fg: #000000;
+  --erp-step-2-bg: #00ff40;
+  --erp-step-2-border: #00c332;
+  --erp-step-2-end: var(--erp-step-2-border);
+  --erp-step-2-fg: #000000;
+  --erp-step-3-bg: #ff0080;
+  --erp-step-3-border: #96004a;
+  --erp-step-3-end: #e60073; /* AA: gradient end eased from the border #96004a so #000000 text holds 4.5:1 */
+  --erp-step-3-fg: #000000;
+  --erp-step-4-bg: #787878;
+  --erp-step-4-border: #646464;
+  --erp-step-4-end: #757575; /* AA: gradient end eased from the border #646464 so #000000 text holds 4.5:1 */
+  --erp-step-4-fg: #000000;
+  --erp-step-5-bg: #800080;
+  --erp-step-5-border: #8c0f8a;
+  --erp-step-5-end: var(--erp-step-5-border);
+  --erp-step-5-fg: #ffffff;
+  --erp-step-6-bg: #0080ff;
+  --erp-step-6-border: #0052a2;
+  --erp-step-6-end: #0073e5; /* AA: gradient end eased from the border #0052a2 so #000000 text holds 4.5:1 */
+  --erp-step-6-fg: #000000;
+  --erp-step-7-bg: #c83e54;
+  --erp-step-7-border: #880015;
+  --erp-step-7-end: var(--erp-step-7-border);
+  --erp-step-7-fg: #ffffff;
+  --erp-step-8-bg: #ff9d00;
+  --erp-step-8-border: #d18100;
+  --erp-step-8-end: var(--erp-step-8-border);
+  --erp-step-8-fg: #000000;
+  --erp-step-9-bg: #a38014;
+  --erp-step-9-border: #5e5220;
+  --erp-step-9-end: #8e7218; /* AA: gradient end eased from the border #5e5220 so #000000 text holds 4.5:1 */
+  --erp-step-9-fg: #000000;
+  --erp-step-10-bg: #c0c0c0;
+  --erp-step-10-border: #737373;
+  --erp-step-10-end: #767676; /* AA: gradient end eased from the border #737373 so #000000 text holds 4.5:1 */
+  --erp-step-10-fg: #000000;
+  --erp-step-11-bg: #ff8040;
+  --erp-step-11-border: #ff8041;
+  --erp-step-11-end: var(--erp-step-11-border);
+  --erp-step-11-fg: #000000;
+  --erp-step-12-bg: #ff0000;
+  --erp-step-12-border: #aa0707;
+  --erp-step-12-end: #ec0202; /* AA: gradient end eased from the border #aa0707 so #000000 text holds 4.5:1 */
+  --erp-step-12-fg: #000000;
+}
+
+/*
+ * Dark subset (.body-dark-theme in the frontend): set data-erp-theme="dark" on the
+ * kiosk frame. Step colours are the output of
+ * frontend toThemedColors(…, "dark") for the table above.
+ */
+[data-erp-theme="dark"] {
+  --erp-page: #1f2836;
+  --erp-fg: #9db4d3;
+  --erp-focus: #7eb0ff;
+
+  --erp-btn-primary-bg: #445c73;
+  --erp-btn-primary-hover: #254b70;
+  --erp-btn-primary-fg: #f0f3f7;
+  --erp-btn-cancel-fg: #9db4d3;
+  --erp-btn-cancel-line: #9db4d3;
+  --erp-btn-cancel-hover: rgba(0, 0, 0, 0.2);
+
+  --erp-step-0-bg: #82a1a1;
+  --erp-step-0-border: #b7b7b7;
+  --erp-step-0-end: var(--erp-step-0-border);
+  --erp-step-0-fg: #001b1b;
+  --erp-step-1-bg: #a1a13f;
+  --erp-step-1-border: #c09027;
+  --erp-step-1-end: var(--erp-step-1-border);
+  --erp-step-1-fg: #181702;
+  --erp-step-2-bg: #17aa2e;
+  --erp-step-2-border: #33ab40;
+  --erp-step-2-end: var(--erp-step-2-border);
+  --erp-step-2-fg: #091b0a;
+  --erp-step-3-bg: #c71865;
+  --erp-step-3-border: #ab4266;
+  --erp-step-3-end: var(--erp-step-3-border);
+  --erp-step-3-fg: #ffecf0;
+  --erp-step-4-bg: #666666;
+  --erp-step-4-border: #757575;
+  --erp-step-4-end: #6e6e6e; /* AA: gradient end eased from the border #757575 so #f2f2f2 text holds 4.5:1 */
+  --erp-step-4-fg: #f2f2f2;
+  --erp-step-5-bg: #7f2a7e;
+  --erp-step-5-border: #9e469b;
+  --erp-step-5-end: var(--erp-step-5-border);
+  --erp-step-5-fg: #feebfc;
+  --erp-step-6-bg: #1669ca;
+  --erp-step-6-border: #3a6fb0;
+  --erp-step-6-end: var(--erp-step-6-border);
+  --erp-step-6-fg: #eaf3ff;
+  --erp-step-7-bg: #a63d4b;
+  --erp-step-7-border: #a44442;
+  --erp-step-7-end: var(--erp-step-7-border);
+  --erp-step-7-fg: #feeded;
+  --erp-step-8-bg: #b46f09;
+  --erp-step-8-border: #ba7b30;
+  --erp-step-8-end: #b46f09; /* AA: gradient end eased from the border #ba7b30 so #221202 text holds 4.5:1 */
+  --erp-step-8-fg: #221202;
+  --erp-step-9-bg: #83681d;
+  --erp-step-9-border: #766d47;
+  --erp-step-9-end: var(--erp-step-9-border);
+  --erp-step-9-fg: #faf1dc;
+  --erp-step-10-bg: #858585;
+  --erp-step-10-border: #7b7b7b;
+  --erp-step-10-end: #808080; /* AA: gradient end eased from the border #7b7b7b so #161616 text holds 4.5:1 */
+  --erp-step-10-fg: #161616;
+  --erp-step-11-bg: #c66535;
+  --erp-step-11-border: #e17e4f;
+  --erp-step-11-end: var(--erp-step-11-border);
+  --erp-step-11-fg: #250f06;
+  --erp-step-12-bg: #ca1c13;
+  --erp-step-12-border: #b7453a;
+  --erp-step-12-end: var(--erp-step-12-border);
+  --erp-step-12-fg: #feedea;
+
+  color-scheme: dark;
+}
+
+/*
+ * Window frames. Header + HeaderSubMenu from frontend variables.scss
+ * (:root and .body-dark-theme near line 3422); the kiosk from
+ * BuilderCloserLayout (--builder-closer-layout-root-container-bg) and
+ * ScanResultFullWidth (--scan-result-full-width-modal-*).
+ */
+:root {
+  --erp-header-h: 50px;
+  --erp-header-bg: #133a87;
+  --erp-header-fg: #ffffff; /* --header-nav-link-color */
+  --erp-header-active: #1e5fc5;
+  --erp-header-active-line: #89afee;
+  --erp-submenu-bg: #c9d8ed;
+  --erp-submenu-line: #c9d8ed;
+  --erp-submenu-fg: #0d4f9e; /* AA: real #1976d2 on #c9d8ed (3.2:1) */
+  --erp-submenu-active-bg: #ffffff;
+  --erp-submenu-active-fg: #1976d2;
+  --erp-submenu-active-line: #89afee;
+
+  /* kiosk ground and the full-screen result curtain, by ScanColor tone */
+  --erp-kiosk-bg: #000000;
+  --erp-kiosk-fg: #ffffff;
+  --erp-curtain-error-bg: #de0000;
+  --erp-curtain-error-fg: #ffffff;
+  --erp-curtain-success-bg: #1eff00;
+  --erp-curtain-success-fg: #053700;
+  --erp-curtain-warning-bg: #ffcc00;
+  --erp-curtain-warning-fg: #433600;
+
+  /* text selection inside ERP parts (the product keeps the browser's blue) */
+  --erp-selection-bg: #b4d5fe;
+  --erp-selection-fg: #000000;
+}
+
+[data-erp-theme="dark"] {
+  --erp-header-bg: #111343;
+  --erp-header-active: #1e5fc5;
+  --erp-header-active-line: #89afee;
+  --erp-submenu-bg: #191d7b;
+  --erp-submenu-fg: #7eb0ff;
+  --erp-submenu-active-bg: #1e5fc5;
+  --erp-submenu-active-fg: #ffffff;
+  --erp-submenu-active-line: #89afee;
+  --erp-selection-bg: #3c6498;
+  --erp-selection-fg: #ffffff;
+}
+
+/*
+ * Every ERP frame carries .erp-root: the product font, and the
+ * product's own selection colour instead of the page's.
+ */
+.erp-root {
+  font-family: var(--erp-font);
+  font-size: var(--erp-text-size);
+}
+
+.erp-root::selection,
+.erp-root ::selection {
+  background: var(--erp-selection-bg);
+  color: var(--erp-selection-fg);
+}
+
+/* focus rings inside ERP parts use the product's focus blue, not the page's --focus */
+.erp-root :focus-visible {
+  outline-color: var(--erp-focus);
+}
+
+/*
+ * Fullscreen ScanModal (left column) and OfflinePage, dark theme as on the worker's screen, from
+ * frontend variables.scss (scan-modal-*, offline-page-*). AA marks the text colours changed from the real value.
+ */
+:root {
+  --erp-scan-time-line: #656565; /* --scan-modal-scanning-time-border */
+  --erp-scan-panel-bg: #1f2836; /* --general-row-even (dark) */
+  --erp-scan-panel-line: #6a747a; /* --general-table-border-color (dark) */
+  --erp-scan-text: #9db4d3; /* --general-text-color (dark) */
+  --erp-scan-placeholder: #d6d6d6; /* --general-placeholder-color (dark) */
+  --erp-scan-input-disabled: #9db4d3;
+  --erp-scan-mode-reverse-bg: #f0cccc;
+  --erp-scan-mode-reverse-line: #ebb7b7;
+  --erp-scan-mode-readonly-bg: #cecdcd;
+  --erp-scan-mode-readonly-line: #c0bfbf;
+  --erp-scan-mode-forward-bg: #025f02; /* active */
+  --erp-scan-mode-forward-line: #025f02;
+  --erp-scan-mode-fg: #ffffff; /* --scan-modal-btns-scan-type-btn-color, on the active (dark) mode */
+  --erp-scan-mode-fg-light: #2b2b2b; /* AA: real #fff on the light inactive modes (1.5:1) */
+  --erp-offline-bg: #4e4e4e; /* --offline-page-wrapper-bg */
+  --erp-offline-fg: #ffffff; /* --offline-page-text-color, -duration-color, -icon-fill */
+}
+
+/*
+ * Truck planner (TruckPlannerTopControl, TruckPlannerColumn*, TruckPlannerGroupListItem), light theme,
+ * from frontend variables.scss. AA marks the text colours darkened from the real value.
+ */
+:root {
+  --erp-planner-line: #cecece; /* --general-table-border-color */
+  --erp-planner-cell-bg: #f6f6f6; /* --truck-planner-group-item-cell-bg */
+  --erp-planner-timer: #686868; /* AA: real --truck-planner-session-timer-timer-color #929292 (3.1:1) */
+  --erp-planner-volume: #686868; /* AA: real --truck-planner-column-header-volume-color #919191 (3.2:1) */
+}

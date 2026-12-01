@@ -1,0 +1,41 @@
+/*
+ * BuilderCloserLayout.module.scss (.rootContainer: --builder-closer-layout-
+ * root-container-bg #000) and ScanResultFullWidth (bg / colour per type).
+ * Frame: device frame (10px, 3px erp-frame border, no shadow).
+ */
+.kiosk {
+  --kiosk-bg: var(--erp-kiosk-bg);
+  --kiosk-fg: var(--erp-kiosk-fg);
+
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--erp-frame);
+  border-radius: 10px;
+  background-color: var(--kiosk-bg);
+  color: var(--kiosk-fg);
+  /* the curtain fades in its colour */
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.kiosk[data-tone="error"] {
+  --kiosk-bg: var(--erp-curtain-error-bg);
+  --kiosk-fg: var(--erp-curtain-error-fg);
+}
+
+.kiosk[data-tone="success"] {
+  --kiosk-bg: var(--erp-curtain-success-bg);
+  --kiosk-fg: var(--erp-curtain-success-fg);
+}
+
+.kiosk[data-tone="warning"] {
+  --kiosk-bg: var(--erp-curtain-warning-bg);
+  --kiosk-fg: var(--erp-curtain-warning-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiosk {
+    transition: none;
+  }
+}

@@ -1,0 +1,108 @@
+/* Outer box: always the full container width, so its width alone decides the mode. */
+.fit {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.viewport {
+  position: relative;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* a left-aligned column of crops (screen-tour stack) */
+.fit[data-align="start"] .viewport {
+  margin-inline: 0;
+}
+
+/* Before the first measurement: reserve the design aspect when it is known. */
+.fit:not([data-mode]) .viewport {
+  width: 100%;
+  aspect-ratio: var(--fit-aspect, auto);
+  overflow: clip;
+}
+
+/* clip, not hidden: a focused control outside the crop cannot scroll the region */
+.fit[data-mode="cropped"] .viewport {
+  overflow: clip;
+  border-radius: 10px;
+}
+
+/* a reflowed crop is the whole (narrower) screen, its device frame draws its own corners: square, so content at its
+   edge (a site-world label above a window) is not cut by the round corner */
+.fit[data-mode="cropped"][data-reflow] .viewport {
+  border-radius: 0;
+}
+
+/* a band of a crop that is framed as a whole (screen-tour stack bands): square, no edge of its own */
+.fit[data-mode="cropped"][data-bare] .viewport {
+  border-radius: 0;
+}
+
+/* A partial crop keeps the device frame (3px, 10px radius) on all four cut edges */
+.fit[data-mode="cropped"][data-partial] .viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 3px solid var(--erp-frame);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.fit:not([data-mode]) .stage {
+  visibility: hidden;
+}
+
+/* An always-cropped screen (screen-tour stack) before the first measurement: the cut's own box and scale, from CSS
+   (tan(atan2(a, b)) is a / b as a plain number), the same geometry the measurement then sets inline. */
+.fit[data-pre-crop]:not([data-mode]) .viewport {
+  width: min(100%, calc(var(--fit-cw) * 1px));
+  aspect-ratio: var(--fit-cw) / var(--fit-ch);
+}
+
+.fit[data-pre-crop]:not([data-mode]) .stage {
+  visibility: visible;
+  transform: scale(min(1, tan(atan2(100cqw, calc(var(--fit-cw) * 1px)))))
+    translate(calc(var(--fit-x) * -1px), calc(var(--fit-y) * -1px));
+}
+
+/*
+ * A fluid reflow crop on a screen of fixed height (data-pre-fit) before the first measurement: the box FitFrame
+ * then sets inline, from the container's width alone. --wide is 1 at or above the floor (the whole screen, scaled
+ * to fit and capped by the viewport height when --fit-reserve is set), 0 below it (the reflowed composition laid
+ * out at container ÷ --fit-rs, clamped to its widths). tan(atan2(a, b)) is a / b as a plain number.
+ */
+.fit[data-pre-fit]:not([data-mode]) .viewport {
+  /* + 0.01px: at exactly the floor JS scales (scale >= floor), so equality must give 1; x 1000 turns any gap of
+     a thousandth of a px or more into a full 0 or 1 */
+  --wide: clamp(0, tan(atan2(100cqw - var(--fit-dw) * var(--fit-min) * 1px + 0.01px, 1px)) * 1000, 1);
+  /* no --fit-reserve set: -100000px makes the height term huge, so only the width caps the scale (JS: reserve 0 = no cap) */
+  --s-wide: min(
+    1,
+    tan(atan2(100cqw, var(--fit-dw) * 1px)),
+    max(var(--fit-hmin, var(--fit-min)), tan(atan2(100vh - var(--fit-reserve, -100000px), var(--fit-dh) * 1px)))
+  );
+  --rw: clamp(var(--fit-rmin) * 1px, 100cqw / var(--fit-rs), var(--fit-rmax) * 1px);
+  --s-narrow: min(1, tan(atan2(100cqw, var(--rw))));
+  width: calc(var(--wide) * var(--fit-dw) * var(--s-wide) * 1px + (1 - var(--wide)) * var(--rw) * var(--s-narrow));
+  height: calc(
+    (var(--wide) * var(--fit-dh) * var(--s-wide) + (1 - var(--wide)) * var(--fit-rh) * var(--s-narrow)) * 1px
+  );
+  aspect-ratio: auto;
+}
+
+.fit[data-pre-fit]:not([data-mode]) .stage {
+  visibility: visible;
+  width: calc(var(--wide) * var(--fit-dw) * 1px + (1 - var(--wide)) * var(--rw));
+  height: calc((var(--wide) * var(--fit-dh) + (1 - var(--wide)) * var(--fit-rh)) * 1px);
+  transform: scale(calc(var(--wide) * var(--s-wide) + (1 - var(--wide)) * var(--s-narrow)));
+}

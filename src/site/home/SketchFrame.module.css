@@ -1,0 +1,129 @@
+/* A real screen on a pine scene with its sketch layer. Phases: s1 lines draw (700 ms, large ease)
+   and tags show, s2 the screen fades in, s3 lines and tags fade. Hidden starts only under html.js with motion allowed. */
+.figure {
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-frame);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--on-dark) 12%, transparent),
+    0 30px 60px -24px color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+.skel {
+  position: absolute;
+  inset: 0;
+  background: var(--tint-2);
+}
+
+.shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+}
+
+.ln {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  background: var(--action);
+  transform-origin: left top;
+}
+
+.h {
+  height: 1.5px;
+}
+
+.v {
+  width: 1.5px;
+}
+
+.tag {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  padding: var(--s-1) var(--s-2);
+  border-radius: 6px;
+  background: var(--action);
+  color: var(--on-action);
+  font: 600 0.75rem / 1 var(--font-text);
+}
+
+.cap {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--on-dark-2);
+}
+
+.cap b {
+  margin-right: var(--s-2);
+  font: 700 1.375rem / 1 var(--font-display);
+  color: var(--accent-on-dark);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ln {
+    transition:
+      transform var(--d-large) var(--ease-large),
+      opacity 600ms var(--ease-state);
+  }
+
+  .tag {
+    transition: opacity 350ms var(--ease-state);
+  }
+
+  .shot {
+    transition: opacity 600ms var(--ease-state);
+  }
+
+  /* the sketch layer exists only with scripts and motion: otherwise the screen shows alone */
+  :global(html.js) .ln,
+  :global(html.js) .tag {
+    display: block;
+  }
+
+  :global(html.js) .h {
+    transform: scaleX(0);
+  }
+
+  :global(html.js) .v {
+    transform: scaleY(0);
+  }
+
+  :global(html.js) .tag,
+  :global(html.js) .shot {
+    opacity: 0;
+  }
+
+  :global(html.js) .s1 .ln {
+    transform: none;
+  }
+
+  :global(html.js) .s1 .tag,
+  :global(html.js) .s2 .shot {
+    opacity: 1;
+  }
+
+  :global(html.js) .s3 .ln,
+  :global(html.js) .s3 .tag {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .cap {
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+}

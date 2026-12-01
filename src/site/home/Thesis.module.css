@@ -1,0 +1,31 @@
+/* The thesis tiles: question in marigold, sketch in sage, done on pine. */
+.tiles {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-7);
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-frame); /* a 44 px tile like the header button */
+  font: 700 1.25rem / 1 var(--font-display);
+}
+
+.q {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.s {
+  background: var(--tint-1);
+  color: var(--dark);
+}
+
+.d {
+  background: var(--dark);
+  color: var(--accent-on-dark);
+}

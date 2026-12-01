@@ -1,0 +1,112 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "list": {
+      "size": {
+        "width": 1920,
+        "height": 1184
+      }
+    },
+    "templates": {
+      "size": {
+        "width": 1920,
+        "height": 1226
+      }
+    },
+    "signature": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "signed": {
+      "size": {
+        "width": 1920,
+        "height": 1184
+      }
+    }
+  },
+  "beats": {
+    "overview": {
+      "image": "list",
+      "regions": {
+        "list": {
+          "x": 0,
+          "y": 165,
+          "width": 1920,
+          "height": 995
+        },
+        "claim-bols": {
+          "x": 21,
+          "y": 554,
+          "width": 771,
+          "height": 158
+        }
+      }
+    },
+    "focus": {
+      "image": "templates",
+      "regions": {
+        "modal": {
+          "x": 310,
+          "y": 417,
+          "width": 1300,
+          "height": 392
+        },
+        "claim-templates": {
+          "x": 1295,
+          "y": 564,
+          "width": 268,
+          "height": 209
+        },
+        "band-templates": {
+          "x": 1295,
+          "y": 564,
+          "width": 268,
+          "height": 209
+        }
+      }
+    },
+    "event-before": {
+      "image": "signature",
+      "regions": {
+        "popup": {
+          "x": 703,
+          "y": 328,
+          "width": 515,
+          "height": 424
+        },
+        "claim-popup": {
+          "x": 703,
+          "y": 328,
+          "width": 515,
+          "height": 424
+        }
+      }
+    },
+    "event-after": {
+      "image": "signed",
+      "regions": {
+        "detail": {
+          "x": 0,
+          "y": 538,
+          "width": 1920,
+          "height": 190
+        },
+        "claim-bols": {
+          "x": 21,
+          "y": 554,
+          "width": 771,
+          "height": 158
+        },
+        "claim-signed": {
+          "x": 562,
+          "y": 554,
+          "width": 675,
+          "height": 158
+        }
+      }
+    }
+  }
+}

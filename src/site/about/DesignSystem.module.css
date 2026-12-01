@@ -1,0 +1,94 @@
+/* Why the design system stays current: the map on a pine scene (7 / 12), three points beside it (5 / 12). */
+.grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--s-12);
+  align-items: start;
+  margin-top: var(--s-10);
+}
+
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.scene {
+  composes: scene from '../../ui/Scene.module.css';
+  padding: var(--nest-frame);
+  border-radius: var(--r-card);
+}
+
+.map {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--r-frame);
+  overflow: hidden;
+  background: var(--surface);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  text-align: left;
+}
+
+.map th,
+.map td {
+  width: 50%;
+  padding: var(--s-4) var(--s-5);
+  vertical-align: top;
+}
+
+.map th {
+  font-weight: var(--w-text-strong);
+  color: var(--ink-2);
+}
+
+.map td {
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.map td + td {
+  font-weight: var(--w-text-strong);
+  color: var(--ink);
+}
+
+/* the row where nothing fits: the agent says so instead of inventing a component */
+.gap td {
+  background: var(--state-soft);
+}
+
+.figure figcaption {
+  margin-top: var(--s-3);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+
+.points {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+}
+
+.points > div {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.points dt {
+  font: var(--w-display) var(--t-h3) / var(--lh-h3) var(--font-display);
+  color: var(--ink);
+}
+
+.points dd {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-9);
+  }
+}

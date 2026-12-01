@@ -1,0 +1,165 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "department": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "lots": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "scan": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "scanned": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "produced": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  },
+  "beats": {
+    "overview": {
+      "image": "department",
+      "regions": {
+        "department": {
+          "x": 1,
+          "y": 395,
+          "width": 1918,
+          "height": 300
+        },
+        "claim-counts": {
+          "x": 351,
+          "y": 458,
+          "width": 485,
+          "height": 166
+        }
+      }
+    },
+    "focus": {
+      "image": "lots",
+      "regions": {
+        "lots": {
+          "x": 0,
+          "y": 281,
+          "width": 1920,
+          "height": 190
+        },
+        "claim-lot-columns": {
+          "x": 71,
+          "y": 389,
+          "width": 738,
+          "height": 82
+        },
+        "band-lot-tc": {
+          "x": 71,
+          "y": 389,
+          "width": 160,
+          "height": 82
+        },
+        "band-lot-ids": {
+          "x": 230,
+          "y": 389,
+          "width": 321,
+          "height": 82
+        },
+        "band-lot-vendor": {
+          "x": 550,
+          "y": 389,
+          "width": 259,
+          "height": 82
+        }
+      }
+    },
+    "event-before": {
+      "image": "scan",
+      "regions": {
+        "modal": {
+          "x": 611,
+          "y": 401,
+          "width": 698,
+          "height": 278
+        },
+        "claim-modal": {
+          "x": 611,
+          "y": 401,
+          "width": 698,
+          "height": 278
+        },
+        "band-scan-status": {
+          "x": 631,
+          "y": 496,
+          "width": 188,
+          "height": 27
+        },
+        "band-scan-pcs": {
+          "x": 835,
+          "y": 628,
+          "width": 232,
+          "height": 30
+        }
+      }
+    },
+    "event-scanned": {
+      "image": "scanned",
+      "regions": {
+        "modal": {
+          "x": 611,
+          "y": 401,
+          "width": 698,
+          "height": 278
+        },
+        "claim-modal": {
+          "x": 611,
+          "y": 401,
+          "width": 698,
+          "height": 278
+        },
+        "band-scan-status": {
+          "x": 631,
+          "y": 496,
+          "width": 188,
+          "height": 27
+        },
+        "band-scan-pcs": {
+          "x": 835,
+          "y": 628,
+          "width": 232,
+          "height": 30
+        }
+      }
+    },
+    "event-after": {
+      "image": "produced",
+      "regions": {
+        "department": {
+          "x": 1,
+          "y": 395,
+          "width": 1918,
+          "height": 300
+        },
+        "claim-counts": {
+          "x": 351,
+          "y": 458,
+          "width": 485,
+          "height": 166
+        }
+      }
+    }
+  }
+}

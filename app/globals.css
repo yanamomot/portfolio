@@ -1,0 +1,180 @@
+@import "../src/components/erp-kit/tokens.css";
+
+/* Site tokens live in app/tokens.css (colour, type, space, shape, motion). Only what is not part of the site system is
+   declared here: the narrowest a tour's camera is drawn (ScreenTour.module.css; TourDialog measures it too). */
+:root {
+  --tour-camera-min: 20rem;
+}
+
+/* The page's ground: warm off-white, one face (Red Hat Text). Body copy is 18/29. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* anchors and keyboard focus stop below the sticky header; sections add only their own breathing room */
+  scroll-padding-top: var(--head-stuck);
+}
+
+/* a modal dialog is open (TourDialog): the page behind stays where it is; the gutter keeps its width */
+html[data-modal-open] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--t-read);
+  line-height: var(--lh-read);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+/* a bold word in running text is 600, not the browser's 700 */
+b,
+strong {
+  font-weight: 600;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* links take the colour of their text and are known by the underline; no link blue on the page */
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* hidden until it takes focus, then a white pill over the header (above it in the stack) */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: var(--s-3);
+  z-index: 50;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(var(--s-3));
+}
+
+/* the landing point of the skip link: not a control, so no ring on it */
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion: the duration tokens go to 0 in src/ui/motion.css; the page's own smooth scroll stops, and a keyframe
+   animation lasts 0.01 ms and runs once. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* no lone last words in paragraphs, balanced card titles */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+h3 {
+  text-wrap: balance;
+}
+
+/* Windows high contrast (forced colours): backgrounds are repainted, so anything shown by a fill alone needs a system
+   colour or a line. Buttons get an edge, and the current, pressed and selected states get a mark that is not colour. */
+@media (forced-colors: active) {
+  /* an outline, not a border: component classes set border: 0, and an outline drawn inside does not change the size;
+     :where keeps it weaker than the state rules below (pressed, selected), which come later */
+  :where(button):not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  a[aria-current='page'],
+  a[aria-current='location'],
+  a[aria-current='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  [aria-pressed='true'],
+  [aria-checked='true'],
+  [aria-selected='true'],
+  label:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Print: ink on white. The dark tokens are swapped for light ones at the end of tokens.css (it loads after this file,
+   so the swap must live there) and the header stops sticking in SiteHeader.module.css; here dialogs, menus and the
+   controls of the live demos (mounted in [data-slot]) are dropped, and external links show where they go. */
+@media print {
+  dialog,
+  .skip-link,
+  header button,
+  [data-slot] button {
+    display: none !important;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    word-break: break-all;
+  }
+}

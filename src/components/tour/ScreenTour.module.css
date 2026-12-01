@@ -1,0 +1,439 @@
+/* A screen tour (guided focus): a camera over one real screen, beat dots under it, and
+   (in a layer on the page) a spotlight and a popover beside the lit frame. The light page around the camera (a 1 px --line frame with the 16 px radius; the lit frame and the current dot in --state); the ERP screen inside keeps
+   its own --erp-* look. */
+.tour {
+  position: relative;
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+/* The camera: the design aspect, as wide as the stop allows and capped by the viewport height minus the room the
+   stop reserves around a demo (--fit-reserve, as FitFrame), so the camera and its callout row share one viewport.
+   No 0.72 floor here (unlike FitFrame): the overview is a whole-screen view and the focus beats zoom in.
+   CSS alone sizes it, so the server render reserves the same box the island measures: no shift on hydration.
+   A size container: the stage scales from the camera's own width before any script runs (see .stage). */
+.camera {
+  position: relative;
+  container-type: inline-size;
+  width: min(100% - var(--tour-pop-room, 0px), max(var(--tour-camera-min), calc((100svh - var(--fit-reserve, 0px)) * var(--tour-aspect))));
+  aspect-ratio: var(--tour-ratio);
+  /* a host that keeps a column for the popover (--tour-pop-room, the dialog) puts the camera at the start */
+  margin-inline: var(--tour-camera-margin, auto);
+  overflow: clip;
+  border-radius: var(--r-small);
+  background: var(--surface);
+}
+
+/* The legibility fallback's probe: the camera's own box (same rule, same place), never seen and out of the flow,
+   so the island measures the camera it would get instead of predicting it. */
+.probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* the device edge, drawn over the screen at every zoom (FitFrame's partial-crop frame) */
+.camera::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid var(--line);
+  border-radius: var(--r-small);
+  pointer-events: none;
+}
+
+/* The one moving layer: translate + scale, ease-in-out between beats; a refit sets transition: none inline.
+   First paint (server HTML, no script yet): the overview, scaled in CSS to the camera's width —
+   tan(atan2(a, b)) is a / b as a plain number, the portable way to divide two lengths. The island's inline
+   transform for the overview is the same value, so nothing moves when it takes over. */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, calc(var(--tour-w) * 1px))));
+  transition:
+    transform var(--d-large) var(--ease-state),
+    clip-path var(--d-button) var(--ease-enter);
+}
+
+/* The lit frame: the region plus 12 px, outlined in --state, the page's "current". The screen round it is not dimmed here: the page-wide spotlight does that. Placed while unlit (geometry
+   never animates); lights up when the camera has landed, goes dark the moment it leaves. Opacity only. */
+.cue {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: var(--r-input);
+  outline: 2px solid var(--state);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--d-colour) var(--ease-enter);
+}
+
+.cue[data-lit] {
+  opacity: 1;
+  transition: opacity var(--d-text) var(--ease-enter);
+}
+
+/* The spotlight: one fixed full-viewport layer, ~35% ink, with holes (an even-odd clip path set in script) for the
+   lit frame and the popover, or for the whole camera while it travels. It takes no pointer, so the page scrolls and
+   clicks through; it fades in and out (opacity); its holes jump, never animate. */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--d-colour) var(--ease-enter);
+}
+
+.spotlight[data-lit] {
+  opacity: 1;
+  transition: opacity var(--d-text) var(--ease-enter);
+}
+
+/* on a move between two lit beats the holes travel with the camera (same curve and time); otherwise they jump */
+.spotlight[data-lit][data-sweep] {
+  transition:
+    opacity var(--d-text) var(--ease-enter),
+    clip-path var(--d-large) var(--ease-state);
+}
+
+/* the lit frame's outline above the dim; it lights once the camera has landed and
+   goes dark when it leaves (opacity only; placed while dark) */
+.glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 61;
+  border-radius: var(--r-input);
+  outline: 2px solid var(--state);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--d-colour) var(--ease-enter);
+}
+
+.glow[data-lit] {
+  opacity: 1;
+  transition: opacity var(--d-text) var(--ease-enter);
+}
+
+/* The popover: a non-modal dialog beside the lit frame, in the tour (after the dots in reading order), placed before
+   paint and flipped to stay in view. A white card (the 16 px radius, the lift shadow): the beat number in --state,
+   the callout, Next / Replay (the primary ui/Button). */
+.pop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  gap: var(--s-4);
+  width: min(320px, calc(100vw - 2 * var(--s-4)));
+  padding: var(--s-6);
+  border-radius: var(--r-small);
+  background: var(--surface);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  container: pop / inline-size;
+  animation: pop-settle var(--d-button) var(--ease-enter);
+}
+
+/* a narrowed popover (beside a frame too wide for its own width, see ScreenTour POP_MIN_WIDTH; the query reads the
+   content box: 320px less 48px of padding is the full width): the callout runs
+   under the number and the close button, across the whole card, instead of in a thin column between them */
+@container pop (max-width: 239px) {
+  .popText {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .close {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.pop:not([data-placed]) {
+  visibility: hidden;
+}
+
+/* once shown it travels with the camera to the next beat (position by `translate`, the camera's curve and time) */
+.pop[data-glide] {
+  transition: translate var(--d-large) var(--ease-state);
+}
+
+/* it settles from a visible default, a few px from the frame's side */
+@keyframes pop-settle {
+  from {
+    transform: translate(var(--pop-from-x, 0), var(--pop-from-y, 6px)) scale(0.98);
+  }
+}
+
+.pop[data-side="right"] {
+  --pop-from-x: -6px;
+  --pop-from-y: 0;
+}
+
+.pop[data-side="left"] {
+  --pop-from-x: 6px;
+  --pop-from-y: 0;
+}
+
+.pop[data-side="top"] {
+  --pop-from-y: 6px;
+}
+
+.pop[data-side="bottom"] {
+  --pop-from-y: -6px;
+}
+
+.popHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-4);
+}
+
+.popText {
+  font-size: var(--t-body);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.popFoot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  /* the 44 px target reaches into the card's padding, so the drawn cross lines up with the text's top right */
+  margin: calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-input);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--d-colour) var(--ease-state), transform var(--d-colour) var(--ease-enter);
+}
+
+.close:active {
+  transform: scale(0.97);
+}
+
+.num {
+  flex: none;
+  min-width: 1ch;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--w-hero);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--state);
+}
+
+.controls {
+  /* each dot's touch target (44 px targets); the drawn dot stays 10 px */
+  --dot-target: var(--target);
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* after the guide has ended: "Show tip" and a quiet Replay beside the dots (out of flow, so the dots never move) */
+.restart {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--dot-count) * var(--dot-target) / 2 + var(--s-4));
+  display: flex;
+  gap: var(--s-4);
+  white-space: nowrap;
+}
+
+/* until the island runs the controls would do nothing: their room is kept (no reflow), they are not shown */
+.tour:not([data-ready]) .controls {
+  visibility: hidden;
+}
+
+.dots {
+  position: relative;
+  display: flex;
+}
+
+/* the dots sit on a 2px --line from the first dot's centre to the last's, quieter than the dots themselves */
+.dots::before {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--dot-target) / 2);
+  top: calc(50% - 1px);
+  height: 2px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+}
+
+.dots > li {
+  position: relative;
+}
+
+/* a 44×44 target around a 10px dot: done = filled --line-dash, current = --state, ahead = a ring on white */
+.dot {
+  display: grid;
+  place-items: center;
+  width: var(--dot-target);
+  height: var(--dot-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--line-dash);
+  border-radius: 50%;
+  background-color: var(--surface);
+  transition:
+    transform var(--d-button) var(--ease-enter),
+    background-color var(--d-button) var(--ease-state),
+    border-color var(--d-button) var(--ease-state);
+}
+
+.dot[data-seen]::before {
+  background-color: var(--line-dash);
+}
+
+.dot[aria-current]::before {
+  border-color: var(--state);
+  background-color: var(--state);
+  transform: scale(1.2);
+}
+
+.dot:active::before {
+  transform: scale(0.97);
+}
+
+/* the current dot presses from its own size, not back to the resting one */
+.dot[aria-current]:active::before {
+  transform: scale(1.16);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dot:hover:not([aria-current])::before {
+    border-color: var(--ink);
+  }
+
+  .close:hover {
+    color: var(--ink);
+  }
+}
+
+/* ---- static stack: narrow windows (< 900 px) ---- */
+.stack {
+  display: grid;
+  gap: var(--s-6);
+  container: tourstack / inline-size;
+}
+
+/* Before the island has run both layouts are in the page; the width picks one (ScreenTour STACK_BELOW_PX: 900) */
+@media (min-width: 900px) {
+  .preStack {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .preCamera {
+    display: none;
+  }
+}
+
+.stepCallout {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  max-width: 62ch;
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.step {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+/* One left-aligned column: every crop is one product frame of the same width (the stack's, capped by
+   --tour-crop-max). Its bands sit inside at one scale, left-aligned; a --line seam runs across the whole frame
+   between bands. A crop narrower than the column leaves the frame's own page colour to its right. */
+.crop {
+  display: grid;
+  /* --crop-width: the widest band at the crop's scale (script); the frame never pads a narrow cut with empty screen */
+  width: min(100%, var(--tour-crop-max), var(--crop-width, 100%));
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: var(--r-small);
+  background: var(--bg);
+}
+
+.band + .band {
+  border-top: 1px solid var(--line);
+}
+
+/* Reduced motion: the same guide with jump cuts (the move lasts 0 ms in script too), no glow fade, no settle. */
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .cue,
+  .cue[data-lit],
+  .spotlight,
+  .spotlight[data-lit],
+  .spotlight[data-lit][data-sweep],
+  .glow,
+  .glow[data-lit],
+  .pop[data-glide],
+  .dot::before,
+  .close {
+    transition: none;
+  }
+
+  .pop {
+    animation: none;
+  }
+}
+
+/* The step badge: the step's number beside the lit frame, the same as its dot or caption, on a side that covers
+   no text (placed in script, badgeAt). --state, like the outline; 26 px. It rides on the glow, above
+   the spotlight's dim. */
+.badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-input);
+  background: var(--state);
+  color: var(--surface);
+  font: 600 var(--t-small) / 1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+

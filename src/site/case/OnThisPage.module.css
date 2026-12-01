@@ -1,0 +1,97 @@
+/* The "On this page" rail: a quiet title, links on a 2 px line (the current one in deep marigold at 600),
+   and a tinted card with a full-width "Book a call" button. */
+.rail {
+  --rail-top: calc(var(--head-stuck) + var(--s-8));
+  /* the scroll box clips everything outside it, keyboard focus rings included: a band inside for the ring (3px + 3px
+     offset), taken back with a negative margin so the content sits where it did */
+  --ring-room: 6px;
+  position: sticky;
+  top: calc(var(--rail-top) - var(--ring-room));
+  align-self: start;
+  padding: var(--ring-room);
+  margin: calc(-1 * var(--ring-room));
+  /* a sticky box keeps its margin inside the grid cell: the rail ends one gap above whatever follows the article */
+  margin-bottom: calc(var(--s-7) - var(--ring-room));
+  /* never taller than the space under the header: on a short window the list scrolls inside the rail */
+  max-height: calc(100dvh - var(--rail-top) - var(--s-7));
+  overflow-y: auto;
+  font-size: var(--t-small);
+}
+
+@media (max-width: 1023px) {
+  .rail {
+    display: none;
+  }
+}
+
+.t {
+  margin-bottom: var(--s-3);
+  font-weight: 600;
+  color: var(--ink-4);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: var(--s-2) 0 var(--s-2) var(--s-4);
+  border-left: 2px solid var(--line);
+  line-height: 1.25rem;
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: color var(--d-button) var(--ease-state), border-color var(--d-button) var(--ease-state);
+}
+
+.link:hover {
+  color: var(--ink);
+  border-left-color: var(--dark-2);
+}
+
+.link[aria-current='true'] {
+  color: var(--ink);
+  border-left-color: var(--state);
+  font-weight: 600;
+}
+
+.cta {
+  margin-top: var(--s-6);
+  padding: var(--nest-small); /* 10: the 10-radius button inside is concentric with the 20 card */
+  border-radius: var(--r-btn);
+  background: var(--tint);
+}
+
+.cta b {
+  display: block;
+  margin-bottom: var(--s-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* the small dark button, full width so the label sits centred; 44 px high for the touch target */
+.book {
+  width: 100%;
+  min-height: var(--target);
+  justify-content: center;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-small);
+  font: 600 var(--t-nav) / 1 var(--font-text);
+  box-shadow: var(--shadow-ring);
+}
+
+/* the CV: secondary to the call, a plain centred link under it */
+.cv {
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--s-1);
+  font: 600 var(--t-small) / var(--lh-small) var(--font-text);
+  color: var(--ink);
+  text-underline-offset: 4px;
+}

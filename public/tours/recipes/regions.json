@@ -1,0 +1,135 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "attributes": {
+      "size": {
+        "width": 1920,
+        "height": 1932
+      }
+    },
+    "before": {
+      "size": {
+        "width": 1920,
+        "height": 1932
+      }
+    },
+    "after": {
+      "size": {
+        "width": 1920,
+        "height": 1932
+      }
+    }
+  },
+  "beats": {
+    "overview": {
+      "image": "attributes",
+      "regions": {
+        "editor": {
+          "x": 161,
+          "y": 70,
+          "width": 1739,
+          "height": 1832
+        }
+      }
+    },
+    "focus-1": {
+      "image": "attributes",
+      "regions": {
+        "workflow": {
+          "x": 161,
+          "y": 188,
+          "width": 1739,
+          "height": 431
+        },
+        "claim-workflow-chips": {
+          "x": 584,
+          "y": 188,
+          "width": 742,
+          "height": 55
+        },
+        "band-workflow": {
+          "x": 1131,
+          "y": 188,
+          "width": 195,
+          "height": 55
+        }
+      }
+    },
+    "focus-2": {
+      "image": "attributes",
+      "regions": {
+        "layer": {
+          "x": 161,
+          "y": 659,
+          "width": 1739,
+          "height": 164
+        },
+        "claim-department-item": {
+          "x": 255,
+          "y": 670,
+          "width": 771,
+          "height": 18
+        },
+        "band-department-name": {
+          "x": 188,
+          "y": 670,
+          "width": 194,
+          "height": 18
+        },
+        "band-department-item": {
+          "x": 945,
+          "y": 670,
+          "width": 81,
+          "height": 18
+        }
+      }
+    },
+    "event-before": {
+      "image": "before",
+      "regions": {
+        "version": {
+          "x": 1394,
+          "y": 137,
+          "width": 485,
+          "height": 308
+        },
+        "claim-version": {
+          "x": 1394,
+          "y": 137,
+          "width": 485,
+          "height": 308
+        },
+        "band-version": {
+          "x": 1479,
+          "y": 137,
+          "width": 300,
+          "height": 308
+        }
+      }
+    },
+    "event-after": {
+      "image": "after",
+      "regions": {
+        "version": {
+          "x": 1394,
+          "y": 137,
+          "width": 485,
+          "height": 308
+        },
+        "claim-version": {
+          "x": 1394,
+          "y": 137,
+          "width": 485,
+          "height": 308
+        },
+        "band-version": {
+          "x": 1479,
+          "y": 137,
+          "width": 300,
+          "height": 308
+        }
+      }
+    }
+  }
+}

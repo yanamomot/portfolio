@@ -1,0 +1,72 @@
+/* Two buttons and one link inside the evidence (tours, panels): primary is the section's one action (the action fill),
+   secondary its pair, link a quiet move in the text (open a tour, see the stop). The page's own buttons are src/ui/Button. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  padding: 0 var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-btn);
+  font: 600 var(--t-body) / 1 var(--font-display);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--d-button) var(--ease-enter),
+    box-shadow var(--d-button) var(--ease-enter),
+    border-color var(--d-button) var(--ease-enter);
+}
+
+.primary {
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: var(--action-ring);
+}
+
+.primary:hover {
+  background: var(--action-hover);
+  box-shadow: var(--action-ring-hover);
+}
+
+/* an outline on whatever surface it stands on: one filled action per block */
+.secondary {
+  background: transparent;
+  border-color: var(--line-dash);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  border-color: var(--ink-4);
+}
+
+/* state-coloured text with an underline, no face; still a 44 px row so it can stand beside the buttons */
+.link {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: var(--w-link) var(--t-body) / 1.3 var(--font-text);
+  color: var(--state);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* the link repeated down a list: the small step in ink-3, underlined, so many of them recede behind the claims */
+.quiet {
+  composes: link;
+  font-size: var(--t-small);
+  color: var(--ink-3);
+}
+
+.quiet:hover {
+  color: var(--state);
+}
+
+/* disabled reads as disabled: no fill, a quiet outline */
+.button[aria-disabled="true"] {
+  border-color: var(--line);
+  background: var(--bg);
+  box-shadow: none;
+  color: var(--ink-4);
+  cursor: not-allowed;
+}

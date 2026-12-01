@@ -1,0 +1,10 @@
+.scene {
+  background-color: var(--dark);
+  background-image:
+    radial-gradient(55% 60% at 96% 100%, color-mix(in srgb, var(--action) 16%, transparent), transparent 65%),
+    var(--mat),
+    linear-gradient(160deg, var(--dark) 0%, var(--dark) 50%, var(--dark-2) 100%);
+  background-size: auto, var(--mat-size), var(--mat-size), auto;
+  color: var(--on-dark);
+  --focus: var(--accent-on-dark);
+}

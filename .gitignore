@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.superpowers/
+
+# archived files (restore by moving back)
+_archive-*/

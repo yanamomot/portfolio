@@ -1,0 +1,160 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "calendar": {
+      "size": {
+        "width": 1920,
+        "height": 1714
+      }
+    },
+    "panel": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "error": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "done": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  },
+  "beats": {
+    "overview": {
+      "image": "calendar",
+      "regions": {
+        "calendar": {
+          "x": 295,
+          "y": 117,
+          "width": 1330,
+          "height": 1577
+        }
+      }
+    },
+    "focus": {
+      "image": "panel",
+      "regions": {
+        "panel": {
+          "x": 20,
+          "y": 166,
+          "width": 1880,
+          "height": 525
+        },
+        "claim-modal": {
+          "x": 636,
+          "y": 390,
+          "width": 648,
+          "height": 301
+        },
+        "band-title": {
+          "x": 860,
+          "y": 409,
+          "width": 200,
+          "height": 53
+        },
+        "band-status": {
+          "x": 830,
+          "y": 527,
+          "width": 260,
+          "height": 45
+        },
+        "band-action": {
+          "x": 1063,
+          "y": 635,
+          "width": 100,
+          "height": 36
+        }
+      }
+    },
+    "event-before": {
+      "image": "error",
+      "regions": {
+        "modal": {
+          "x": 636,
+          "y": 390,
+          "width": 648,
+          "height": 301
+        },
+        "claim-modal": {
+          "x": 636,
+          "y": 390,
+          "width": 648,
+          "height": 301
+        },
+        "claim-error-retry": {
+          "x": 656,
+          "y": 563,
+          "width": 608,
+          "height": 108
+        },
+        "band-title": {
+          "x": 860,
+          "y": 409,
+          "width": 200,
+          "height": 53
+        },
+        "band-counter": {
+          "x": 1237,
+          "y": 518,
+          "width": 27,
+          "height": 18
+        },
+        "band-error": {
+          "x": 656,
+          "y": 563,
+          "width": 357,
+          "height": 18
+        },
+        "band-action": {
+          "x": 1063,
+          "y": 635,
+          "width": 100,
+          "height": 36
+        }
+      }
+    },
+    "event-after": {
+      "image": "done",
+      "regions": {
+        "modal": {
+          "x": 636,
+          "y": 390,
+          "width": 648,
+          "height": 301
+        },
+        "claim-modal": {
+          "x": 636,
+          "y": 390,
+          "width": 648,
+          "height": 301
+        },
+        "band-title": {
+          "x": 860,
+          "y": 409,
+          "width": 200,
+          "height": 53
+        },
+        "band-counter": {
+          "x": 1231,
+          "y": 533,
+          "width": 33,
+          "height": 17
+        },
+        "band-action": {
+          "x": 1063,
+          "y": 635,
+          "width": 100,
+          "height": 36
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+.page {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--s-4);
+  min-height: 100dvh;
+  width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--section) 0;
+}
+
+.title {
+  font-size: var(--t-h2);
+  font-weight: 800;
+  font-variation-settings: "wdth" 80;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.text {
+  font-size: var(--t-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-body);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}

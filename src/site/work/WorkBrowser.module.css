@@ -1,0 +1,52 @@
+/* Under the ERP card. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-7);
+  margin: var(--s-11) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cardWrap {
+  height: 100%;
+}
+
+.also {
+  margin-top: var(--s-9);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--line);
+}
+
+.also > p:first-child {
+  margin-bottom: var(--s-4);
+}
+
+.also ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.also li {
+  font-size: 1.0625rem;
+  line-height: 26px;
+  color: var(--ink-2);
+}
+
+.also b {
+  display: block;
+  margin-bottom: var(--s-1);
+  font: 600 1.25rem / 1.3 var(--font-display);
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .cards,
+  .also ul {
+    grid-template-columns: 1fr;
+  }
+}

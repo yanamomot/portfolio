@@ -1,0 +1,29 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-text);
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: 1.4286;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+/* a 10 px corner mark */
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-left: 2px solid var(--state);
+  border-top: 2px solid var(--state);
+}
+
+.onDark {
+  color: var(--accent-on-dark);
+}
+
+.onDark::before {
+  border-color: var(--action);
+}

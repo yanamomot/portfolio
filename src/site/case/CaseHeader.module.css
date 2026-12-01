@@ -1,0 +1,85 @@
+/* The case header scene: pine inset to --canvas with the --gutter, sliding under the header tab
+   (its height added back as air, then --scene-pad to the first text), lower corners 56, the 32 px drafting grid and a 16 %
+   marigold glow in the lower right; the fact line is a dl with 1 px dividers, stacked on a phone. */
+.hero {
+  composes: scene from '../../ui/Scene.module.css';
+  position: relative;
+  overflow: hidden;
+  margin: calc(-1 * var(--head-h)) var(--canvas-margin) 0;
+  padding: calc(var(--head-h) + var(--scene-pad)) var(--canvas-pad) var(--scene-pad);
+  border-radius: 0 0 var(--r-scene) var(--r-scene);
+}
+
+.hero > p:first-child {
+  margin-bottom: var(--s-4);
+  color: var(--on-dark-2);
+}
+
+.title {
+  max-width: 900px;
+  font-family: var(--font-display);
+  font-size: var(--t-hero);
+  line-height: var(--lh-hero);
+  font-weight: var(--w-hero);
+  letter-spacing: -0.035em;
+  color: var(--on-dark);
+}
+
+.lead {
+  margin-top: var(--s-6);
+  max-width: 770px;
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--on-dark-2);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--s-7);
+}
+
+.facts > div {
+  padding: 0 var(--s-7);
+  border-left: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent);
+}
+
+.facts > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.facts dt {
+  margin-bottom: var(--s-2);
+  font: 600 0.8125rem / 1 var(--font-text);
+  color: var(--on-dark-2);
+}
+
+.facts dd {
+  font: 700 1.125rem / 1.3 var(--font-display);
+  color: var(--on-dark);
+}
+
+/* the NDA line: quiet, 15 px, on-dark-2 (7.9:1 on pine) */
+.nda {
+  margin-top: var(--s-6);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--on-dark-2);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    border-radius: 0 0 var(--r-card) var(--r-card);
+  }
+
+  .facts {
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+
+  .facts > div {
+    padding: 0;
+    border-left: 0;
+  }
+}

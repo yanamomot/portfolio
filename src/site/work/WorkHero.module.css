@@ -1,0 +1,37 @@
+/* The Work page head: h1 56/60 (40/40 on phones), lead under it. */
+.head {
+  max-width: 900px;
+}
+
+.head > p:first-child {
+  margin-bottom: var(--s-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--w-hero);
+  font-size: var(--t-h2);
+  line-height: 60px;
+  letter-spacing: var(--track-display);
+}
+
+.lead {
+  max-width: 770px;
+  margin-top: var(--s-6);
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .title {
+    font-size: 2.5rem;
+    line-height: 40px;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    line-height: 29px;
+  }
+}

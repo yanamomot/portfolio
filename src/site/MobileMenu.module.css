@@ -1,0 +1,105 @@
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  /* the burger's distance from the right edge: the header ends its content on the page's content axis */
+  --menu-pad: calc(var(--canvas-margin) + var(--canvas-pad));
+  --close-top: calc((var(--head-h) - var(--target)) / 2);
+  padding: 0 var(--s-6) var(--s-6);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-y: auto;
+  /* the dialog is rendered inside the header, whose .head sets pointer-events: none (only .in takes clicks) */
+  pointer-events: auto;
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-7);
+  animation: fade var(--d-colour) var(--ease-enter);
+}
+
+.menu::backdrop {
+  background: transparent;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] {
+    animation: none;
+  }
+}
+
+.list {
+  display: grid;
+  gap: var(--s-2);
+  list-style: none;
+  padding: 0;
+}
+
+.list a {
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-h3);
+}
+
+.list a[aria-current='page'] {
+  color: var(--state);
+}
+
+/* the dialog covers the header, so it carries its own close control exactly where the burger is, kept there while the dialog scrolls */
+.close {
+  position: sticky;
+  top: var(--close-top);
+  z-index: 1;
+  flex: none;
+  align-self: flex-end;
+  margin: var(--close-top) calc(var(--menu-pad) - var(--s-6)) var(--close-top) 0;
+  width: var(--target);
+  height: var(--target);
+  border: 0;
+  border-radius: 50%;
+  background: var(--dark);
+  cursor: pointer;
+}
+
+.close i {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--on-dark);
+  transform: rotate(45deg);
+}
+
+.close i + i {
+  transform: rotate(-45deg);
+}
+
+@media (forced-colors: active) {
+  .close i {
+    background: ButtonText;
+  }
+}
+
+.foot {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+}

@@ -1,0 +1,6 @@
+.text {
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}

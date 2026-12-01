@@ -1,0 +1,63 @@
+/* The home page's section frame: content on the page's axis (--wrap, the hero's text
+   edge), --section between sections (112, 80 on phones), eyebrow 16 above the h2, lead 24 below it. */
+.section {
+  padding-block: var(--section);
+  scroll-margin-top: var(--s-6);
+}
+
+.flush {
+  padding-top: var(--s-8);
+}
+
+.tinted {
+  background: var(--tint);
+}
+
+.wrap {
+  width: var(--wrap);
+  margin: 0 auto;
+}
+
+.copy {
+  max-width: 900px;
+}
+
+.center .copy {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.copy > p:first-child {
+  margin-bottom: var(--s-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+.thesis {
+  font-size: var(--t-thesis);
+  line-height: var(--lh-thesis);
+}
+
+.h2 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+}
+
+.lead {
+  max-width: 770px;
+  margin-top: var(--s-6);
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.center .lead {
+  margin-inline: auto;
+}
+

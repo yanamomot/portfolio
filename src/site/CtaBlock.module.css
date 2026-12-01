@@ -1,0 +1,161 @@
+/* Final CTA: pine scene, radius 56, 32 px grid, 16 % marigold glow, copy left, the note card right. */
+.cta {
+  composes: scene from '../ui/Scene.module.css';
+  /* #contact: the heading stays clear of the sticky header (html scroll-padding takes the header) */
+  scroll-margin-top: var(--s-6);
+  margin-inline: var(--canvas-margin); /* same width as the hero, so its text sits on the same axis */
+  position: relative;
+  overflow: hidden;
+  padding: var(--scene-pad) var(--canvas-pad);
+  border-radius: var(--r-scene);
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: var(--s-9);
+  align-items: center;
+}
+
+.cta > * {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .cta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .cta {
+    border-radius: var(--r-card);
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--t-h2-s);
+  line-height: var(--lh-h2-s);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+  color: var(--on-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transition: transform 150ms var(--ease-state);
+  }
+
+  .go:hover .arrow {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 480px) {
+  .actions > a {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+.quiet {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-6);
+  margin-top: var(--s-6);
+  font-size: var(--t-nav);
+}
+
+.quiet a {
+  min-width: var(--target);
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  color: var(--on-dark-2);
+  text-decoration: none;
+  transition: color var(--d-colour) var(--ease-state);
+}
+
+.quiet a:hover {
+  color: var(--on-dark);
+}
+
+/* the "Your question" note: white 20-radius card, a "?" mark on the label */
+.note {
+  justify-self: stretch;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  box-shadow: var(--shadow-ring);
+  color: var(--ink);
+}
+
+.k {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+  font: 600 0.8125rem / 1 var(--font-text);
+  color: var(--state);
+}
+
+.k::before {
+  content: '?';
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--action);
+  color: var(--on-action);
+  font: 700 0.75rem / 1 var(--font-display);
+}
+
+.text {
+  font-size: var(--t-body);
+  line-height: 24px;
+}
+
+.note .mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s-4);
+  margin-top: var(--s-3);
+}
+
+.address,
+.copy {
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--w-link);
+  color: var(--ink);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  min-width: var(--target);
+  justify-content: center;
+  color: var(--state);
+  cursor: pointer;
+}
+
+.copy:hover {
+  text-decoration: underline;
+}

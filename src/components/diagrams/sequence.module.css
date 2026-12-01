@@ -1,0 +1,30 @@
+/* the narrow timeline is drawn on a 232-unit width: capped at 1.14x so its 12-unit text stays 12-14 px on any screen */
+.compact {
+  width: 100%;
+  max-width: 264px;
+}
+
+.axis {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.dot {
+  fill: var(--state);
+}
+
+.stop {
+  fill: var(--bad);
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+
+.msg {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink);
+}

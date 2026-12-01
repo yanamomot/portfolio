@@ -1,0 +1,99 @@
+/* Shared parts of the hand-drawn diagrams, in the site palette: ink text, line strokes, `state` for the live or
+   emphasised box, a dashed muted box for what is gone. */
+.figure {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--ink-3);
+  font-family: var(--font-text);
+}
+
+.caption {
+  max-width: 52ch;
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-3);
+}
+
+.node rect {
+  fill: var(--surface);
+  stroke: var(--line-dash);
+  stroke-width: 1.5;
+}
+
+.node[data-tone="state"] rect {
+  fill: var(--state);
+  stroke: var(--state);
+}
+
+.node[data-tone="muted"] rect {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.node[data-tone="state"] .label {
+  fill: var(--on-dark);
+}
+
+.sub {
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+
+.node[data-tone="state"] .sub {
+  fill: color-mix(in srgb, var(--on-dark) 85%, var(--state));
+}
+
+.group rect {
+  fill: none;
+  stroke: var(--line-dash);
+  stroke-width: 1;
+  stroke-dasharray: 6 5;
+}
+
+.groupTitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--ink-4);
+}
+
+.arrow line {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.arrow[data-broken] line {
+  stroke: color-mix(in srgb, var(--ink-3) 70%, transparent);
+}
+
+.cross line {
+  stroke: var(--bad);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+
+.arrowLabel {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink-3);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+}

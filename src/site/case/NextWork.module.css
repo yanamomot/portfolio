@@ -1,0 +1,124 @@
+/* Next work: the Work page's project card (ProjectCard look: white radius 20, the screen framed 10 px inside, radius 10: concentric), wide, the
+   screen beside the text from 900 px. The whole card is one link to /work. */
+.next {
+  width: var(--wrap);
+  margin: var(--s-12) auto;
+}
+
+.next > p:first-child {
+  margin-bottom: var(--s-4);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  box-shadow: var(--shadow-ring);
+  color: inherit;
+  text-decoration: none;
+}
+
+.peek {
+  height: 260px;
+  margin: var(--nest-small);
+  overflow: hidden;
+  border-radius: var(--r-small);
+  background: var(--tint-2);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 18px 36px -18px color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.peek img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.meta {
+  padding: var(--s-6) var(--s-7);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--w-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.meta p {
+  margin: var(--s-2) 0 var(--s-3);
+  font-size: var(--t-body);
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--tint);
+  color: var(--dark);
+  font: 600 0.8125rem / 1 var(--font-text);
+}
+
+.go {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* keyboard focus: the global ring is --focus (deep marigold, 5.8:1 on the page); it is drawn explicitly here with the
+   card's own radius so the whole card shows it, also while the card lifts */
+.card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.card:hover .go,
+.card:focus-visible .go {
+  color: var(--state);
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .peek {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 300ms var(--ease-large);
+  }
+
+  .peek img {
+    transition: transform 1.2s var(--ease-large);
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-5px);
+  }
+
+  .card:hover .peek img,
+  .card:focus-visible .peek img {
+    transform: translateY(-60px);
+  }
+
+  .go {
+    transition: color var(--d-button) var(--ease-state);
+  }
+}

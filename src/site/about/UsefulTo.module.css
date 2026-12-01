@@ -1,0 +1,62 @@
+/* Teams I fit best: three white 20-radius cards, the grid stretches them to one height. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  gap: var(--s-7);
+  margin-top: var(--s-7);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-7);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  box-shadow: var(--shadow-ring);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 28px;
+  font-weight: var(--w-display);
+}
+
+.line {
+  margin: var(--s-2) 0 var(--s-3);
+  font-size: var(--t-body);
+  line-height: 24px;
+  color: var(--ink-2);
+}
+
+.proof {
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--s-2);
+  font: 600 var(--t-small) / var(--lh-small) var(--font-text);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.proof:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fit {
+  margin-top: var(--s-7);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+}

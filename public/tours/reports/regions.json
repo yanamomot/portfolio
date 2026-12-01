@@ -1,0 +1,221 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "list": {
+      "size": {
+        "width": 1920,
+        "height": 1118
+      }
+    },
+    "week": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "prices": {
+      "size": {
+        "width": 1920,
+        "height": 1099
+      }
+    },
+    "loading": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "closers": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "fix": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "fixed": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  },
+  "beats": {
+    "overview-list": {
+      "image": "list",
+      "regions": {
+        "list": {
+          "x": 91,
+          "y": 78,
+          "width": 1756,
+          "height": 1010
+        },
+        "claim-list": {
+          "x": 200,
+          "y": 93,
+          "width": 500,
+          "height": 981
+        }
+      }
+    },
+    "overview": {
+      "image": "week",
+      "regions": {}
+    },
+    "focus": {
+      "image": "week",
+      "regions": {
+        "claim-extra-pay": {
+          "x": 859,
+          "y": 204,
+          "width": 156,
+          "height": 137
+        },
+        "extra-pay-column": {
+          "x": 1789,
+          "y": 204,
+          "width": 131,
+          "height": 317
+        },
+        "band-bonus-day": {
+          "x": 859,
+          "y": 204,
+          "width": 156,
+          "height": 137
+        },
+        "band-extra-pay": {
+          "x": 1789,
+          "y": 204,
+          "width": 131,
+          "height": 317
+        }
+      }
+    },
+    "focus-threshold": {
+      "image": "prices",
+      "regions": {
+        "prices": {
+          "x": 276,
+          "y": 151,
+          "width": 1368,
+          "height": 245
+        },
+        "claim-threshold": {
+          "x": 276,
+          "y": 151,
+          "width": 798,
+          "height": 245
+        },
+        "band-threshold-rule": {
+          "x": 291,
+          "y": 251,
+          "width": 320,
+          "height": 64
+        },
+        "band-threshold-values": {
+          "x": 884,
+          "y": 151,
+          "width": 190,
+          "height": 245
+        }
+      }
+    },
+    "focus-loading": {
+      "image": "loading",
+      "regions": {
+        "loader": {
+          "x": 894,
+          "y": 560,
+          "width": 132,
+          "height": 129
+        },
+        "claim-loading": {
+          "x": 894,
+          "y": 560,
+          "width": 132,
+          "height": 129
+        },
+        "period": {
+          "x": 1071,
+          "y": 70,
+          "width": 442,
+          "height": 36
+        }
+      }
+    },
+    "event-before": {
+      "image": "closers",
+      "regions": {
+        "worker": {
+          "x": 0,
+          "y": 341,
+          "width": 1920,
+          "height": 60
+        },
+        "band-worker-name": {
+          "x": 15,
+          "y": 356,
+          "width": 98,
+          "height": 29
+        },
+        "band-error-day": {
+          "x": 704,
+          "y": 341,
+          "width": 156,
+          "height": 60
+        }
+      }
+    },
+    "event-fix": {
+      "image": "fix",
+      "regions": {
+        "modal": {
+          "x": 532,
+          "y": 265,
+          "width": 857,
+          "height": 551
+        },
+        "band-fix-title": {
+          "x": 831,
+          "y": 287,
+          "width": 257,
+          "height": 35
+        },
+        "band-fix-size": {
+          "x": 786,
+          "y": 409,
+          "width": 250,
+          "height": 37
+        }
+      }
+    },
+    "event-after": {
+      "image": "fixed",
+      "regions": {
+        "worker": {
+          "x": 0,
+          "y": 194,
+          "width": 1920,
+          "height": 205
+        },
+        "band-worker-name": {
+          "x": 15,
+          "y": 209,
+          "width": 98,
+          "height": 29
+        },
+        "band-size": {
+          "x": 1243,
+          "y": 265,
+          "width": 190,
+          "height": 134
+        }
+      }
+    }
+  }
+}

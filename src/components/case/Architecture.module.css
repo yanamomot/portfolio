@@ -1,0 +1,15 @@
+/* Both layouts of each diagram are in the HTML; the width picks one. A media query read in script gave the
+   wide layout on first paint and swapped in the taller phone layout after hydration, which pushed the page down. */
+.narrow {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .narrow {
+    display: block;
+  }
+
+  .wide {
+    display: none;
+  }
+}

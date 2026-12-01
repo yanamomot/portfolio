@@ -1,0 +1,89 @@
+.figure {
+  position: relative;
+  margin: 0;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--s-2);
+  align-items: end;
+  height: 220px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-1);
+  height: 100%;
+  font-size: var(--t-micro);
+  line-height: 1.2;
+  color: var(--ink-4);
+}
+
+.value {
+  font: 600 0.8125rem/1 var(--font-text);
+  color: var(--ink);
+}
+
+/* a bar is its share of the 140 px lane: 100 % fills it */
+.bar {
+  width: 100%;
+  height: calc(var(--v) * 1.4px);
+  border-radius: var(--s-2) var(--s-2) 0 0;
+  background: var(--state);
+}
+
+.quarter {
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-mono);
+}
+
+.year {
+  color: var(--ink-4);
+}
+
+.caption {
+  margin-top: var(--s-4);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-4);
+}
+
+@media (max-width: 639px) {
+  .bars {
+    gap: var(--s-1);
+    height: 190px;
+  }
+
+  .value {
+    font-size: var(--t-micro);
+  }
+}
+
+/* nine columns on the narrowest phones would be under 21 px wide: the numbers keep the 12 px floor (the % sign goes, the
+   caption says share) and the chart scrolls sideways instead of squeezing */
+@media (max-width: 359px) {
+  .figure {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .figure > .caption {
+    position: sticky;
+    left: 0;
+    max-width: 100%;
+  }
+
+  .bars {
+    gap: var(--s-1);
+    min-width: 300px;
+  }
+
+  .pct {
+    display: none;
+  }
+}

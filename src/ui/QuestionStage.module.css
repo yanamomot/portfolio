@@ -1,0 +1,274 @@
+/* Question → Sketch → Shipped: a 36-radius drafting canvas, pine (white grid, marigold glow) or sage
+   (ink grid). The question note, the sketch boxes and arrows, and the shipped card. Entrance only under html.js with
+   motion allowed; under reduced motion and without scripts everything is in its final place. */
+.stage {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--s-4);
+  min-height: 460px;
+  min-width: 0;
+  padding: var(--s-8); /* 40, more than the 36 radius: the cards inside never reach the corner arc */
+  overflow: hidden;
+  border-radius: var(--r-card);
+}
+
+.pine {
+  background-color: var(--dark);
+  background-image:
+    var(--mat),
+    radial-gradient(50% 60% at 100% 100%, color-mix(in srgb, var(--action) 35%, transparent), transparent 70%);
+  background-size: var(--mat-size), var(--mat-size), auto;
+  --focus: var(--accent-on-dark);
+}
+
+.sage {
+  background-color: var(--tint-1);
+  background-image: var(--mat-light);
+  background-size: var(--mat-size);
+}
+
+.note,
+.shipped {
+  width: 100%;
+  max-width: 460px;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+}
+
+.note {
+  box-shadow: var(--shadow-ring);
+}
+
+.k {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+  font: 600 0.8125rem / 1 var(--font-text);
+}
+
+.k::before {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font: 700 0.75rem / 1 var(--font-display);
+}
+
+.note .k {
+  color: var(--state);
+}
+
+.note .k::before {
+  content: '?';
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.text {
+  font-size: var(--t-body);
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.note small {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+.sketch {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: var(--r-btn);
+  background: color-mix(in srgb, var(--surface) 35%, transparent);
+}
+
+.pine .sketch {
+  border-color: color-mix(in srgb, var(--on-dark) 28%, transparent);
+  background: color-mix(in srgb, var(--on-dark) 4%, transparent);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.box {
+  padding: var(--s-3) var(--s-4);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-small);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--ink);
+  font: 500 1rem / 1.35 var(--font-text);
+}
+
+.pine .box {
+  border-color: var(--on-dark);
+  background: color-mix(in srgb, var(--on-dark) 6%, transparent);
+  color: var(--on-dark);
+}
+
+.pine .hot,
+.hot {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.off {
+  border-style: dashed;
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+.pine .off {
+  color: var(--on-dark-2);
+}
+
+.wire {
+  position: relative;
+  flex: 1;
+  min-width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  color: var(--ink);
+  transform-origin: left;
+}
+
+.pine .wire {
+  color: var(--on-dark);
+}
+
+.wire::after {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--s-1));
+  right: -1px;
+  border: 4.5px solid transparent;
+  border-right: 0;
+  border-left: 7px solid currentColor;
+}
+
+.sub {
+  font: 600 0.8125rem / 1 var(--font-text);
+  color: var(--ink-2);
+}
+
+.pine .sub {
+  color: var(--on-dark-2);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+
+.split > div {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.shipped {
+  justify-self: end;
+  box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.shipped .k {
+  color: var(--dark);
+}
+
+.shipped .k::before {
+  content: '✓';
+  background: var(--dark);
+  color: var(--accent-on-dark);
+}
+
+.shipped b {
+  display: block;
+  font: 700 1.375rem / 1.2 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.shipped span {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .stage [data-part] {
+    opacity: 0;
+    transform: translateY(var(--rise-text));
+    transition:
+      opacity var(--d-text) var(--ease-enter),
+      transform var(--d-text) var(--ease-enter);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  :global(html.js) .stage .wire {
+    opacity: 1;
+    transform: scaleX(0);
+    transition: transform var(--d-large) var(--ease-large);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  :global(html.js) .stage .shipped {
+    transition-delay: calc(500ms + var(--i, 0) * var(--stagger));
+  }
+
+  :global(html.js) .in [data-part] {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html.js) .in .wire {
+    transform: none;
+  }
+
+  .in .shipped {
+    /* one slow cycle of 4.5 s, then still (WCAG 2.2.2: auto-started motion stops within 5 s) */
+    animation: drift 4.5s ease-in-out 2.5s 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .stage {
+    min-height: 0;
+    padding: var(--nest-btn); /* 16: the 20-radius cards inside are concentric with the 36 stage */
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .row .wire {
+    flex: 0 0 24px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

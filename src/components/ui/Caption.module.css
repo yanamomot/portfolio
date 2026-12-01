@@ -1,0 +1,43 @@
+/* The one small label of the evidence: mono 12, caps, tracked, ink-4, one line. A section's eyebrow, a field's
+   caption, a column head, the line under a frame. Another module takes it with `composes: caption from ".../ui/Caption.module.css"`. */
+.caption {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: var(--track-micro);
+  line-height: var(--lh-micro);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* the stitch: a short line before an eyebrow */
+.stitch {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.stitch::before {
+  content: "";
+  flex: none;
+  width: var(--s-6);
+  border-top: 2px solid var(--state);
+}
+
+/* on a dark canvas the caption takes the quiet on-dark step and the line the accent; a light surface inside it takes the light colours back */
+:global([data-ground="dark"]) .caption {
+  color: var(--on-dark-2);
+}
+
+:global([data-ground="dark"]) .stitch::before {
+  border-color: var(--accent-on-dark);
+}
+
+:global([data-ground="light"]) .caption {
+  color: var(--ink-4);
+}
+
+:global([data-ground="light"]) .stitch::before {
+  border-color: var(--state);
+}

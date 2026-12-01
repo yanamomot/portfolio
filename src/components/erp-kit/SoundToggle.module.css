@@ -1,0 +1,65 @@
+/* The switch, same as demos/ShellControls Switch: off is an ink knob on a white track with an ink-2 edge. */
+.toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 var(--t-small)/1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: var(--target);
+  height: 24px;
+  border: 1px solid var(--ink-2);
+  border-radius: var(--erp-r);
+  background: var(--surface);
+  transition: background-color var(--d-colour) var(--ease-state), border-color var(--d-colour) var(--ease-state);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--erp-r);
+  background: var(--ink);
+  transition: transform var(--d-button) var(--ease-state), background-color var(--d-colour) var(--ease-state);
+}
+
+.toggle[aria-checked="true"] .track {
+  border-color: var(--state);
+  background: var(--state);
+}
+
+.toggle[aria-checked="true"] .thumb {
+  background: var(--surface);
+  transform: translateX(20px);
+}
+
+/* the focus ring sits on the track, as on the Switch */
+.toggle:focus-visible {
+  outline: none;
+}
+
+.toggle:focus-visible .track {
+  outline: 2px solid var(--state);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}

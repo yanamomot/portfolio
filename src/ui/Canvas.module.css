@@ -1,0 +1,39 @@
+.canvas {
+  display: block;
+  border-radius: var(--r-card);
+  box-shadow: var(--ring);
+  color: inherit;
+}
+
+.surface {
+  background: var(--surface);
+  --focus: var(--state);
+}
+
+
+
+
+.dark {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark) 45%, var(--dark-2) 100%);
+  color: var(--on-dark);
+  box-shadow: var(--ring-dark);
+  --focus: var(--accent-on-dark);
+}
+
+.interactive {
+  transition:
+    transform var(--d-card) var(--ease-lift),
+    box-shadow var(--d-card) var(--ease-lift);
+}
+
+.interactive :global([data-title]) {
+  transition: color var(--d-colour) var(--ease-state);
+}
+
+.interactive:hover {
+  transform: translateY(-6px);
+}
+
+.interactive:hover :global([data-title]) {
+  color: var(--state);
+}

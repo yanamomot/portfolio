@@ -1,0 +1,26 @@
+/* The reading grid: the rail on the left (220), a 64 gap, the article up to 848; one column under 1024. */
+.grid {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--col-case));
+  gap: var(--s-11);
+  width: var(--wrap);
+  margin: var(--section) auto 0;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--s-9);
+  }
+}
+
+.read {
+  min-width: 0;
+  font-size: var(--t-read);
+  line-height: var(--lh-read);
+  color: var(--ink-2);
+}
+
+.read p + p {
+  margin-top: var(--s-5);
+}

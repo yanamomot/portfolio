@@ -1,0 +1,21 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  color: var(--state);
+  font-weight: var(--w-link);
+}
+
+.arrow {
+  transition: transform var(--d-colour) var(--ease-state);
+}
+
+.link:hover .arrow {
+  transform: translateX(var(--s-1));
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

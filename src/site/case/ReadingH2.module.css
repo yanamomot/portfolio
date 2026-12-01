@@ -1,0 +1,49 @@
+/* A reading section: eyebrow, H2 56/60 (36/40 on a phone), the lead 20/28, then the copy and evidence. */
+.section {
+  scroll-margin-top: var(--s-8); /* + the header (html scroll-padding) */
+  padding-bottom: var(--s-11);
+}
+
+/* under 1024 the sticky section bar sits below the header: gap + bar + breathing room (the header is in html scroll-padding) */
+@media (max-width: 1023px) {
+  .section {
+    scroll-margin-top: calc(var(--s-2) + var(--target) + var(--s-4));
+  }
+}
+
+.section > p:first-child {
+  margin-bottom: var(--s-4);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.lead {
+  max-width: 770px;
+  margin-top: var(--s-6);
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+}
+
+.copy {
+  margin-top: var(--s-5);
+}
+
+/* the evidence sits under the copy; its components set their own type, so the 18 px reading size does not reach them */
+.slot {
+  margin-top: var(--s-7);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+}
+
+.slot:empty {
+  display: none;
+}

@@ -1,0 +1,91 @@
+/* Outcome: a white card with a ring, the report framed inside it, three results under hairlines. */
+.card {
+  padding: var(--s-9);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-ring);
+}
+
+.title {
+  font: var(--w-display) 1.875rem / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.text {
+  max-width: 560px;
+  margin-top: var(--s-3);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+
+.shot {
+  margin: var(--s-7) 0 0;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1170 / 440;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: var(--r-frame);
+  box-shadow: var(--shadow-ring);
+}
+
+.shot figcaption {
+  margin-top: var(--s-3);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8);
+  margin: var(--s-9) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.rows h3 {
+  font: var(--w-display) var(--t-h3) / var(--lh-h3) var(--font-display);
+  color: var(--ink);
+}
+
+.rows p {
+  margin-top: var(--s-2);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+
+/* phones: the left of the report, larger, so its numbers stay readable */
+@media (max-width: 639px) {
+  .card {
+    padding: var(--s-6);
+  }
+
+  .title {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  /* wide enough to keep Tuesday, where the caption's green $ sits */
+  .img {
+    aspect-ratio: 1020 / 440;
+  }
+
+  .rows {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+}

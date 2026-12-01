@@ -1,0 +1,174 @@
+/* The factory map: a 3×3 of white cards, one per module in the order a mattress meets them, joined by one
+   dashed path through their centres. A card's lit dots are my share of the module's code. A phone stacks the cards in
+   path order with the path down the side. */
+.map {
+  position: relative;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+  list-style: none;
+}
+
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.route polyline {
+  fill: none;
+  stroke: var(--line-dash);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.cell {
+  display: flex;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-3);
+  width: 100%;
+  /* no fixed height: a row takes its tallest card and every foot sits on the bottom edge (1fr above it) */
+  padding: var(--s-4);
+  border: 0;
+  border-radius: var(--r-small);
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition:
+    box-shadow var(--d-text) var(--ease-state),
+    transform var(--d-card) var(--ease-lift);
+}
+
+.tile:hover,
+.tile[data-open] {
+  box-shadow:
+    0 0 0 1px var(--state),
+    var(--lift);
+  transform: translateY(-3px);
+}
+
+.tile:hover .name,
+.tile[data-open] .name {
+  color: var(--state);
+}
+
+/* a module mostly built by teammates: a plain card with a dashed edge */
+.tile[data-partly] {
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line-dash);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.step {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--state);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--t-sub);
+  font-weight: var(--w-display);
+  letter-spacing: var(--track-h3);
+  line-height: 1.2;
+  transition: color var(--d-colour) var(--ease-state);
+}
+
+.line {
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-3);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+}
+
+.windows {
+  display: grid;
+  grid-template-columns: repeat(8, 8px);
+  gap: var(--s-1);
+}
+
+.windows i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.windows i[data-lit] {
+  background: var(--state);
+}
+
+.share {
+  font-size: var(--t-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 719px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+    padding-left: var(--s-4);
+  }
+
+  .cell {
+    grid-row: auto !important;
+    grid-column: auto !important;
+  }
+
+  .tile {
+    min-height: 0;
+  }
+
+  /* the path runs down the left edge, through every card's start */
+  .route {
+    display: none;
+  }
+
+  .grid::before {
+    content: "";
+    position: absolute;
+    top: var(--s-4);
+    bottom: var(--s-4);
+    left: 6px;
+    border-left: 2px dashed var(--line-dash);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover,
+  .tile[data-open] {
+    transform: none;
+  }
+}

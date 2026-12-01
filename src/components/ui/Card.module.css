@@ -1,0 +1,22 @@
+/* A card is one self-contained object (a lesson, a decision): the surface, a 1 px line ring and the 26 px radius. No lift: a card here is read, not clicked. */
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  padding: var(--s-6);
+  border-radius: var(--r-sub);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.card[data-interactive="true"]:focus-within {
+  outline: 2px solid var(--state);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .card {
+    padding: var(--s-4);
+  }
+}

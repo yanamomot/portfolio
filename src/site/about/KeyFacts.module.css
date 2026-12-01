@@ -1,0 +1,63 @@
+/* The practical list: one white 36-radius card, rows on a hairline, the label 190 wide. */
+.table {
+  display: block;
+  padding: var(--s-4) var(--s-8);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-ring);
+}
+
+.table tbody {
+  display: block;
+}
+
+.table tr {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--t-body);
+  line-height: 24px;
+}
+
+.table tr:first-child {
+  border-top: 0;
+}
+
+.th {
+  color: var(--ink-2);
+  font-weight: 400;
+  text-align: left;
+}
+
+.td {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.link {
+  /* a 44 px hit area that does not grow the row: padding out, margin back in */
+  display: inline-block;
+  padding-block: calc((var(--target) - 1lh) / 2);
+  margin-block: calc((var(--target) - 1lh) / -2);
+  color: var(--state);
+  font-weight: var(--w-link);
+  transition: color var(--d-colour) var(--ease-state);
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .table {
+    padding: var(--s-2) var(--s-6);
+  }
+
+  .table tr {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

@@ -1,0 +1,26 @@
+/* One grid cell holds the shown content and, invisible over it, every other text it can take: the cell keeps the size
+   of the largest, whichever is shown, so nothing around it reflows when it changes. */
+.cell {
+  display: inline-grid;
+  place-items: center;
+}
+
+.block {
+  display: grid;
+  place-items: stretch;
+}
+
+.cell > *,
+.block > * {
+  grid-area: 1 / 1;
+}
+
+/* drawn from the attribute, not a text node: never read, never found as content, never selected or copied */
+.ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ghost::after {
+  content: attr(data-text);
+}

@@ -1,0 +1,99 @@
+/* BtnCustomLayout.scss: .custom-btn-layout + .btn-blue / .btn-link-calendar / .btn-red */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  height: var(--erp-control);
+  padding: 5px 15px;
+  border: 0;
+  border-radius: var(--erp-radius);
+  font-family: var(--erp-font);
+  font-size: var(--erp-text-size);
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--erp-ease-out);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--erp-focus);
+  outline-offset: 2px;
+  border-radius: var(--erp-radius);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.primary {
+  background-color: var(--erp-btn-primary-bg);
+  color: var(--erp-btn-primary-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) {
+    background-color: var(--erp-btn-primary-hover);
+  }
+}
+
+/* link&calendar: transparent on any background, hover shades what is behind */
+.cancel {
+  background-color: transparent;
+  color: var(--erp-btn-cancel-fg);
+  box-shadow: inset 0 0 0 1px var(--erp-btn-cancel-line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cancel:hover:not(:disabled) {
+    background-color: var(--erp-btn-cancel-hover);
+  }
+}
+
+.danger {
+  background-color: var(--erp-btn-danger-bg);
+  color: var(--erp-btn-danger-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .danger:hover:not(:disabled) {
+    background-color: var(--erp-btn-danger-hover);
+  }
+}
+
+/* apply + dark-green, with the three-layer shadow (the order form's ORDER) */
+.green {
+  background-color: var(--erp-btn-green-bg);
+  color: var(--erp-btn-green-fg);
+  box-shadow:
+    0 1px 5px 0 var(--erp-btn-shadow-1),
+    0 2px 2px 0 var(--erp-btn-shadow-2),
+    0 3px 1px -2px var(--erp-btn-shadow-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .green:hover:not(:disabled) {
+    background-color: var(--erp-btn-green-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}

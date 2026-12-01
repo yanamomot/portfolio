@@ -1,0 +1,290 @@
+/*
+ * Two truck planner windows: TruckPlannerTopControl (.Control, .Wrapper), the session area of
+ * TruckPlannerInteractionButtons (.TimerWrapper, .Text), TruckPlannerSessionTimer (.Timer),
+ * TruckPlannerColumn / ColumnHeader / GroupListItem / OrderType. Inside the windows only --erp-* tokens;
+ * the labels above them are the site's own world.
+ */
+/* the pair fills the design box FitFrame lays it out in (Demo.tsx: 378 high side by side, 2 x 327 + 16 stacked) */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  height: 100%;
+}
+
+.slot {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  height: 100%;
+  min-width: 0;
+}
+
+/* site world: whose screen this is, a step under the shell title (0.9375rem bold) */
+.slotLabel {
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.readOnly {
+  font-weight: 400;
+}
+
+/* the frame and the mirrored countdown under it */
+.stack {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* a phone landscape: the pair is scaled to the height under the top bar, the title bar and the one-row controls (the
+   shell measures that room, Demo fitReserve), down to this floor */
+@media (max-height: 500px) and (orientation: landscape) {
+  .stack {
+    --fit-hmin: 0.6;
+  }
+}
+
+/* site world: the product's 10px countdown mirrored large, from the same clock */
+.mirror {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mirrorTime {
+  color: var(--ok);
+  font-family: var(--font-display);
+  font-size: var(--t-h2-s);
+  font-weight: var(--w-hero);
+  font-variant-numeric: tabular-nums;
+  vertical-align: -3px;
+}
+
+/* a phone landscape: the mirrored clock a size down, so the pair gets that height and its buttons stay 24 px targets
+   (WCAG 2.5.8) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mirrorTime {
+    font-size: var(--t-h3);
+  }
+}
+
+/* .Control: 15px 20px, a rule under it */
+.control {
+  padding: var(--erp-gap-m) var(--erp-gap-l);
+  border-bottom: 1px solid var(--erp-planner-line);
+}
+
+/* .Wrapper: 10px between buttons; in the narrow window the row wraps, the timer under STOP SESSION keeps its room */
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 22px var(--erp-gap-s);
+  /* room for the holder's longest state (locked: three rows of 36px controls, 22px apart for the timer), so
+     locking, handing over or the expiry never move the demo's controls below the screens */
+  min-height: calc(3 * var(--erp-control) + 2 * 22px);
+}
+
+/* .TimerWrapper: the countdown hangs under its button or text */
+.timerWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  height: var(--erp-control);
+}
+
+.sessionBtn {
+  width: 165px;
+}
+
+.refreshBtn {
+  width: 135px;
+}
+
+/* a button whose reason hangs under it, as the countdown hangs under STOP SESSION (the row's 22px gap is its room) */
+.hung {
+  position: relative;
+}
+
+/* site world inside the window: the reason a control is off; --erp-fg on the window's own ground */
+.hint {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  color: var(--erp-fg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* off, not hidden: aria-disabled controls keep their place and read as unavailable */
+.refreshBtn[aria-disabled="true"],
+.hung > button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.lockBtn {
+  width: 152px;
+}
+
+/* the product's glyph after the label (ButtonBodyWithLoader body: text, then the <img>) */
+.btnIcon {
+  display: inline-flex;
+  margin-left: 8px;
+  vertical-align: -2px;
+}
+
+/* .Text + .SessionText */
+.sessionBy {
+  overflow: hidden;
+  color: var(--erp-fg);
+  font-size: var(--erp-text-size);
+  font-weight: 500;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .Timer: 10px, under the wrapper */
+.timer {
+  position: absolute;
+  top: calc(100% + 1.5px);
+  left: 0;
+  color: var(--erp-planner-timer);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* the page under the header: the column takes the rest, so both windows end level */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---------- TruckPlannerColumn ---------- */
+.column {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--erp-page);
+}
+
+/* TruckPlannerColumnHeader: 30px, name left, ft³ right */
+.columnHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min-content;
+  align-items: center;
+  column-gap: var(--erp-gap-s);
+  height: 30px;
+  padding-inline: 5px;
+}
+
+.truckName {
+  overflow: hidden;
+  color: var(--erp-fg);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.volume {
+  color: var(--erp-planner-volume);
+  font-size: var(--erp-text-size);
+  font-weight: 500;
+  line-height: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* .ScrollableContent 5px, .List 2px between items */
+.list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2px;
+  padding: 5px;
+}
+
+/* TruckPlannerGroupListItem: order (with its type), pieces, ft³ */
+.item {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(35px, 1fr) minmax(65px, 1fr);
+  align-items: center;
+  column-gap: 1px;
+  cursor: pointer;
+}
+
+/*
+ * Without the session the product only passes disabled to dnd-kit's useDraggable (itemDraggingDisabled) and skips
+ * the selection click: nothing changes on screen (the pointer cursor follows selectionDisabled, which is about
+ * ctrl/shift selection, not the session). The demo marks it with data-drag-disabled and draws nothing either.
+ */
+
+.first {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.orderType {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  background-color: var(--erp-planner-cell-bg);
+  color: var(--erp-fg);
+  font-size: var(--erp-text-size);
+  line-height: 17px;
+  user-select: none;
+}
+
+.value {
+  flex-grow: 1;
+  overflow: hidden;
+  padding-right: 5px;
+  background-color: var(--erp-planner-cell-bg);
+  color: var(--erp-fg);
+  font-size: var(--erp-text-size);
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pad {
+  padding-left: 5px;
+}
+
+/* phones and narrow columns (FitFrame's container under 740 x 0.8 = 592px): the two screens one above the other,
+   without the header bar (Demo.tsx). Both windows are alike: the session area with room for its longest state and the
+   truck plan under it, the holder's included (the table the holder edits is never hidden, at any slot width).
+   A container query, so the server HTML has the same layout before any script runs. */
+@container (width < 592px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  .slot [data-header] {
+    display: none;
+  }
+}

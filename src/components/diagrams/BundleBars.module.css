@@ -1,0 +1,43 @@
+.figure {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-text);
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.before {
+  fill: var(--line);
+}
+
+.after {
+  fill: var(--state);
+}
+
+.value,
+.valueAfter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+
+.valueAfter {
+  font-weight: 600;
+  fill: var(--state);
+}
+
+.caption {
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-3);
+}

@@ -1,0 +1,134 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "before": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "currency": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "refused": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "overload": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  },
+  "beats": {
+    "overview": {
+      "image": "before",
+      "regions": {
+        "grid": {
+          "x": 0,
+          "y": 50,
+          "width": 1920,
+          "height": 1010
+        }
+      }
+    },
+    "focus-2": {
+      "image": "before",
+      "regions": {
+        "session": {
+          "x": 332,
+          "y": 65,
+          "width": 165,
+          "height": 50
+        },
+        "claim-session": {
+          "x": 332,
+          "y": 65,
+          "width": 165,
+          "height": 50
+        }
+      }
+    },
+    "event-before": {
+      "image": "before",
+      "regions": {
+        "truck": {
+          "x": 1461,
+          "y": 117,
+          "width": 459,
+          "height": 663
+        },
+        "claim-truck-header": {
+          "x": 1690,
+          "y": 117,
+          "width": 230,
+          "height": 30
+        }
+      }
+    },
+    "focus-1": {
+      "image": "currency",
+      "regions": {
+        "header": {
+          "x": 1690,
+          "y": 113,
+          "width": 230,
+          "height": 39
+        },
+        "claim-truck-header": {
+          "x": 1690,
+          "y": 113,
+          "width": 230,
+          "height": 39
+        },
+        "column-headings": {
+          "x": 1690,
+          "y": 147,
+          "width": 230,
+          "height": 22
+        }
+      }
+    },
+    "event-refused": {
+      "image": "refused",
+      "regions": {
+        "truck": {
+          "x": 1461,
+          "y": 117,
+          "width": 459,
+          "height": 663
+        }
+      }
+    },
+    "event-after": {
+      "image": "overload",
+      "regions": {
+        "truck": {
+          "x": 1461,
+          "y": 117,
+          "width": 459,
+          "height": 663
+        },
+        "claim-truck-header": {
+          "x": 1690,
+          "y": 117,
+          "width": 230,
+          "height": 30
+        },
+        "capacity-tooltip": {
+          "x": 1518,
+          "y": 114,
+          "width": 302,
+          "height": 37
+        }
+      }
+    }
+  }
+}

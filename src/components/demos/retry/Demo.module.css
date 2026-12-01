@@ -1,0 +1,482 @@
+/*
+ * The fullscreen ScanModal's left column (ScanModal.scss: .scan-modal-scanning-time, .input-box-scanning,
+ * .input-box-scanning-step-title, #scan-modal-input, .panel-status-scanning.default,
+ * .scan-modal-btns-scan-type*), the description panel (.info-line-single), the toast stack
+ * (CustomToastInfo, top-end, p-3) and OfflinePage.module.scss. Inside the kiosk only --erp-* tokens;
+ * the time line under it is the site's own world.
+ */
+.stack {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  /* the kiosk and the demo's own controls share one viewport: the shell measures the room round the screen
+     (Demo fitReserve) and FitFrame caps the scale by it, never under 0.72 */
+}
+
+/* a phone landscape only: the kiosk may shrink to the height that is left above its controls, which wrap to two lines
+   there (FitFrame reads --fit-hmin; the planner's floor, text still about 9 px). Every other viewport keeps the 0.72
+   floor. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .stack {
+    --fit-hmin: 0.6;
+  }
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  column-gap: var(--erp-gap-m);
+  height: 100%;
+  padding: var(--erp-gap-l);
+  color: var(--erp-scan-text);
+}
+
+/* .left-side-scanning */
+.left {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--erp-gap-m);
+  min-height: 0;
+}
+
+.time {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  padding: 15px;
+  border: 1px solid var(--erp-scan-time-line);
+  border-radius: var(--erp-radius);
+}
+
+.time span {
+  font-size: 51px;
+  font-weight: 700;
+  line-height: 66px;
+  font-variant-numeric: tabular-nums;
+  color: var(--erp-scan-text);
+}
+
+/* .input-box-scanning: framed in the step's colour */
+.inputBox {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid var(--step-line);
+  border-radius: var(--erp-radius);
+  text-align: center;
+  /* the scanned code is sized by this box (cqi below), so a narrower screen shrinks it instead of cutting it */
+  container-type: inline-size;
+}
+
+.stepTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid var(--step-line);
+  border-radius: var(--erp-radius);
+  background-color: var(--step-bg);
+  color: var(--step-fg);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+/* #scan-modal-input: 25px bold, centred; disabled (the scanned code waits) while the attempts run */
+.scanInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--erp-radius);
+  background: var(--erp-scan-panel-bg);
+  color: var(--erp-scan-text);
+  font-family: var(--erp-font);
+  /* 25px as the product has it while the box holds the code (318 px and up); smaller only below that */
+  font-size: clamp(14px, 7.8cqi, 25px);
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--erp-scan-text);
+}
+
+.scanInput::placeholder {
+  color: var(--erp-scan-placeholder);
+  text-transform: uppercase;
+  opacity: 1;
+}
+
+.scanInput:focus-visible {
+  outline: 2px solid var(--erp-focus);
+  outline-offset: 2px;
+}
+
+.scanInput[data-waiting] {
+  color: var(--erp-scan-input-disabled);
+  -webkit-text-fill-color: var(--erp-scan-input-disabled);
+  cursor: progress;
+}
+
+/* .panel-status-scanning.default: no answer yet */
+.panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--erp-scan-panel-line);
+  border-radius: var(--erp-radius);
+  background-color: var(--erp-scan-panel-bg);
+}
+
+/* .scan-modal-btns-scan-type: three equal modes, FORWARD active */
+.modes {
+  display: flex;
+  flex: none;
+  height: 56px;
+}
+
+.mode {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid;
+  color: var(--erp-scan-mode-fg-light);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+}
+
+.mode[data-mode="reverse"] {
+  border-color: var(--erp-scan-mode-reverse-line);
+  border-radius: var(--erp-radius) 0 0 var(--erp-radius);
+  background-color: var(--erp-scan-mode-reverse-bg);
+}
+
+.mode[data-mode="readonly"] {
+  border-color: var(--erp-scan-mode-readonly-line);
+  background-color: var(--erp-scan-mode-readonly-bg);
+}
+
+.mode[data-mode="forward"] {
+  border-color: var(--erp-scan-mode-forward-line);
+  border-radius: 0 var(--erp-radius) var(--erp-radius) 0;
+  background-color: var(--erp-scan-mode-forward-bg);
+  color: var(--erp-scan-mode-fg);
+}
+
+/* .info-lines .info-line-single-large */
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.infoLine {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-end;
+  padding: 10px 15px;
+  border: 1px solid var(--erp-scan-panel-line);
+  border-radius: var(--erp-radius);
+  background-color: var(--erp-scan-panel-bg);
+}
+
+/* ToastContainer top-end, p-3 (16px), 10px between toasts; newest at the bottom */
+.toasts {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: 382px;
+  max-width: 100%;
+  padding: 16px;
+  pointer-events: none;
+  /* the toast settles 12px */
+  --toast-enter: -12px;
+}
+
+.toastSlot {
+  width: 350px;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+/* ---------- OfflinePage: the whole screen, CONNECTING... with the outage time ---------- */
+.offline {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  background-color: var(--erp-offline-bg);
+  color: var(--erp-offline-fg);
+}
+
+.offlineClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--erp-radius);
+  background: transparent;
+  color: var(--erp-offline-fg);
+  cursor: pointer;
+}
+
+.offlineClose:focus-visible {
+  outline: 2px solid var(--erp-offline-fg);
+  outline-offset: 2px;
+}
+
+.offlineBody {
+  display: grid;
+  justify-items: center;
+  row-gap: 30px;
+}
+
+.offlineIcon {
+  width: 220px;
+  height: auto;
+}
+
+.offlineText {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.offlineDuration {
+  font-size: 44px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the product's dot wave (opacity per dot, 900 ms, staggered 150 ms) */
+.dot {
+  display: inline-block;
+  opacity: 0.25;
+  animation: dot-wave 900ms infinite ease-in-out;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes dot-wave {
+  0% {
+    opacity: 0.25;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/*
+ * ---------- composed crop (FitFrame's container under the 0.72 floor: 760 x 0.72 = 547.2px, Demo.tsx CROP): one
+ * column of what the retry is about, the step box with the scanned code and the answer panel under it; the clock,
+ * the mode buttons and the description panel are hidden. The toasts are anchored at the bottom over the answer
+ * panel (260px, the room four toasts need) so they never cover the scanned code. A container query, not the
+ * measured data-mode, so the server HTML has the same layout before any script runs. ----------
+ */
+@container (width < 547.2px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .time,
+  .modes,
+  .info {
+    display: none;
+  }
+
+  /* the toasts sit inside the answer panel's own edges (the screen's 20px padding), never past the frame */
+  .toasts {
+    top: auto;
+    right: var(--erp-gap-l);
+    bottom: var(--erp-gap-l);
+    left: var(--erp-gap-l);
+    width: auto;
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .toastSlot {
+    width: auto;
+  }
+
+  .offlineText {
+    font-size: 44px;
+  }
+}
+
+/* ---------- site world: the time line of the three attempts ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 40px;
+  margin-top: 22px;
+  /* the marker's own lane under the segments */
+  margin-bottom: 12px;
+}
+
+.segment {
+  position: relative;
+  /* the grow share is set inline; a zero basis makes the widths follow the real times, so the green mark and the
+     frame of the current try always agree */
+  flex-basis: 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline: 6px;
+  border: 1px solid var(--line-dash);
+  border-radius: var(--r-input);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.segment[data-state="now"] {
+  border-color: var(--ok);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.segment[data-state="past"] {
+  border-color: var(--ink-2);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* "Connecting" moment: a tick above the first attempt */
+.tick {
+  position: absolute;
+  top: -22px;
+  height: 26px;
+  border-left: 2px dotted var(--ok);
+}
+
+.tickLabel {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  color: var(--ok);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the marker runs in its own lane along the segments' bottom edge, never over their labels; the clip reaches half
+   a marker past each end, so it shows whole at 0 and at the end */
+.railClip {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: -6px;
+  left: -6px;
+  height: 6px;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  inset: 0 6px;
+}
+
+/* keyed by the run: a new rail starts at 0 and runs linearly (time is linear) to where the play ends (the last
+   timeout, or the second try's answer: --rail-to) in the played time; it pauses with the demo off screen */
+.rail[data-moving] {
+  animation: rail-run var(--run-ms) linear forwards;
+}
+
+.rail[data-paused] {
+  animation-play-state: paused;
+}
+
+@keyframes rail-run {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(var(--rail-to, 100%));
+  }
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 12px;
+  height: 6px;
+  border-radius: var(--r-input);
+  background: var(--ok);
+}
+
+.legend {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+}
+
+/* the same words at every width, "Try N" over its seconds: the proportional 5 s segments are narrow on any column */
+.segmentLabel {
+  display: grid;
+  font-size: var(--t-micro);
+  line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail[data-moving] {
+    transform: translateX(var(--rail-to, 100%));
+    animation: none;
+  }
+
+  .dot {
+    animation: none;
+    opacity: 1;
+  }
+}

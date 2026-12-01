@@ -1,0 +1,63 @@
+/* react-bootstrap .toast + .toast-header with CustomToastInfo.scss colours */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 350px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 0.3rem;
+  color: var(--erp-toast-fg);
+  font-family: var(--erp-font);
+  font-size: var(--erp-text-size);
+  line-height: 1.5;
+  box-shadow: 0 8px 16px var(--erp-toast-shadow);
+  transition: transform 200ms var(--erp-ease-out);
+}
+
+/* enters from a visible default: already on screen, settles down (8px; a demo may set --toast-enter) */
+@starting-style {
+  .toast:not([data-still]) {
+    transform: translateY(var(--toast-enter, -8px));
+  }
+}
+
+.success {
+  background-color: var(--erp-toast-success);
+}
+
+.error {
+  background-color: var(--erp-toast-error);
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--erp-toast-fg);
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--erp-toast-fg);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}

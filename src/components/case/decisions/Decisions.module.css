@@ -1,0 +1,130 @@
+/* The four calls: eyebrow and story headline, the Question → Sketch → Shipped stage (32 px under the headline,
+   demo .stage margin), then a 26 px card with a line ring (ui/Card): Before and Cost as labelled pairs, the figure beside them from 900 px, Deeper across the bottom. A phone stacks it all. */
+.list {
+  display: grid;
+  gap: var(--s-12);
+}
+
+.decision > p:first-child {
+  margin-bottom: 18px;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--t-h2-s);
+  line-height: var(--lh-h2-s);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.stage {
+  margin-top: var(--s-7);
+}
+
+.decision > .card {
+  margin-top: var(--s-5);
+}
+
+.card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
+  grid-template-areas:
+    "text result"
+    "more more";
+  column-gap: var(--s-7);
+  row-gap: var(--s-4);
+}
+
+.text {
+  grid-area: text;
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.result {
+  grid-area: result;
+  align-self: start;
+}
+
+.more {
+  grid-area: more;
+}
+
+.pair {
+  display: grid;
+  gap: var(--s-1);
+}
+
+/* sentence case, like the other labels on the site */
+.label {
+  font-size: var(--t-small);
+  font-weight: var(--w-text-strong);
+  line-height: var(--lh-small);
+  color: var(--ink);
+}
+
+.before,
+.cost {
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+
+/* «My call.» right under the headline: what she decided, before the PM's question */
+.call {
+  margin-top: var(--s-4);
+  max-width: 770px;
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+}
+
+.call b {
+  font-weight: var(--w-text-strong);
+  color: var(--ink);
+}
+
+.deeper {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: var(--s-5);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+  list-style: disc;
+}
+
+.code {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.code figcaption {
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-4);
+}
+
+.code pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: var(--s-4);
+  border-radius: var(--r-small);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--on-dark);
+  background: var(--dark);
+}
+
+@media (max-width: 899px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "text"
+      "result"
+      "more";
+  }
+}

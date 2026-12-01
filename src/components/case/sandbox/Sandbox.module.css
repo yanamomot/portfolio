@@ -1,0 +1,355 @@
+/* The sandbox: a schematic of the floor in the page's own language, never the ERP's styling, on the dark
+   canvas its section gives it. Left, the route and the mattress's stations; right, the scanner's answer, the one action
+   and the quiet rest. Few simultaneous targets: the route (3), the Wi-Fi switch, Scan next, Reset, and one opener for the
+   other stations. */
+.sandbox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-7);
+  align-items: start;
+  color: var(--on-dark);
+}
+
+.left,
+.side {
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+}
+
+.controls {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.routeBlock {
+  display: grid;
+  gap: var(--s-2);
+}
+
+/* the routes: one segmented pill group; a label never breaks, so when the pills do not fit (narrow phone, wider
+   fallback font) whole pills wrap to the next row and the group's corners follow; the chosen one is lit white */
+.routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent);
+  border-radius: var(--r-sub);
+}
+
+.route,
+.network {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  padding: 0 var(--s-4);
+  font-size: var(--t-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.route {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  color: var(--on-dark-2);
+  transition:
+    color var(--d-colour) var(--ease-state),
+    background-color var(--d-colour) var(--ease-state);
+}
+
+.route:hover {
+  color: var(--on-dark);
+}
+
+.route[data-checked] {
+  color: var(--dark);
+  background: var(--surface);
+}
+
+.route input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.route:has(input:focus-visible),
+.network:has(input:focus-visible) {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 2px;
+}
+
+.network {
+  padding: 0;
+  font-weight: 400;
+  color: var(--on-dark-2);
+}
+
+.network input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--action);
+}
+
+/* the route's stations in a column: passed ones tinted, the next one outlined in the action colour, "you are here" ringed */
+.line {
+  display: grid;
+  gap: var(--s-2);
+  list-style: none;
+}
+
+.station {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--target);
+  padding: 0 var(--s-4);
+  border: 1px solid color-mix(in srgb, var(--on-dark) 20%, transparent);
+  border-radius: var(--r-input);
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--on-dark-2);
+}
+
+.station[data-next] {
+  border-color: var(--action);
+  color: var(--on-dark);
+}
+
+.station[data-passed] {
+  color: var(--on-dark);
+  background: color-mix(in srgb, var(--on-dark) 10%, transparent);
+}
+
+.station[data-here] {
+  box-shadow: 0 0 0 2px var(--action);
+}
+
+.order {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  line-height: 1;
+}
+
+.station[data-next] .order,
+.station[data-passed] .order {
+  color: var(--accent-on-dark);
+}
+
+/* the scanner's answer, as big as the kiosk would show it, in words and colour; the idle kiosk is black */
+.answer {
+  display: grid;
+  align-content: center;
+  place-items: center;
+  min-height: 176px;
+  padding: var(--s-4);
+  border-radius: var(--r-small);
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--w-hero);
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-h3);
+  text-align: center;
+  color: var(--on-dark);
+  background: var(--erp-kiosk-bg);
+  transition: background-color var(--d-button) var(--ease-state);
+}
+
+.answer[data-tone="success"] {
+  background: var(--ok);
+}
+
+.answer[data-tone="error"] {
+  background: var(--bad);
+}
+
+.answer[data-tone="warning"] {
+  color: var(--on-action);
+  background: var(--action);
+}
+
+.answer[data-tone="pending"] {
+  color: var(--on-action);
+  background: color-mix(in srgb, var(--action) 55%, var(--surface));
+}
+
+.where {
+  display: block;
+  font-family: var(--font-text);
+  font-size: var(--t-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: var(--lh-small);
+  opacity: 0.9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+.actions button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* every station, for a scan that should be refused; closed, so a phone has no column of nine buttons */
+.others {
+  margin-left: auto;
+  font-size: var(--t-small);
+}
+
+.othersSummary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  font-weight: 600;
+  color: var(--on-dark-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.othersSummary::-webkit-details-marker {
+  display: none;
+}
+
+.othersSummary::after {
+  content: "+";
+  font-size: var(--t-body);
+  font-weight: 400;
+}
+
+.others[open] .othersSummary::after {
+  content: "\2212";
+}
+
+.othersSummary:focus-visible,
+.stationButton:focus-visible {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 2px;
+}
+
+.stations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  padding-bottom: var(--s-2);
+  list-style: none;
+}
+
+.stationButton {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 var(--s-4);
+  border: 1px solid color-mix(in srgb, var(--on-dark) 20%, transparent);
+  border-radius: var(--r-input);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 600;
+  text-align: left;
+  color: var(--on-dark);
+  background: none;
+  cursor: pointer;
+}
+
+.stationButton:hover {
+  border-color: color-mix(in srgb, var(--on-dark) 50%, transparent);
+}
+
+.stationButton[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.shippedSlot {
+  /* the "shipped" line has its row from the start: its arrival does not push the buttons down */
+  min-height: 1lh;
+}
+
+.shipped {
+  font-weight: 600;
+  color: var(--accent-on-dark);
+}
+
+.note {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--on-dark-2);
+}
+
+/* a phone: one column; the answer and the action first, the route's stations after them */
+@media (max-width: 899px) {
+  .sandbox {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .left,
+  .side {
+    gap: var(--s-4);
+  }
+
+  /* only the station the mattress is at and the next one keep a frame; the rest are quiet labels */
+  .station {
+    min-height: 32px;
+    border-color: transparent;
+    font-size: var(--t-small);
+  }
+
+  .station[data-next] {
+    min-height: var(--target);
+    border-color: var(--action);
+  }
+
+  .station[data-here] {
+    min-height: var(--target);
+    border-color: var(--action);
+    box-shadow: none;
+  }
+
+  .station[data-passed]:not([data-here]) {
+    background: none;
+  }
+
+  /* the reserved "shipped" line sits in the opener's own row height instead of adding a gap of its own */
+  .shippedSlot {
+    margin-top: calc(-1 * var(--s-4));
+  }
+
+  .side {
+    order: -1;
+  }
+
+  .answer {
+    min-height: 120px;
+  }
+
+  .others {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer {
+    transition: none;
+  }
+}

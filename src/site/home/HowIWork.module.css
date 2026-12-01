@@ -1,0 +1,75 @@
+/* How I work: copy 5 / stage 7, 64 apart, --section between blocks; the sage block is mirrored. */
+.block {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--s-11);
+  align-items: center;
+  margin-top: var(--section);
+}
+
+.first {
+  margin-top: var(--s-11);
+}
+
+.block > * {
+  min-width: 0;
+}
+
+.flip {
+  grid-template-columns: 7fr 5fr;
+}
+
+.flip > .copy {
+  order: 2;
+}
+
+.copy > p:first-child {
+  margin-bottom: var(--s-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 44px;
+  font-weight: var(--w-display);
+  letter-spacing: -0.025em;
+}
+
+.points {
+  max-width: 520px;
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.0625rem;
+  line-height: 26px;
+  color: var(--ink);
+}
+
+.points b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+@media (max-width: 900px) {
+  .block,
+  .flip {
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+  }
+
+  .flip > .copy {
+    order: 0;
+  }
+
+  .title {
+    font-size: 1.75rem;
+    line-height: 34px;
+  }
+}

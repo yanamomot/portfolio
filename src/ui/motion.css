@@ -1,0 +1,30 @@
+/* Entrance classes (reveal: opacity 0 to 1, rise 16px to 0, 500 ms --ease-enter). Below the fold: useReveal adds .shown to .rise; the hidden start state exists only
+   under html.js (inline script in app/layout.tsx), so without scripts and under reduced motion all content is visible.
+   Above the fold nothing uses .rise: the hero is shown at once. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .rise {
+    opacity: 0;
+    transform: translateY(var(--rise-text));
+    transition:
+      opacity var(--d-text) var(--ease-enter),
+      transform var(--d-text) var(--ease-enter);
+  }
+
+  html.js .rise.shown {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+}
+
+/* Last in the cascade (imported after tokens.css): reduced motion zeroes every duration token. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-colour: 1ms;
+    --d-button: 1ms;
+    --d-text: 1ms;
+    --d-card: 1ms;
+    --d-large: 1ms;
+  }
+}

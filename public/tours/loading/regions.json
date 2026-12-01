@@ -1,0 +1,177 @@
+{
+  "designWidth": 1920,
+  "deviceScaleFactor": 3,
+  "images": {
+    "pallets": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "pallet": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "waiting": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "done": {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  },
+  "beats": {
+    "overview": {
+      "image": "pallets",
+      "regions": {
+        "pallets": {
+          "x": 0,
+          "y": 116,
+          "width": 1920,
+          "height": 943
+        }
+      }
+    },
+    "focus-pallet": {
+      "image": "pallet",
+      "regions": {
+        "pallet": {
+          "x": 48,
+          "y": 65,
+          "width": 1852,
+          "height": 276
+        },
+        "claim-card": {
+          "x": 344,
+          "y": 141,
+          "width": 506,
+          "height": 200
+        },
+        "band-card-meta": {
+          "x": 355,
+          "y": 255,
+          "width": 105,
+          "height": 62
+        },
+        "band-pallet-id": {
+          "x": 178,
+          "y": 65,
+          "width": 101,
+          "height": 36
+        }
+      }
+    },
+    "focus-batch": {
+      "image": "waiting",
+      "regions": {
+        "batch": {
+          "x": 412,
+          "y": 94,
+          "width": 1477,
+          "height": 381
+        },
+        "truck": {
+          "x": 16,
+          "y": 752,
+          "width": 381,
+          "height": 160
+        },
+        "claim-statuses": {
+          "x": 1600,
+          "y": 116,
+          "width": 197,
+          "height": 332
+        },
+        "band-statuses": {
+          "x": 1600,
+          "y": 116,
+          "width": 197,
+          "height": 332
+        },
+        "band-truck-counts": {
+          "x": 86,
+          "y": 826,
+          "width": 241,
+          "height": 77
+        }
+      }
+    },
+    "event-before": {
+      "image": "waiting",
+      "regions": {
+        "batch": {
+          "x": 412,
+          "y": 94,
+          "width": 1477,
+          "height": 381
+        },
+        "truck": {
+          "x": 16,
+          "y": 752,
+          "width": 381,
+          "height": 160
+        },
+        "claim-statuses": {
+          "x": 1600,
+          "y": 116,
+          "width": 197,
+          "height": 332
+        },
+        "band-statuses": {
+          "x": 1600,
+          "y": 116,
+          "width": 197,
+          "height": 332
+        },
+        "band-truck-counts": {
+          "x": 86,
+          "y": 826,
+          "width": 241,
+          "height": 77
+        }
+      }
+    },
+    "event-after": {
+      "image": "done",
+      "regions": {
+        "batch": {
+          "x": 412,
+          "y": 94,
+          "width": 1477,
+          "height": 385
+        },
+        "truck": {
+          "x": 16,
+          "y": 752,
+          "width": 381,
+          "height": 160
+        },
+        "claim-statuses": {
+          "x": 1407,
+          "y": 116,
+          "width": 389,
+          "height": 336
+        },
+        "band-backorder": {
+          "x": 1407,
+          "y": 260,
+          "width": 389,
+          "height": 29
+        },
+        "band-truck-counts": {
+          "x": 86,
+          "y": 826,
+          "width": 241,
+          "height": 77
+        }
+      }
+    }
+  }
+}

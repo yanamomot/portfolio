@@ -1,0 +1,101 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .bar {
+    display: flex;
+    position: sticky;
+    top: calc(var(--head-stuck) + var(--s-2));
+    z-index: 30;
+    align-items: center;
+    gap: var(--s-3);
+    width: calc(100% - 2 * var(--s-5));
+    min-height: var(--target);
+    margin: var(--s-5) var(--s-5) 0;
+    padding: var(--s-2) var(--s-4);
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    box-shadow: var(--lift);
+    font-family: var(--font-text);
+    font-weight: 500;
+    font-size: var(--t-body);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+}
+
+.bar small {
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--t-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.bar span {
+  /* overflow clips to the line box: a line-height of 1 cut the descenders in Firefox */
+  line-height: var(--lh-body);
+  min-width: 0;
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar svg {
+  flex: none;
+  color: var(--state);
+}
+
+.sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  padding: var(--s-5) var(--s-6) var(--s-7);
+  border: 0;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  overflow-y: auto;
+}
+
+.sheet::backdrop {
+  background: color-mix(in srgb, var(--dark) 50%, transparent);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  font-size: var(--t-body);
+  text-decoration: none;
+  color: var(--ink-3);
+}
+
+.link[aria-current='true'] {
+  color: var(--state);
+  font-weight: 500;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+/* below ~360px the label would cut the section name: keep it for assistive tech, show the name alone */
+@media (max-width: 359px) {
+  .bar small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

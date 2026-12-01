@@ -1,0 +1,148 @@
+/* The demos' own switches: the page's world (ink, line, state), laid out by the Demo shell's options row. */
+
+.segment {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--line-dash);
+  border-radius: var(--r-pill);
+}
+
+.option {
+  appearance: none;
+  min-height: var(--target);
+  padding: 0 var(--s-4);
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 var(--t-small)/1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option + .option {
+  border-left: 1px solid var(--line-dash);
+}
+
+.option[aria-checked="true"] {
+  background: var(--state);
+  color: var(--surface);
+  cursor: default;
+}
+
+.option[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* the chosen option keeps its full colour while the choice is locked (a play in progress): only the others fade */
+.option[aria-disabled="true"][aria-checked="true"] {
+  opacity: 1;
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--state);
+  outline-offset: -4px;
+}
+
+/* inside the chosen option's state fill a state ring would not show; white on it is over 9:1 (WCAG 1.4.11) */
+.option[aria-checked="true"]:focus-visible {
+  outline-color: var(--surface);
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: var(--target);
+  color: var(--ink);
+  font: 600 var(--t-small)/1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.switch input {
+  /* the invisible native box keeps the page's type size, not the browser's 13.33 px control default */
+  font: inherit;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--target);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* off: an ink knob on the left of a white track with an ink-2 edge, as firm as on (a grey knob on a pale edge read as
+   disabled); on: the track fills with the state colour and the knob moves right in white. Only aria-disabled fades it. */
+.track {
+  position: relative;
+  flex: none;
+  width: var(--target);
+  height: 24px;
+  border: 1px solid var(--ink-2);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform var(--d-colour) var(--ease-state);
+}
+
+.switch input:checked + .track {
+  border-color: var(--state);
+  background: var(--state);
+}
+
+.switch input:checked + .track::after {
+  background: var(--surface);
+  transform: translateX(20px);
+}
+
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--state);
+  outline-offset: 2px;
+}
+
+.switch input[aria-disabled="true"] + .track {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track::after {
+    transition: none;
+  }
+}
+
+/* phones: the switch takes the row and its options share it, a long label wraps inside its option */
+@media (max-width: 699px) {
+  /* a long switch label ("Scenario: second attempt succeeds") wraps beside its track instead of widening the demo */
+  .switch {
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .segment {
+    display: flex;
+    width: 100%;
+  }
+
+  .option {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: var(--s-2) var(--s-4);
+    line-height: 1.2;
+    white-space: normal;
+  }
+}

@@ -1,0 +1,10 @@
+/* The page frame: --scene-pad above the head (the heroes' air under the header), --section
+   below the last block, content on the page's axis. */
+.section {
+  padding: var(--scene-pad) 0 var(--section);
+}
+
+.wrap {
+  width: var(--wrap);
+  margin: 0 auto;
+}

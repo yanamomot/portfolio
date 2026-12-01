@@ -1,0 +1,78 @@
+/* Quiet footer (light, so the closing call stays the only pine block at the bottom): radius 56 56 0 0, three columns, a hairline and the legal line. */
+.foot {
+  margin-top: var(--section);
+  padding: var(--s-11) 0 var(--s-8);
+  border-radius: var(--r-scene) var(--r-scene) 0 0;
+  background: var(--tint);
+  color: var(--ink-2);
+}
+
+/* on the page's content axis */
+.inner {
+  width: var(--wrap);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--s-7);
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .foot {
+    border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+}
+
+.name {
+  font: 700 1.25rem / 1.2 var(--font-display);
+  color: var(--ink);
+}
+
+.role {
+  margin-top: var(--s-2);
+}
+
+.col {
+  align-content: start;
+  display: grid;
+  list-style: none;
+  padding: 0;
+  font-size: var(--t-nav);
+}
+
+.col a {
+  min-width: var(--target);
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color var(--d-colour) var(--ease-state);
+}
+
+.col a:hover,
+.col a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.col a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-small);
+}

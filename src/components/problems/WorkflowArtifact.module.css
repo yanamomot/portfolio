@@ -1,0 +1,91 @@
+/* The recipe workflow's spec file and an excerpt of its data (Decisions, behind «Deeper»). */
+.artifact {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+  margin: 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.artifactHead {
+  display: grid;
+  gap: var(--s-1);
+}
+
+/* a file name: the caption's size, weight and colour, in its own case (so not the composed uppercase caption) */
+.artifactFile {
+  display: block;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.artifactTest {
+  max-width: 62ch;
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.steps {
+  width: 100%;
+  max-width: 420px;
+  /* a fixed layout: the 12 step columns are equal and share what the route's name leaves; the table never
+     asks for more than its card, down to a 280 px window */
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepsCaption {
+  padding-bottom: var(--s-2);
+  caption-side: top;
+  text-align: left;
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* the note under the caption is the line that says what the W rows are: the caption's size, in --ink */
+.stepsNote {
+  display: block;
+  margin-top: var(--s-1);
+  color: var(--ink);
+}
+
+.steps th {
+  padding: var(--s-1) 0;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.steps thead td:first-child,
+.steps tbody th {
+  width: 3em;
+}
+
+.steps tbody th {
+  padding-left: 0;
+  text-align: left;
+  color: var(--ink);
+}
+
+.steps td {
+  position: relative;
+  height: 22px;
+  border-left: 1px solid var(--line);
+}
+
+/* a step the workflow passes: a filled square in its column */
+.steps td[data-on]::after {
+  content: "";
+  position: absolute;
+  inset: 5px calc(50% - 6px);
+  border-radius: var(--r-input);
+  background: var(--ink);
+}

@@ -1,0 +1,4 @@
+/* the rows start level with the heading: HomeFaq's own top margin is for under a list */
+.faq > div {
+  margin-top: 0;
+}

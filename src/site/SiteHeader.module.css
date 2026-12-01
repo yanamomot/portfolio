@@ -1,0 +1,272 @@
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  /* a tab hanging from the top edge: 8 px inside the hero on each side, rounded lower corners, the ring shadow */
+  /* Geometry, all derived (no free numbers):
+     - inset: 8 px (--s-2) inside the hero canvas on each side, at every width;
+     - radius: half the hero's (56 / 2 = 28), and 28 = 14 gap above the 44 px button + its 14 radius, so the button corner is concentric;
+     - content edge: lines up with the hero's content edge, the page's one content axis (canvas padding minus the inset). */
+  margin: 0 calc(var(--canvas-margin) + var(--s-2));
+  border-radius: 0 0 calc(var(--r-scene) / 2) calc(var(--r-scene) / 2);
+  box-shadow: var(--shadow-ring);
+  background: color-mix(in srgb, var(--surface) 96%, transparent); /* near-opaque white: no grey cast over pine */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 900px) {
+  .head {
+    /* the phone hero rounds at 36, the tab at half of it */
+    border-radius: 0 0 calc(var(--r-card) / 2) calc(var(--r-card) / 2);
+  }
+}
+
+/* short viewports (see --head-stuck in tokens.css): in the flow */
+@media (max-height: 500px) {
+  .head {
+    position: relative;
+  }
+}
+
+/* on paper the header prints once, at the top */
+@media print {
+  .head {
+    position: static;
+  }
+}
+
+.in {
+  position: relative;
+  height: var(--head-h);
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  /* the brand starts where the hero text starts: the canvas padding minus the 8 px inset (64 - 8; 20 - 8 on phones) */
+  padding: 0 calc(var(--canvas-pad) - var(--s-2));
+}
+
+.id {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: var(--s-3);
+}
+
+.mark {
+  grid-row: 1 / span 2;
+}
+
+.brand {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  font: 700 1.1875rem / 1 var(--font-display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.mark {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-small);
+  display: grid;
+  place-items: center;
+  background: var(--dark);
+}
+
+.mark::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--action);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.role {
+  padding-left: var(--s-3);
+  border-left: 1px solid var(--line);
+  font: 500 var(--t-small) / 1 var(--font-text);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-7);
+}
+
+.nav a {
+  position: relative;
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font: 500 var(--t-nav) / 1 var(--font-text);
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 200ms var(--ease-state);
+}
+
+.nav a:hover,
+.nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--s-2);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--action);
+}
+
+.call {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: var(--target);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-frame); /* 14: concentric with the tab's 28 (see .head) */
+  background: var(--dark);
+  color: var(--on-dark);
+  font: 600 var(--t-nav) / 1 var(--font-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 200ms var(--ease-state);
+}
+
+.call:hover {
+  background: var(--dark-2);
+}
+
+.call:focus-visible {
+  outline: 3px solid var(--state);
+  outline-offset: 3px;
+}
+
+.burger {
+  display: none;
+  flex: none;
+  position: relative;
+  width: var(--target);
+  height: var(--target);
+  border: 0;
+  border-radius: var(--r-frame);
+  background: var(--dark);
+  color: var(--on-dark);
+  place-content: center;
+  gap: var(--s-1);
+  cursor: pointer;
+}
+
+.burger i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* forced colours repaint backgrounds: the three lines and the current page's underline take system colours */
+@media (forced-colors: active) {
+  .burger i {
+    background: ButtonText;
+  }
+
+  .nav a[aria-current='page']::after {
+    background: LinkText;
+  }
+}
+
+@media (max-width: 1023px) {
+  .nav {
+    display: none;
+  }
+
+  .call {
+    margin-left: auto;
+  }
+
+  .burger {
+    display: inline-grid;
+  }
+}
+
+/* the role stays visible on phones: a second line under the name, a sibling of the brand link */
+.roleMobile,
+.callTiny {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .in {
+    gap: var(--s-3);
+  }
+
+  .role {
+    display: none;
+  }
+
+  .brand {
+    align-self: end;
+    margin-bottom: calc(-1 * var(--s-2)); /* the 44 px target overlaps the line below it; the text sits at its foot */
+  }
+
+  .roleMobile {
+    grid-column: 2;
+    align-self: start;
+    display: block;
+    font: 500 var(--t-micro) / 1 var(--font-text);
+    color: var(--ink-2);
+  }
+}
+
+/* phones: the button stays in the bar, a little smaller */
+@media (max-width: 479px) {
+  .call {
+    padding: 0 var(--s-3);
+    border-radius: var(--r-frame);
+  }
+}
+
+/* very narrow: the short label; the accessible name stays "Book a call" */
+@media (max-width: 340px) {
+  .in {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--head-h);
+  }
+
+  .id {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .brand,
+  .roleMobile {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .callLong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .callTiny {
+    display: inline;
+  }
+}
