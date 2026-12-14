@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 /* the site tokens: colour, type, space, shape, motion */
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         {children}
         <SiteFooter />
+        <SpeedInsights />
       </body>
     </html>
   );
