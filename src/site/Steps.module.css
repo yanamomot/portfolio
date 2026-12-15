@@ -1,0 +1,147 @@
+.step {
+  position: relative;
+}
+
+.name {
+  display: block;
+  font-size: var(--fs-18);
+  font-weight: 650;
+  line-height: var(--lh-13);
+}
+
+.text {
+  display: block;
+  margin-block-start: var(--sp-2);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--i-print-soft);
+}
+
+.root {
+  --arrow: var(--sp-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* full: four to a row, two rows */
+
+.full {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--sp-48);
+  align-items: start;
+}
+
+.full .step:not(:nth-child(4n))::after,
+.line .step:not(:last-child)::after {
+  content: '→' / '';
+  position: absolute;
+  color: var(--i-rule);
+  font-size: var(--fs-18);
+  line-height: var(--lh-13);
+}
+
+.full .step::after {
+  inset-block-start: 0;
+  inset-inline-end: calc(var(--gutter) / -2 - var(--arrow) / 2);
+  width: var(--arrow);
+  text-align: center;
+}
+
+/* the loop hugs the words, not the column, and is taller than the text so its sides pass clear of the first and last
+   letters; a hand does not circle level */
+.circled {
+  /* how far the loop reaches past the words: above, before, and in all (width and height) */
+  --loop-above: 1.625rem;
+  --loop-before: 1.125rem;
+  --loop-extra-w: 2.5rem;
+  --loop-extra-h: 3.25rem;
+  position: relative;
+  width: fit-content;
+  /* the loop's far side stays inside the column when the words fill it (a large browser font) */
+  max-width: calc(100% - (var(--loop-extra-w) - var(--loop-before)));
+}
+
+.loop {
+  position: absolute;
+  inset-block-start: calc(var(--loop-above) * -1);
+  inset-inline-start: calc(var(--loop-before) * -1);
+  width: calc(100% + var(--loop-extra-w));
+  height: calc(100% + var(--loop-extra-h));
+  rotate: -2deg;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
+  --pen-mark-width: 2.4px;
+}
+
+.note {
+  margin-block-start: var(--sp-32);
+  /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
+  --pen-mark-width: 2.2px;
+}
+
+/* line: the names only */
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  /* room for the arrow after the last step of a row, which would otherwise hang out of the page at a large browser font */
+  padding-inline-end: calc(var(--sp-6) + var(--arrow));
+  gap: var(--sp-4) calc(var(--arrow) + var(--sp-12));
+}
+
+.line .step::after {
+  inset-block-start: 0;
+  inset-inline-start: calc(100% + var(--sp-6));
+  width: var(--arrow);
+  text-align: center;
+}
+
+.line .name {
+  font-size: var(--fs-15);
+  font-weight: 600;
+}
+
+@media (max-width: 73.75em) {
+  .full {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .full .step:not(:nth-child(4n))::after {
+    content: none;
+  }
+
+  .full .step:nth-child(2n + 1)::after {
+    content: '→' / '';
+  }
+}
+
+/* ---------- phone: a column with a thin line on the left ---------- */
+
+@media (max-width: 39.99875em) {
+  .full {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-24);
+    padding-inline-start: var(--sp-20);
+    border-inline-start: var(--hairline) solid var(--i-rule);
+  }
+
+  .full .step::after,
+  .full .step:nth-child(2n + 1)::after {
+    content: none;
+  }
+
+  .note {
+    /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
+    --pen-mark-width: 2px;
+  }
+
+  /* the note's own root sets its unit (HandNote), so the phone's smaller one is set on it */
+  .note > span {
+    --note-unit: calc(0.8125rem / 22);
+  }
+}

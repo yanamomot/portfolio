@@ -1,0 +1,136 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.portrait {
+  grid-column: 1 / span 3;
+  /* stylelint-disable-next-line unit-disallowed-list -- an image size in the grid, not text */
+  max-width: 300px;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-2);
+  filter: saturate(0.9);
+}
+
+.intro {
+  grid-column: 5 / span 6;
+  display: grid;
+  gap: var(--sp-24);
+  align-content: start;
+  padding-block-start: var(--sp-8);
+}
+
+.big {
+  font-size: var(--fs-22);
+  line-height: var(--lh-15);
+  text-wrap: pretty;
+}
+
+.action {
+  font-size: var(--fs-22);
+  line-height: var(--lh-13);
+}
+
+.section {
+  padding-block-start: var(--sp-160);
+}
+
+.heading {
+  margin-block-end: var(--sp-40);
+}
+
+.say {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--sp-40);
+  padding-block-start: var(--sp-32);
+  border-top: var(--hairline) solid var(--i-rule);
+}
+
+.say > :first-child {
+  grid-column: 1 / span 6;
+}
+
+.say > :last-child {
+  grid-column: 7 / span 6;
+}
+
+/* From 640px the recommendations stand side by side and share their rows (quote, author), so both authors start on one line whatever the length of the quotes. On a phone they stack and keep their own layout. */
+@media (min-width: 40em) {
+  .say > figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  /* the author lines start together: name beside name, face beside face */
+  .say > figure > figcaption {
+    align-self: start;
+    align-items: start;
+  }
+}
+
+.linkedin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-8) var(--sp-24);
+  margin-block-start: var(--sp-32);
+  font-size: var(--fs-18);
+}
+
+@media (max-width: 73.75em) {
+  .intro {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (max-width: 39.99875em) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-24);
+  }
+
+  .portrait,
+  .intro {
+    grid-column: 1;
+  }
+
+  .portrait {
+    max-width: 62%;
+  }
+
+  .big {
+    font-size: var(--fs-19);
+  }
+
+  .action {
+    font-size: var(--fs-20);
+  }
+
+  .section {
+    padding-block-start: var(--sp-96);
+  }
+
+  .heading {
+    margin-block-end: var(--sp-24);
+  }
+
+  .say > :first-child,
+  .say > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .linkedin {
+    font-size: var(--fs-18);
+  }
+}

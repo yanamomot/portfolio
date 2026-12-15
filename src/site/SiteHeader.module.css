@@ -1,0 +1,91 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-8) var(--sp-32);
+  margin-block-end: var(--sp-48);
+  font-size: var(--fs-18);
+  line-height: var(--lh-14);
+}
+
+.byline {
+  color: var(--i-print);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.byline strong {
+  font-weight: 600;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-block;
+  padding-block: var(--sp-4);
+  color: var(--i-print);
+  text-decoration: none;
+}
+
+.item:hover {
+  color: var(--i-ink);
+}
+
+.item[aria-current='page'],
+.item[aria-current='true'] {
+  color: var(--i-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: var(--sp-5);
+}
+
+.byline:focus-visible,
+.item:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--sp-4);
+  border-radius: var(--radius-2);
+}
+
+@media (max-width: 39.99875em) {
+  .root {
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-block-end: var(--sp-32);
+    font-size: var(--fs-15);
+  }
+
+  .menu {
+    gap: 0 var(--sp-24);
+  }
+
+  .item {
+    position: relative;
+    padding-block: var(--sp-10);
+  }
+
+  /* a 44px tap target without moving the line: the 21px text plus its padding is 41px tall; the brand link above has no
+     padding, so its invisible box takes the 4px of the column gap and the rest above, where the page is empty */
+  .item::after {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--sp-12) * -1) calc(var(--sp-3) * -1);
+  }
+
+  .byline {
+    position: relative;
+  }
+
+  .byline::after {
+    content: '';
+    position: absolute;
+    inset: min(0rem, calc(100% - var(--tap) + var(--sp-4))) 0 calc(var(--sp-4) * -1);
+  }
+}

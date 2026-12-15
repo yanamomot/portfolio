@@ -1,0 +1,17 @@
+/* A phrase the pen underlines never breaks, so the stroke lies under all of it. Only at a large browser font on a narrow
+   window (under 20em: under 320 px at the default size, where no phone is; a 320 px phone fits its phrases) the phrase is longer than a line and must break;
+   PenMark.module.css then underlines every line. A plain nowrap there made the phrase wider than the screen. */
+.root {
+  white-space: nowrap;
+}
+
+@media (max-width: 19.99em) {
+  .root {
+    white-space: normal;
+  }
+}
+
+/* PenMark marks the phrase when it is longer than its line, whatever the window: then it breaks too. */
+.root:has(> [data-broken]) {
+  white-space: normal;
+}

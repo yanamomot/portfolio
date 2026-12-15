@@ -1,0 +1,41 @@
+.root {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  row-gap: var(--sp-24);
+}
+
+.root p {
+  margin: 0;
+}
+
+.line {
+  font-size: var(--fs-22);
+  line-height: var(--lh-15);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-8) var(--sp-32);
+  font-size: var(--fs-22);
+  line-height: var(--lh-13);
+}
+
+.profiles {
+  font-size: var(--fs-15);
+  color: var(--i-print-soft);
+}
+
+@media (max-width: 39.99875em) {
+  .line {
+    font-size: var(--fs-19);
+  }
+
+  .actions {
+    font-size: var(--fs-20);
+    gap: var(--sp-20) var(--sp-24);
+  }
+}

@@ -1,0 +1,18 @@
+.root {
+  margin-block-start: var(--sp-120);
+  padding-block: var(--sp-24) var(--sp-40);
+  border-top: var(--hairline) solid var(--i-rule);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--i-print-soft);
+}
+
+.line {
+  margin: 0;
+}
+
+@media (max-width: 39.99875em) {
+  .root {
+    margin-block-start: var(--sp-72);
+  }
+}

@@ -1,0 +1,79 @@
+.primary {
+  color: var(--i-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* the same blue action as a button (Try again) */
+button.primary {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: var(--sp-5);
+}
+
+.secondary {
+  color: var(--i-print);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: var(--sp-5);
+}
+
+.plain {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: var(--sp-3);
+}
+
+.secondary:hover,
+.plain:hover {
+  color: var(--i-ink);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.plain:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--sp-4);
+  border-radius: var(--radius-2);
+}
+
+/* phone: a thumb needs 44 px (--tap), and the text must not move. The actions are blocks or flex items: an invisible box
+   grows up and down around them to exactly --tap (never smaller than the box itself). The small links sit inside a line of
+   text: padding on an inline box adds no height to the line, so the vertical padding is theirs, and an absolutely placed
+   box reaches sideways without moving a glyph. Sideways it reaches half the 24 px gap of the row, so neighbours never
+   share a target. */
+@media (max-width: 39.99875em) {
+  .primary,
+  .secondary {
+    position: relative;
+  }
+
+  .primary::after,
+  .secondary::after {
+    content: '';
+    position: absolute;
+    inset: min(0rem, calc((100% - var(--tap)) / 2)) 0;
+  }
+
+  .plain {
+    position: relative;
+    padding-block: var(--sp-12);
+  }
+
+  .plain::after {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--sp-12) * -1);
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- In her hand: her monogram YM, written the way the page's pen writes, in pen ink on the stone page colour. -->
+  <rect width="32" height="32" rx="6" fill="#e9eae5"/>
+  <g class="mark" transform="translate(1.14 25.78) scale(0.3525)"><g fill="none" stroke="#2441c4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.86 -54.93C10.86 -42.93 16.86 -32.93 22.86 -23.93" stroke-width="7.89"/><path d="M39.86 -56.93C32.86 -36.93 25.86 -14.93 20.86 0.06" stroke-width="7.32"/><path d="M47.45 3.17C48.45 -16.83 49.45 -35.83 50.45 -55.83C55.45 -39.83 60.45 -23.83 64.45 -10.83C68.45 -25.83 73.45 -40.83 78.45 -51.83C79.45 -33.83 80.45 -15.83 79.45 2.17" stroke-width="7.65"/></g></g>
+</svg>

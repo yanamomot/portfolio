@@ -1,0 +1,213 @@
+/* Home. The hand across the first screen, print in narrow columns under it; the air between sections is 120–200 px. */
+
+.first {
+  display: grid;
+  align-content: start;
+}
+
+.under {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  margin-block-start: var(--sp-64);
+  padding-block-start: var(--sp-24);
+  border-top: var(--hairline) solid var(--i-rule);
+}
+
+.lead {
+  grid-column: 1 / span 4;
+  font-size: var(--fs-22);
+  line-height: var(--lh-15);
+  text-wrap: pretty;
+}
+
+.quote {
+  grid-column: 5 / span 4;
+}
+
+.contact {
+  grid-column: 10 / span 3;
+  display: grid;
+  gap: var(--sp-16);
+  align-content: start;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-8);
+  font-size: var(--fs-22);
+  line-height: var(--lh-13);
+}
+
+.status {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--i-print-soft);
+  text-wrap: pretty;
+}
+
+/* ---------- how I work ---------- */
+
+.how {
+  display: grid;
+  gap: var(--sp-40);
+  padding-block-start: var(--sp-160);
+}
+
+/* ---------- the factory app ---------- */
+
+.erp {
+  display: grid;
+  gap: var(--sp-48);
+  padding-block: var(--sp-200);
+}
+
+.erpHead {
+  display: grid;
+  gap: var(--sp-16);
+  max-width: 62ch;
+}
+
+.big {
+  font-size: var(--fs-22);
+  line-height: var(--lh-15);
+  text-wrap: pretty;
+}
+
+.after {
+  font-size: var(--fs-18);
+}
+
+/* ---------- another voice ---------- */
+
+.voice {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-block-start: var(--sp-160);
+}
+
+.portrait {
+  grid-column: 1 / span 3;
+  /* stylelint-disable-next-line unit-disallowed-list -- an image size in the grid, not text */
+  max-width: 200px;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-2);
+  filter: saturate(0.9);
+}
+
+.voiceText {
+  grid-column: 5 / span 6;
+  display: grid;
+  gap: var(--sp-24);
+  align-content: start;
+}
+
+.body {
+  font-size: var(--fs-18);
+  line-height: var(--lh-16);
+}
+
+.closing {
+  padding-block-start: var(--sp-200);
+}
+
+@media (max-width: 73.75em) {
+  .lead {
+    grid-column: 1 / span 6;
+  }
+
+  .quote {
+    grid-column: 7 / span 6;
+  }
+
+  .contact {
+    grid-column: 1 / -1;
+    margin-block-start: var(--sp-32);
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--sp-32);
+  }
+
+  .voiceText {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (max-width: 39.99875em) {
+  .under {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: var(--sp-32);
+    row-gap: var(--sp-20);
+    padding-block-start: var(--sp-20);
+  }
+
+  .lead,
+  .quote,
+  .contact,
+  .portrait,
+  .voiceText {
+    grid-column: 1;
+  }
+
+  .lead {
+    font-size: var(--fs-19);
+  }
+
+  /* on a phone the way to reach her comes before the quote, inside the first screen */
+  .quote {
+    order: 1;
+    margin-block-start: var(--sp-32);
+  }
+
+  .contact {
+    margin-block-start: 0;
+  }
+
+  .actions {
+    gap: var(--sp-24);
+    font-size: var(--fs-20);
+  }
+
+  .how {
+    padding-block-start: var(--sp-96);
+    gap: var(--sp-24);
+  }
+
+  .erp {
+    padding-block: var(--sp-120);
+    gap: var(--sp-32);
+  }
+
+  .big {
+    font-size: var(--fs-19);
+  }
+
+  .body {
+    font-size: var(--fs-18);
+  }
+
+  .voice {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-24);
+    padding-block-start: var(--sp-96);
+  }
+
+  .portrait {
+    max-width: 62%;
+  }
+
+  .closing {
+    padding-block-start: var(--sp-120);
+  }
+}

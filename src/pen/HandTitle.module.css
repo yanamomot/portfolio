@@ -1,0 +1,78 @@
+/* A title in her hand. --hand-unit is one letter unit on screen, in rem so the title grows with the browser's font size
+   (a small letter is 22 units high); --hand-stroke is the
+   ballpoint's line in letter units, which each stroke presses a little harder or lighter (--hand-press, HandTitle). The
+   line is part of the drawing, so when a narrow window shrinks the title its line shrinks with it and the letters keep
+   one weight; a line held at a fixed screen width made a shrunken title heavier and closed its letters up. Each value
+   is the weight in px at that size over the unit (4px at 34px letters), written as a length because Firefox takes no
+   plain number in a calc() for stroke-width; with vector-effect none a px inside the drawing is one letter unit. So --hand-stroke stays in px: it is a coordinate
+   inside the drawing, not a screen size, and must not grow with the font a second time (the unit already does). */
+.root {
+  margin: 0;
+  line-height: 0;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- resets the size so the drawing is measured in rem, not in the size of its parent */
+  font-size: 1rem;
+}
+
+.pen {
+  display: block;
+  max-width: 100%;
+}
+
+.display {
+  --hand-unit: calc(2.125rem / 22);
+  /* stylelint-disable-next-line unit-disallowed-list -- a coordinate inside the drawing (letter units written as px), not a screen size */
+  --hand-stroke: calc(4px * 22 / 34);
+}
+
+.title {
+  --hand-unit: calc(1.625rem / 22);
+  /* stylelint-disable-next-line unit-disallowed-list -- a coordinate inside the drawing (letter units written as px), not a screen size */
+  --hand-stroke: calc(3px * 22 / 26);
+}
+
+.drawing {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.narrow {
+  display: none;
+}
+
+/* the line in the drawing's own units, at rest and while written (pen.css draws other marks at a fixed screen width) */
+.drawing path[data-pen-stroke] {
+  vector-effect: none;
+  stroke-width: calc(var(--hand-stroke) * var(--hand-press, 1));
+}
+
+@media (max-width: 73.75em) {
+  .display {
+    --hand-unit: calc(1.75rem / 22);
+    /* stylelint-disable-next-line unit-disallowed-list -- a coordinate inside the drawing (letter units written as px), not a screen size */
+    --hand-stroke: calc(3.5px * 22 / 28);
+  }
+}
+
+@media (max-width: 39.99875em) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+
+  .display {
+    --hand-unit: calc(1.25rem / 22);
+    /* stylelint-disable-next-line unit-disallowed-list -- a coordinate inside the drawing (letter units written as px), not a screen size */
+    --hand-stroke: calc(2.8px * 22 / 20);
+  }
+
+  .title {
+    --hand-unit: calc(0.9375rem / 22);
+    /* stylelint-disable-next-line unit-disallowed-list -- a coordinate inside the drawing (letter units written as px), not a screen size */
+    --hand-stroke: calc(2px * 22 / 15);
+  }
+}

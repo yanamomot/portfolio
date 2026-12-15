@@ -1,0 +1,72 @@
+/* Where a pen mark's underline sits . The stroke itself is pen.css's. */
+.root {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.mark {
+  position: absolute;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.underline {
+  left: 0;
+  /* under the descenders; a mark under figures only, which have none, sets the drop smaller (--pen-underline-drop) */
+  bottom: var(--pen-underline-drop, calc(var(--sp-6) * -1));
+  width: 100%;
+  height: var(--sp-8);
+}
+
+/* A broken phrase's strokes (PenMark.tsx): measured from this zero point, one under each line, hung as .underline hangs. */
+.origin {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.line {
+  height: var(--sp-8);
+  translate: 0 calc(var(--pen-underline-drop, calc(var(--sp-6) * -1)) * -1 - var(--sp-8));
+}
+
+/* A window narrower than 20em (under 320 px at the default size, so only a large browser font on a phone; a 320 px phone at the default is exactly 20em and its phrases fit) can hold a phrase for
+   less than a line, and the phrase then breaks (Underlined.module.css). One stroke under the box would cover the last line
+   only. With the script PenMark.tsx writes a stroke under every line; with none the same stroke lies there as a picture. */
+@media (max-width: 19.99em) {
+  .root {
+    display: inline;
+    padding-block-end: var(--sp-6);
+    background: var(--pen-underline-image) left bottom / 100% var(--sp-8) no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .underline {
+    display: none;
+  }
+}
+
+/* The same, wherever the phrase is longer than its line (PenMark.tsx measures it): wider spacing or a larger text setting. */
+.root[data-broken] {
+  display: inline;
+  padding-block-end: var(--sp-6);
+  background: var(--pen-underline-image) left bottom / 100% var(--sp-8) no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.root[data-broken] .underline {
+  display: none;
+}
+
+/* With the script every line has a stroke of its own (PenMark.tsx), written by the pen: the stretched one and the picture step aside. */
+.root[data-lines] {
+  background: none;
+}
+
+.root[data-lines] .underline {
+  display: none;
+}

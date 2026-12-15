@@ -1,0 +1,27 @@
+/* A note in her hand ; the stroke is pen.css's. The drawing is sized in letter units:
+   --note-unit is one unit on screen, a small letter being 22 units high. */
+.root {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: bottom;
+}
+
+.sm {
+  --note-unit: calc(0.625rem / 22);
+}
+
+.md {
+  --note-unit: calc(0.78125rem / 22);
+}
+
+.lg {
+  --note-unit: calc(1.25rem / 22);
+}
+
+.drawing {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}

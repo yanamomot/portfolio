@@ -1,0 +1,52 @@
+.root {
+  margin: 0;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--fs-18);
+  line-height: var(--lh-16);
+}
+
+.lead .text {
+  font-size: var(--fs-22);
+  line-height: var(--lh-15);
+}
+
+.text p {
+  margin: 0;
+  text-indent: -0.4em;
+  text-wrap: pretty;
+}
+
+.cite {
+  display: flex;
+  gap: var(--sp-12);
+  align-items: center;
+  margin-block-start: var(--sp-16);
+  font-size: var(--fs-15);
+  line-height: var(--lh-14);
+}
+
+.avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.name {
+  display: block;
+  font-weight: 600;
+}
+
+.role {
+  display: block;
+  color: var(--i-print-soft);
+}
+
+@media (max-width: 39.99875em) {
+  .lead .text {
+    font-size: var(--fs-19);
+  }
+}

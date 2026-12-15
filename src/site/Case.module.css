@@ -1,0 +1,153 @@
+/* The case. The hand across the first screen; then one thought at a time, with the air between them. */
+
+.hero {
+  display: grid;
+  align-content: start;
+}
+
+.kind {
+  margin-block-end: var(--sp-24);
+  font-size: var(--fs-18);
+  font-weight: 600;
+  line-height: var(--lh-14);
+}
+
+.under {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  margin-block-start: var(--sp-64);
+  padding-block-start: var(--sp-24);
+  border-top: var(--hairline) solid var(--i-rule);
+}
+
+.intro {
+  grid-column: 1 / span 6;
+  font-size: var(--fs-18);
+  line-height: var(--lh-16);
+  text-wrap: pretty;
+}
+
+.claim {
+  grid-column: 8 / span 5;
+  font-size: var(--fs-22);
+  font-weight: 650;
+  line-height: var(--lh-15);
+  text-wrap: balance;
+}
+
+.facts {
+  margin-block-start: var(--sp-40);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+
+.label {
+  color: var(--i-print-soft);
+}
+
+.glance {
+  display: grid;
+  gap: var(--sp-32);
+  padding-block-start: var(--sp-200);
+}
+
+.decided {
+  display: grid;
+  gap: var(--sp-40);
+  padding-block-start: var(--sp-200);
+}
+
+.decisions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decision + .decision {
+  margin-block-start: var(--sp-96);
+}
+
+.withScreen + .decision {
+  margin-block-start: var(--sp-160);
+}
+
+
+.closing {
+  padding-block-start: var(--sp-200);
+}
+
+.quote {
+  max-width: calc(8 / 12 * 100%);
+}
+
+.write {
+  padding-block-start: var(--sp-160);
+}
+
+@media (max-width: 73.75em) {
+  .intro {
+    grid-column: 1 / span 6;
+  }
+
+  .claim {
+    grid-column: 7 / span 6;
+  }
+
+  .quote {
+    max-width: none;
+  }
+}
+
+@media (max-width: 39.99875em) {
+  .kind {
+    margin-block-end: var(--sp-16);
+    font-size: var(--fs-15);
+  }
+
+  .under {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: var(--sp-32);
+    row-gap: var(--sp-20);
+    padding-block-start: var(--sp-20);
+  }
+
+  .intro,
+  .claim {
+    grid-column: 1;
+  }
+
+  .intro {
+    font-size: var(--fs-18);
+  }
+
+  .claim {
+    font-size: var(--fs-19);
+  }
+
+  .facts {
+    margin-block-start: var(--sp-32);
+  }
+
+  .glance,
+  .decided {
+    padding-block-start: var(--sp-120);
+    gap: var(--sp-24);
+  }
+
+  .decision + .decision {
+    margin-block-start: var(--sp-64);
+  }
+
+  .withScreen + .decision {
+    margin-block-start: var(--sp-96);
+  }
+
+  .closing {
+    padding-block-start: var(--sp-120);
+  }
+
+  .write {
+    padding-block-start: var(--sp-96);
+  }
+}

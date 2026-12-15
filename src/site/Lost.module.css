@@ -1,0 +1,64 @@
+/* 404 and the error screen: the first screen of a page with nothing under it. Left-aligned on the grid like every hero; the only centred block stays «Write to me». */
+
+.root {
+  display: grid;
+  align-content: start;
+  min-height: 60vh;
+  padding-block-start: var(--sp-64);
+}
+
+.printed {
+  margin: 0;
+  font-size: var(--fs-34);
+  font-weight: 650;
+  line-height: var(--lh-13);
+  text-wrap: balance;
+}
+
+.under {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--sp-24);
+  margin-block-start: var(--sp-48);
+  padding-block-start: var(--sp-24);
+  border-top: var(--hairline) solid var(--i-rule);
+}
+
+.line {
+  grid-column: 1 / span 5;
+  font-size: var(--fs-22);
+  line-height: var(--lh-15);
+  text-wrap: balance;
+}
+
+.actions {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-8) var(--sp-32);
+  font-size: var(--fs-22);
+  line-height: var(--lh-13);
+}
+
+@media (max-width: 39.99875em) {
+  .root {
+    padding-block-start: var(--sp-32);
+  }
+
+  .printed {
+    font-size: var(--fs-26);
+  }
+
+  .line,
+  .actions {
+    grid-column: 1 / -1;
+    font-size: var(--fs-19);
+  }
+
+  .actions {
+    font-size: var(--fs-20);
+    gap: var(--sp-20) var(--sp-24);
+  }
+}

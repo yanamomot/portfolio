@@ -1,0 +1,34 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint . && npm run lint:css",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "budget": "node scripts/check-js-budget.mjs",
+    "test": "npm run lint:css && NEXT_PUBLIC_SITE_URL=http://localhost:4800 next build && npm run budget && playwright test",
+    "lint:css": "stylelint \"app/**/*.css\" \"src/**/*.css\""
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "stylelint": "^17.16.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.73.0"
+  }
+}

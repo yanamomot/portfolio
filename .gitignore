@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+.env*
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.superpowers/
+
+# archived files (restore by moving back)
+_archive-*/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.log
+
+# private: NDA details and fact sources (see CLAUDE.md)
+PRODUCT.md
+
+# local notes, reports and the private NDA list (never in git)
+.research/

@@ -1,0 +1,50 @@
+/* The pen, global because every drawing shares it (PenMark, HandNote, HandTitle). At rest a stroke has one width on screen however its drawing is scaled
+   (vector-effect: non-scaling-stroke). That is how it shows with no script, under reduced motion and once written.
+
+   While a root is armed (data-pen-state, writer.ts) its strokes are drawn by a dash: every path has pathLength="1", so
+   a dash of 1 slides in from 1.03 (wholly off the path, round cap included) to 0 by one CSS transition, with no length
+   measured. A dash does not follow pathLength under non-scaling-stroke in Chromium, WebKit or Gecko, so an armed stroke
+   scales with its drawing instead and its width is divided by the drawing's scale (--pen-px, set by writer.ts). */
+
+:root {
+  /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
+  --pen-mark-width: 1.75px;
+}
+
+@media (min-width: 40em) {
+  :root {
+    /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
+    --pen-mark-width: 2px;
+  }
+}
+
+[data-pen-stroke] {
+  fill: none;
+  stroke: var(--pen-mark-stroke);
+  stroke-width: var(--pen-mark-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+:is([data-pen-state='waiting'], [data-pen-state='writing']) [data-pen-stroke] {
+  vector-effect: none;
+  stroke-width: calc(var(--pen-mark-width) / var(--pen-px, 1));
+  stroke-dasharray: 1.01 2;
+  stroke-dashoffset: 1.03;
+}
+
+[data-pen-state='writing'] [data-pen-stroke] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--pen-for, 0.4s) var(--pen-ease, ease-out) var(--pen-at, 0s);
+}
+
+/* On a fresh load the server's finished drawing would show for a moment before the script arms it. It is held back
+   until then; if the script is late (a slow phone) or never comes, the inline script in app/layout.tsx marks the page
+   pen-late after 1.5 s and the drawing shows, and writer.ts leaves it so. A timer, not a delayed CSS animation: WebKit
+   advances an animation only on a rendering update, which it holds back while the page is still loading. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.pen-late) [data-pen-stroke]:not([data-pen-state] *) {
+    opacity: 0;
+  }
+}

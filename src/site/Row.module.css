@@ -1,0 +1,95 @@
+.title {
+  margin: 0;
+  font-size: var(--fs-24);
+  font-weight: 650;
+  line-height: var(--lh-13);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.rows {
+  display: grid;
+  row-gap: var(--sp-40);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--sp-12);
+  padding-block-start: var(--sp-32);
+  border-top: var(--hairline) solid var(--i-rule);
+}
+
+.head {
+  grid-column: 1 / span 4;
+}
+
+.body {
+  grid-column: 5 / span 5;
+  display: grid;
+  /* the track never grows past the column for a phrase that does not break (PenMark breaks it when it is too long) */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-16);
+  align-content: start;
+  font-size: var(--fs-18);
+  line-height: var(--lh-16);
+  text-wrap: pretty;
+}
+
+.wide {
+  grid-column: 5 / span 6;
+}
+
+.body > * {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.aside {
+  grid-column: 10 / span 3;
+  padding-block-start: var(--sp-4);
+}
+
+.below {
+  grid-column: 1 / -1;
+  margin-block-start: var(--sp-24);
+}
+
+@media (max-width: 73.75em) {
+  .head {
+    grid-column: 1 / span 4;
+  }
+
+  .body,
+  .wide,
+  .aside {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (max-width: 39.99875em) {
+  .title {
+    font-size: var(--fs-20);
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: var(--sp-24);
+  }
+
+  .rows {
+    row-gap: var(--sp-32);
+  }
+
+  .head,
+  .body,
+  .wide,
+  .aside {
+    grid-column: 1;
+  }
+
+  .body {
+    font-size: var(--fs-18);
+  }
+}

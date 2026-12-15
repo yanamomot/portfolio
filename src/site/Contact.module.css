@@ -1,0 +1,9 @@
+.table {
+  padding-block-start: var(--sp-160);
+}
+
+@media (max-width: 39.99875em) {
+  .table {
+    padding-block-start: var(--sp-96);
+  }
+}

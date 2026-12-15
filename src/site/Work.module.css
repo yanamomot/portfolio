@@ -1,0 +1,50 @@
+.hero {
+  display: grid;
+  gap: var(--sp-32);
+}
+
+.lead {
+  font-size: var(--fs-22);
+  line-height: var(--lh-15);
+  text-wrap: pretty;
+}
+
+.projects {
+  padding-block-start: var(--sp-120);
+}
+
+.meta {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--i-print-soft);
+}
+
+.end {
+  padding-block-start: var(--sp-120);
+  font-size: var(--fs-22);
+  line-height: var(--lh-13);
+}
+
+@media (max-width: 39.99875em) {
+  .hero {
+    gap: var(--sp-20);
+  }
+
+  .lead {
+    font-size: var(--fs-19);
+  }
+
+  .projects {
+    padding-block-start: var(--sp-72);
+  }
+
+  .end {
+    padding-block-start: var(--sp-72);
+    font-size: var(--fs-20);
+  }
+}
+
+/* "55" has no descenders, so its stroke sits just under the figures and keeps clear of the next line */
+.figure {
+  --pen-underline-drop: calc(var(--sp-2) * -1);
+}
