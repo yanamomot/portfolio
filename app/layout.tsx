@@ -11,8 +11,10 @@ import '@/pen/pen.css';
 import './globals.css';
 
 /* Atkinson Hyperlegible Next (SIL OFL 1.1, Braille Institute) as one variable family for everything that is printed.
-   Her handwriting is never a font: it is the pen's own lettering, drawn by HandTitle. */
-const atkinson = Atkinson_Hyperlegible_Next({ subsets: ['latin'], variable: '--font-atkinson', display: 'swap' });
+   Her handwriting is never a font: it is the pen's own lettering, drawn by HandTitle.
+   adjustFontFallback off: Next has no stored metrics for this family, so it cannot build a size-matched fallback and
+   says so as a build error; the system font stands in while it loads, and the measured shift is tiny (CLS ≤ 0.014). */
+const atkinson = Atkinson_Hyperlegible_Next({ subsets: ['latin'], variable: '--font-atkinson', display: 'swap', adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
