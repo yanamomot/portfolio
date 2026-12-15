@@ -13,8 +13,12 @@ export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  /* On CI, WebKit on Linux now and then never fires `load` for one page (a different one each time; it does not happen
+     locally). One retry keeps that from failing the run; the report still lists the test as flaky, with a trace of the
+     failed try showing which request hung. */
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: `http://localhost:${PORT}` },
+  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-first-failure' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     /* Firefox and WebKit run what depends on the engine (rendering, pen drawing, navigation, request interception).

@@ -25,8 +25,9 @@ jobs:
       - run: npm run lint
       - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm test
+      # Also kept when the run passes, so a flaky test's trace (the report lists it as flaky) can be read.
       - uses: actions/upload-artifact@v5
-        if: ${{ failure() }}
+        if: ${{ !cancelled() }}
         with:
           name: playwright-report
           path: playwright-report/
