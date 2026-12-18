@@ -25,7 +25,9 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0 calc(var(--edge) * -1);
+  /* up by a whole window too: iOS 26 Safari draws the page under its status bar and address bar, above the header's
+     top, and the paper covers that strip so no scrolled text shows over the header */
+  inset: -100lvh calc(var(--edge) * -1) 0;
   background: var(--i-paper);
 }
 
