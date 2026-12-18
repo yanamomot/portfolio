@@ -73,7 +73,7 @@ export const CLOSING_TITLE = {
   ],
 } as const;
 /** The line under the closing title at the end of every page but Contact, which has its own. */
-export const CLOSING_LINE = 'One email is enough to start.';
+export const CLOSING_LINE = 'One email is enough to start';
 export const SKIP_LABEL = 'Skip to content';
 /** Read after a link to another site, which opens in a new tab: a screen reader user hears where they will land. */
 export const NEW_TAB_LABEL = 'opens in a new tab';

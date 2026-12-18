@@ -31,7 +31,7 @@ export const DESIGN_SYSTEM = {
   before: 'A Claude Code skill I built gave ',
   result: 'each of five projects',
   after:
-    ' a design system that developers and AI agents both follow, so every screen is built from the same parts. It documents any web app’s UI, on any stack, and keeps the documentation in sync with the code. A new project starts with a finished design system. The factory app’s design system has a page that shows all its parts and automatic screenshots that check each one against the real screens, in light and dark mode. Going through the parts one by one finds what nobody noticed. On one project it found a cart that crashed every time it opened.',
+    ' a design system that developers and AI agents both follow, so every screen is built from the same parts. It documents any web app’s UI, on any stack, and keeps the documentation in sync with the code. A new project starts with a finished design system. Each app has a showcase page of its building blocks and a sandbox page to verify how AI agents see and use them, in light and dark mode. Going through the parts one by one finds what nobody noticed. On one project it found a cart that crashed every time it opened.',
 } as const;
 
 export const TEXTILE_CONTACT = {

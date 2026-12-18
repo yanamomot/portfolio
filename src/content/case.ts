@@ -64,7 +64,7 @@ type Decision = {
 export const DECISIONS: readonly Decision[] = [
   {
     title: '1. My questions changed the specification',
-    text: 'Once an order is in production its recipe is fixed, and once it has shipped it can no longer be edited. Those rules came out of my questions on the order editor’s specification, and 11 of my 14 questions changed it. The one that mattered most was what may still change in an order once the factory has started making it.',
+    text: 'Once an order is in production its recipe is fixed, and once it has shipped it can no longer be edited. Those rules came out of my questions on the order editor’s specification, and 11 of my 14 questions changed it. The one that mattered most was what can still change once an order goes into production.',
     underline: '11 of my 14 questions',
   },
   {

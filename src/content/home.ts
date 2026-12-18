@@ -23,25 +23,25 @@ export const HERO = {
 /** A point's text with the result the pen underlines: `before`, the result, `after`. */
 export const HOW_I_WORK = [
   {
-    title: 'Understand the business before the code.',
+    title: 'Understand the business before the code',
     before: 'On the order editor, ',
     result: '11 of my 14 questions',
     after: ' changed the specification. One of them made sure the recipe of an order already in production can’t be changed by mistake. Found before the code, a gap costs a question. Found after release, it costs a rework.',
   },
   {
-    title: 'Build the parts everyone else builds with.',
+    title: 'Build the parts everyone else builds with',
     before: 'I wrote the shared code ',
     result: 'every screen',
     after: ' in the app is built on, including its tables, forms, dialogs and data stores. The team puts new screens together from it instead of starting from scratch, because it was built to scale.',
   },
   {
-    title: 'Keep each business rule in one place.',
+    title: 'Keep each business rule in one place',
     before: 'A change to the factory’s production steps is now made once and ',
     result: 'checked everywhere',
     after: ' by automated tests. When the factory switched to a new twelve-step flow, my refactor moved the steps out of each screen and into one shared definition.',
   },
   {
-    title: 'Bring AI into how the team works.',
+    title: 'Bring AI into the team workflow',
     before: 'On each of ',
     result: 'five projects',
     after: ', developers and AI agents build from one design system. A Claude Code skill I wrote sets it up, and screens built by AI use the parts everyone else uses.',
