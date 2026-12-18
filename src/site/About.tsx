@@ -4,7 +4,7 @@ import { ABOUT_HERO, BEST_WORK, FACTS, FACTS_TITLE, HOW_I_GOT_HERE, OFF_WORK, QU
 import { CTO, CVO } from '@/content/testimonials';
 import { H1_MOST_SECONDS, HandTitle } from '@/pen/HandTitle';
 import { Picture } from '@/ui/Picture';
-import { ArrowLink, CvLink } from '@/ui/Links';
+import { ArrowLink, CvLink, EmailLink } from '@/ui/Links';
 import { Closing } from './Closing';
 import { Facts } from './Facts';
 import { Recommendation } from './Recommendation';
@@ -36,6 +36,7 @@ export const About: FC = () => (
           </p>
         ))}
         <p className={styles.action}>
+          <EmailLink />
           <CvLink />
         </p>
       </div>
