@@ -9,6 +9,15 @@
   margin: 0;
 }
 
+/* A title written in lines picks its way by the width it is given (HandTitle): it takes the column's, its drawing centred. */
+.root > :first-child {
+  justify-self: stretch;
+}
+
+.root > :first-child svg {
+  margin-inline: auto;
+}
+
 .line {
   font-size: var(--fs-22);
   line-height: var(--lh-15);
@@ -24,14 +33,9 @@
   line-height: var(--lh-13);
 }
 
-.profiles {
-  font-size: var(--fs-15);
-  color: var(--i-print-soft);
-}
-
 @media (max-width: 39.99875em) {
   .line {
-    font-size: var(--fs-19);
+    font-size: var(--fs-20);
   }
 
   .actions {

@@ -6,6 +6,10 @@ on:
   push:
   pull_request:
 
+# the checks only read the code
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true

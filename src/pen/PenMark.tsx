@@ -13,10 +13,10 @@ type PenMarkProps = {
 const UNDERLINE = strokes.underline;
 
 /** The same stroke as a picture, for a phrase that breaks with no script: a background that PenMark.module.css repeats
- *  under every line (box-decoration-break: clone). Its weight is the phone's --pen-mark-width (pen.css): only a narrow
- *  window or a large text setting breaks a phrase. */
+ *  under every line (box-decoration-break: clone). Its weight, 2, is --pen-mark-width (pen.css): a data URI cannot read
+ *  a CSS variable, so a change to one is a change to both. */
 const BROKEN_UNDERLINE = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${UNDERLINE.viewBox}" preserveAspectRatio="none"><path d="${UNDERLINE.d}" fill="none" stroke="${INK}" stroke-width="1.75" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${UNDERLINE.viewBox}" preserveAspectRatio="none"><path d="${UNDERLINE.d}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`,
 )}")`;
 const BROKEN_STYLE: CSSProperties & { '--pen-underline-image': string } = { '--pen-underline-image': BROKEN_UNDERLINE };
 
@@ -110,7 +110,7 @@ function useLines(
 
 /**
  * A blue-pen underline drawn by hand under its child, written when the reader reaches it (writer.ts); inside another
- * pen root (the home hero) it is written as part of that root's gesture. Underlined keeps the phrase on one line; when
+ * pen root it is written as part of that root's gesture. Underlined keeps the phrase on one line; when
  * it cannot, each line gets a stroke of its own. Before the script measures, the one stroke is the wave stretched to the
  * phrase (.underline). Decorative: the SVGs are hidden from assistive tech.
  */

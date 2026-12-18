@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { BRAND, ROLE } from '@/content/common';
 import { INK, PAPER, PRINT } from '@/lib/palette';
-import { DESCENT, HAND, LINE, SLANT } from '@/pen/handParams';
+import { DESCENT, HAND, HAND_SIZES, LINE, SLANT } from '@/pen/handParams';
 import { ASCENT, lettering, toHand } from '@/pen/letters';
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
@@ -25,11 +25,11 @@ const GAP = 40;
 const MOST_LINES = 3;
 /** The title's letter unit on the image, px (a small letter is 22 units): biggest first, as large as three lines allow, but never above 2 so a short title is no heavier than a long one. */
 const UNITS = Array.from({ length: 40 }, (_, index) => 2 - index * 0.05);
-/** The ballpoint's line in letter units: the page's display title is 4 px at 34/22 px a unit (HandTitle.module.css). */
-const WEIGHT = 4 / (34 / 22);
+/** The ballpoint's line in letter units: the page's widest display title, its line over its small letter in units of 22. */
+const WEIGHT = HAND_SIZES.display.line[1] / (HAND_SIZES.display.small[1] / 22);
 
 /** Alt text of a preview image. */
-export const ogAlt = ({ title }: Pick<OgText, 'title'>): string => `${BRAND}, ${ROLE}: ${title}`;
+export const ogAlt = ({ title }: Pick<OgText, 'title'>): string => `${BRAND}, ${ROLE}. ${title}`;
 
 const widthOf = (line: string): number => lettering(line, HAND).width + 8;
 

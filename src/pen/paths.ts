@@ -1,13 +1,13 @@
 /** The pen's hand-drawn marks, one shape of each. One path each, no fill. */
 
+import { pointAt } from './pathGeometry';
+
 export type MarkKind = 'loop' | 'underline';
 
 type Stroke = {
   viewBox: string;
   d: string;
 };
-
-
 
 type Point = readonly [number, number];
 
@@ -32,9 +32,9 @@ const WAVE_POINTS: readonly Point[] = WAVE.flatMap(([p0, p1, p2, p3]) =>
 function waveAt(x: number): number {
   const along = WAVE_START + (((x - WAVE_START) % WAVE_PERIOD) + WAVE_PERIOD) % WAVE_PERIOD;
   const after = WAVE_POINTS.findIndex(([px]) => px >= along);
-  const right = WAVE_POINTS[after === -1 ? WAVE_POINTS.length - 1 : after];
-  const left = WAVE_POINTS[Math.max(0, after - 1)];
-  if (!left || !right || right[0] === left[0]) return (right ?? left ?? [0, 5])[1];
+  const right = pointAt(WAVE_POINTS, after === -1 ? WAVE_POINTS.length - 1 : after);
+  const left = pointAt(WAVE_POINTS, Math.max(0, after - 1));
+  if (right[0] === left[0]) return right[1];
   return left[1] + ((right[1] - left[1]) * (along - left[0])) / (right[0] - left[0]);
 }
 
@@ -59,7 +59,7 @@ export function underlineFor(width: number): Stroke {
     const x = from + ((to - from) * i) / count;
     return [x, WAVE_MIDDLE + (waveAt(x / WAVE_STRETCH) - WAVE_MIDDLE) * WAVE_DEPTH];
   });
-  const at = (i: number): Point => points[Math.min(points.length - 1, Math.max(0, i))] ?? [0, 0];
+  const at = (i: number): Point => pointAt(points, Math.min(points.length - 1, Math.max(0, i)));
   const fixed = (n: number) => Number(n.toFixed(1));
   // Catmull-Rom through the points, written as cubics
   const curves = points.slice(1).map((end, index) => {

@@ -9,22 +9,21 @@ type PictureProps = {
   alt: string;
   sizes: string;
   /** Widths the image exists at. */
-  widths?: readonly [number, ...number[]];
+  widths: readonly [number, ...number[]];
   className?: string;
   style?: CSSProperties;
   loading?: 'lazy' | 'eager';
   fetchPriority?: 'high' | 'low' | 'auto';
 };
 
-const DEFAULT_WIDTHS = [1280, 1920, 2560, 3840] as const;
+const srcSet = (base: string, widths: readonly number[], ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
 
 /** An image in AVIF with a WebP fallback. Decorative when `alt` is empty. */
-export function Picture({ base, width, height, alt, sizes, widths = DEFAULT_WIDTHS, className, style, loading = 'lazy', fetchPriority }: PictureProps) {
-  const set = (ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+export function Picture({ base, width, height, alt, sizes, widths, className, style, loading = 'lazy', fetchPriority }: PictureProps) {
   return (
     <picture>
-      <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
-      <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
+      <source type="image/avif" srcSet={srcSet(base, widths, 'avif')} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet(base, widths, 'webp')} sizes={sizes} />
       {/* a plain img: the images are pre-encoded at fixed widths, next/image would re-encode them */}
       <img className={className} style={style} src={`${base}-${widths[0]}.webp`} width={width} height={height} alt={alt} loading={loading} fetchPriority={fetchPriority} decoding="async" draggable={false} />
     </picture>

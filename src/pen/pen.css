@@ -1,5 +1,6 @@
-/* The pen, global because every drawing shares it (PenMark, HandNote, HandTitle). At rest a stroke has one width on screen however its drawing is scaled
-   (vector-effect: non-scaling-stroke). That is how it shows with no script, under reduced motion and once written.
+/* The pen, global because every drawing shares it (PenMark, HandNote, Plate, Steps). One pen, so one width on screen at
+   every window width and however its drawing is scaled (vector-effect: non-scaling-stroke); HandTitle alone draws its
+   line in its own units. That is how it shows with no script, under reduced motion and once written.
 
    While a root is armed (data-pen-state, writer.ts) its strokes are drawn by a dash: every path has pathLength="1", so
    a dash of 1 slides in from 1.03 (wholly off the path, round cap included) to 0 by one CSS transition, with no length
@@ -8,14 +9,7 @@
 
 :root {
   /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
-  --pen-mark-width: 1.75px;
-}
-
-@media (min-width: 40em) {
-  :root {
-    /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
-    --pen-mark-width: 2px;
-  }
+  --pen-mark-width: 2px;
 }
 
 [data-pen-stroke] {
@@ -46,5 +40,13 @@
 @media (prefers-reduced-motion: no-preference) {
   html.js:not(.pen-late) [data-pen-stroke]:not([data-pen-state] *) {
     opacity: 0;
+  }
+}
+
+/* Under forced colours (Windows contrast themes) the system recolours text but not an SVG stroke, so the ink would stay
+   blue on the user's own background; the pen takes the theme's text colour instead. Nothing changes outside that mode. */
+@media (forced-colors: active) {
+  [data-pen-stroke] {
+    stroke: CanvasText;
   }
 }

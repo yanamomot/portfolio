@@ -5,7 +5,7 @@
 .name {
   display: block;
   font-size: var(--fs-18);
-  font-weight: 650;
+  font-weight: var(--fw-600);
   line-height: var(--lh-13);
 }
 
@@ -74,14 +74,10 @@
   max-width: none;
   overflow: visible;
   pointer-events: none;
-  /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
-  --pen-mark-width: 2.4px;
 }
 
 .note {
   margin-block-start: var(--sp-32);
-  /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
-  --pen-mark-width: 2.2px;
 }
 
 /* line: the names only */
@@ -103,7 +99,7 @@
 
 .line .name {
   font-size: var(--fs-15);
-  font-weight: 600;
+  font-weight: var(--fw-600);
 }
 
 @media (max-width: 73.75em) {
@@ -133,15 +129,5 @@
   .full .step::after,
   .full .step:nth-child(2n + 1)::after {
     content: none;
-  }
-
-  .note {
-    /* stylelint-disable-next-line unit-disallowed-list -- the ballpoint line weight on screen: a line, not a text size */
-    --pen-mark-width: 2px;
-  }
-
-  /* the note's own root sets its unit (HandNote), so the phone's smaller one is set on it */
-  .note > span {
-    --note-unit: calc(0.8125rem / 22);
   }
 }

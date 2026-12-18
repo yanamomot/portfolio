@@ -7,8 +7,8 @@ const SCRIPT_DELAY_MS = 3000;
 /** Past the 1.5 s hold, before the scripts. */
 const PROBE_AT_MS = 1800;
 
-/** The pages with a mark below the first screen (About and Contact have only the title). */
-const BELOW_FOLD_PATHS: readonly string[] = [ROUTES.home, ROUTES.work, ROUTES.case];
+/** The pages with a mark below the first screen: every page but Contact, whose closing block is its title. */
+const BELOW_FOLD_PATHS: readonly string[] = [ROUTES.home, ROUTES.work, ROUTES.case, ROUTES.about];
 
 type PenChange = { inH1: boolean; from: string | null; to: string | null };
 

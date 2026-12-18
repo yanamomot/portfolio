@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { ROUTES } from '@/content/common';
 import { NOT_FOUND_PATH, PATHS, readRoots, readStrokes, undrawn, watchProblems } from './helpers';
 
 /** The pages the pen is on: the five routes and the 404 page. */
@@ -30,6 +31,30 @@ const expectDrawn = async (page: Page) => {
   expect(undrawn(strokes)).toEqual([]);
 };
 
+/**
+ * Scrolls the open page to its end and checks every mark is written, the drawing complete and the h1 uncovered. After a
+ * move by a link a mark already on screen and drawn is left as it is, with no state (writer.ts registerPen): `shownAsIs`.
+ */
+const expectWrittenToTheEnd = async (page: Page, path: string, { shownAsIs = false } = {}) => {
+  const step = await page.evaluate(() => Math.round(window.innerHeight * 0.6));
+  for (let steps = 0; steps < MAX_SCROLL_STEPS && !(await atBottom(page)); steps += 1) {
+    await page.mouse.wheel(0, step);
+    await page.waitForTimeout(250);
+  }
+  expect(await atBottom(page), `the end of ${path} is not reached in ${MAX_SCROLL_STEPS} steps`).toBe(true);
+
+  const settled = (state: string | null) => state === 'done' || (shownAsIs && state === null);
+  const notDone = async () => (await readRoots(page)).filter(({ state }) => !settled(state)).map(({ index, state }) => `root ${index}: ${state}`);
+  await expect.poll(notDone, { timeout: 20_000 }).toEqual([]);
+  const roots = await readRoots(page);
+  expect(roots.length, 'pen roots with visible strokes').toBeGreaterThan(0);
+  // the mark nearest the page end is the one only the page-end rule (inView.ts reachEnd) can reach
+  const last = roots.reduce((far, root) => (root.bottom > far.bottom ? root : far));
+  expect(settled(last.state), `the last pen root (${last.index}) of ${path}: ${last.state}`).toBe(true);
+  await expectDrawn(page);
+  await expectHeadingShown(page);
+};
+
 for (const width of [390, 1440]) {
   test.describe(`pen at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
@@ -39,27 +64,27 @@ for (const width of [390, 1440]) {
         const problems = await watchProblems(page, { notFound: NOT_FOUND_PATH });
         await page.goto(path);
         await page.waitForLoadState('networkidle');
-        const step = await page.evaluate(() => Math.round(window.innerHeight * 0.6));
-        for (let steps = 0; steps < MAX_SCROLL_STEPS && !(await atBottom(page)); steps += 1) {
-          await page.mouse.wheel(0, step);
-          await page.waitForTimeout(250);
-        }
-        expect(await atBottom(page), `the end of ${path} is not reached in ${MAX_SCROLL_STEPS} steps`).toBe(true);
-
-        const notDone = async () => (await readRoots(page)).filter(({ state }) => state !== 'done').map(({ index, state }) => `root ${index}: ${state}`);
-        await expect.poll(notDone, { timeout: 20_000 }).toEqual([]);
-        const roots = await readRoots(page);
-        expect(roots.length, 'pen roots with visible strokes').toBeGreaterThan(0);
-        // the mark nearest the page end is the one only the page-end rule (inView.ts reachEnd) can reach
-        const last = roots.reduce((far, root) => (root.bottom > far.bottom ? root : far));
-        expect(last.state, `the last pen root (${last.index}) of ${path}`).toBe('done');
-        await expectDrawn(page);
-        await expectHeadingShown(page);
+        await expectWrittenToTheEnd(page, path);
         expect(problems).toEqual([]);
       });
     }
   });
 }
+
+// a reader moves by links, and the next page is built in the browser, not loaded: its marks must be written as on a load
+test('after moving to another page by a link, and back, its marks are written', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const problems = await watchProblems(page);
+  await page.goto(ROUTES.home);
+  await page.waitForLoadState('networkidle');
+  await page.locator('header nav').getByRole('link', { name: 'Work', exact: true }).click();
+  await expect(page).toHaveURL(ROUTES.work);
+  await expectWrittenToTheEnd(page, ROUTES.work, { shownAsIs: true });
+  await page.goBack();
+  await expect(page).toHaveURL(ROUTES.home);
+  await expectWrittenToTheEnd(page, ROUTES.home, { shownAsIs: true });
+  expect(problems).toEqual([]);
+});
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });

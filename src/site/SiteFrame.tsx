@@ -3,7 +3,7 @@ import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import styles from './SiteFrame.module.css';
 
-/** The site's shell: the byline as header, the page, one line of footer, on one 12-column grid. */
+/** The site's shell: the byline as header, the page, the footer, on one 12-column grid. */
 export const SiteFrame: FC<{ children: ReactNode }> = ({ children }) => (
   <div className={styles.frame}>
     <SiteHeader />

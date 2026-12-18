@@ -1,9 +1,9 @@
 .title {
   margin: 0;
   font-size: var(--fs-24);
-  font-weight: 650;
+  font-weight: var(--fw-600);
   line-height: var(--lh-13);
-  letter-spacing: -0.005em;
+  letter-spacing: var(--ls-tight);
   text-wrap: balance;
 }
 
@@ -43,12 +43,7 @@
 
 .body > * {
   margin: 0;
-  max-width: 62ch;
-}
-
-.aside {
-  grid-column: 10 / span 3;
-  padding-block-start: var(--sp-4);
+  max-width: var(--measure);
 }
 
 .below {
@@ -62,8 +57,7 @@
   }
 
   .body,
-  .wide,
-  .aside {
+  .wide {
     grid-column: 5 / -1;
   }
 }
@@ -84,8 +78,7 @@
 
   .head,
   .body,
-  .wide,
-  .aside {
+  .wide {
     grid-column: 1;
   }
 

@@ -8,7 +8,7 @@ import { CHROMIUM_ONLY } from './tags';
 
 /* The hand-written lines with an apostrophe: a mark that sits high beside small letters, where the spacing once drew a
    letter back past its neighbour ("m I' Yana."). Pure arithmetic, no browser. */
-const LINES = [ABOUT_HERO.written, ...NOT_FOUND.written, TRUCK_PLAN_NOTE];
+const LINES = [...new Set([...ABOUT_HERO.lines.flat(), ...NOT_FOUND.written, TRUCK_PLAN_NOTE])];
 
 /** The leftmost x of each letter's strokes, in writing order. */
 const lefts = (line: string, options: Parameters<typeof lettering>[1]): number[] => {

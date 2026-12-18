@@ -1,8 +1,9 @@
-/* 404 and the error screen: the first screen of a page with nothing under it. Left-aligned on the grid like every hero; the only centred block stays «Write to me». */
+/* 404 and the error screen: the first screen of a page with nothing under it. Left-aligned on the grid like every hero; the only centred block stays the closing block. */
 
 .root {
   display: grid;
   align-content: start;
+  /* most of the window, so the footer does not ride up under a short page: a share of the window, not a size */
   min-height: 60vh;
   padding-block-start: var(--sp-64);
 }
@@ -10,7 +11,7 @@
 .printed {
   margin: 0;
   font-size: var(--fs-34);
-  font-weight: 650;
+  font-weight: var(--fw-600);
   line-height: var(--lh-13);
   text-wrap: balance;
 }
@@ -48,13 +49,13 @@
   }
 
   .printed {
-    font-size: var(--fs-26);
+    font-size: var(--fs-24);
   }
 
   .line,
   .actions {
     grid-column: 1 / -1;
-    font-size: var(--fs-19);
+    font-size: var(--fs-20);
   }
 
   .actions {

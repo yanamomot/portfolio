@@ -15,6 +15,7 @@
 
 .text p {
   margin: 0;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- an optical correction: the opening quote hangs outside the text's left edge */
   text-indent: -0.4em;
   text-wrap: pretty;
 }
@@ -25,19 +26,19 @@
   align-items: center;
   margin-block-start: var(--sp-16);
   font-size: var(--fs-15);
-  line-height: var(--lh-14);
+  line-height: var(--lh-15);
 }
 
 .avatar {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  filter: grayscale(1) contrast(1.05);
+  width: var(--sp-40);
+  height: var(--sp-40);
+  border-radius: var(--radius-round);
+  filter: var(--photo-tone);
 }
 
 .name {
   display: block;
-  font-weight: 600;
+  font-weight: var(--fw-600);
 }
 
 .role {
@@ -47,6 +48,6 @@
 
 @media (max-width: 39.99875em) {
   .lead .text {
-    font-size: var(--fs-19);
+    font-size: var(--fs-20);
   }
 }

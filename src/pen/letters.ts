@@ -1,6 +1,5 @@
 /**
- * Short words in her hand: any English word (capitals, digits and . ' ? ! - : , too), plus ä, an
- * apostrophe, a plus, an arrow, her smiley and a cup. Separate letters, one path a stroke, baseline at y 0, a tall t with a bar that flies up, small letters about 22 units high. Each letter is drawn
+ * Short words in her hand: any English word (capitals, digits and . ' ? ! - : , too). Separate letters, one path a stroke, baseline at y 0, a tall t with a bar that flies up, small letters about 22 units high. Each letter is drawn
  * at x 0 and placed by its advance; the whole word is later scaled to the size it is needed at.
  */
 
@@ -39,11 +38,10 @@ const GLYPHS: Record<string, Glyph> = {
   o: { paths: ['M9 -22C2 -22 -2 -12 1 -5C4 1 13 1 14 -8C15 -16 12 -22 6 -23'], advance: 21 },
   u: { paths: ['M0 -21C-1 -12 0 -2 7 0C13 1 16 -6 17 -12', 'M17 -21C17 -13 17 -6 19 0'], advance: 28 },
   n: { paths: ['M0 -21C1 -14 1 -7 0 0', 'M1 -14C4 -22 12 -24 15 -17C16 -11 16 -5 16 0'], advance: 26 },
-  // h, the α-like a, m, e and the smiley were first traced for v3's portrait note («that's me ☺»), moved to x 0. The rest are drawn in the
-  // same hand from her sample page («coffee friendly», «music», «desk», «phone», «enough», «cup», «yoga», «dev»); b, j,
-  // q, w, x, z and ä are not on it and are made to match: separate letters, round bowls, tall stems that lean a little.
+  // h, the α-like a, m and e were traced from an earlier note in her hand, moved to x 0. The rest are drawn in the same hand
+  // from her sample page («coffee friendly», «music», «desk», «phone», «enough», «cup», «yoga», «dev»); b, j, q, w, x and z
+  // are not on it and are made to match: separate letters, round bowls, tall stems that lean a little.
   a: { paths: [ALPHA], advance: 32 },
-  ä: { paths: [ALPHA, 'M8 -31C8 -30 8 -29 8 -28', 'M16 -32C16 -31 16 -30 16 -29'], advance: 32 },
   b: { paths: ['M4 -64C4 -42 2 -20 0 0', 'M1 -12C4 -21 13 -23 16 -15C18 -7 12 1 3 -1'], advance: 26 },
   c: { paths: ['M15 -18C11 -23 3 -21 1 -13C-1 -5 4 1 10 0C13 -1 15 -3 17 -5'], advance: 24 },
   d: { paths: [BOWL, 'M16 -62C15 -40 14 -18 16 0'], advance: 28 },
@@ -76,29 +74,30 @@ const GLYPHS: Record<string, Glyph> = {
   x: { paths: ['M0 -21C6 -14 11 -7 17 0', 'M17 -21C11 -14 6 -7 0 0'], advance: 24 },
   z: { paths: ['M0 -20C6 -21 12 -21 17 -21C11 -14 6 -7 0 0C6 0 12 0 18 1'], advance: 24 },
   // Capitals and digits are drawn after the lower-case, from its habits and not from her sample page: strokes start at the top and
-  // come down, a stem ends in a small foot like the l's, stems are tall and lean a little (a capital is 58 against a tall small
-  // letter's 62, a digit 46), crossings overshoot by a hair, bowls are uneven and not quite closed, and the letters stand apart.
+  // come down, a stem ends straight like the I's (only the small l keeps its foot, from her sample), stems are tall and lean a
+  // little (a capital is 58 against a tall small letter's 62, a digit 46), crossings overshoot by a hair, bowls are uneven and not
+  // quite closed, and the letters stand apart.
   A: { paths: ['M-1 1C5 -19 11 -40 18 -58C22 -40 28 -19 35 -2C36 0 38 1 40 0', 'M6 -19C14 -21 23 -22 32 -22'], advance: 42 },
   B: {
     paths: [
-      'M5 -58C5 -38 3 -18 1 -3C1 0 4 1 7 -1',
+      'M5 -58C5 -38 3 -18 1 0',
       'M3 -57C15 -60 25 -55 24 -45C23 -36 13 -32 3 -31',
       'M4 -31C17 -32 30 -26 29 -14C28 -3 15 2 3 -1',
     ],
     advance: 37,
   },
   C: { paths: ['M30 -46C25 -57 11 -58 5 -44C-1 -29 1 -10 10 -3C17 2 27 0 31 -9'], advance: 36 },
-  D: { paths: ['M4 -58C4 -38 2 -18 0 -3C0 0 3 1 6 -1', 'M0 -56C16 -60 34 -48 33 -28C32 -10 20 1 2 -2'], advance: 39 },
+  D: { paths: ['M4 -58C4 -38 2 -18 0 0', 'M0 -56C16 -60 34 -48 33 -28C32 -10 20 1 2 -2'], advance: 39 },
   E: {
     paths: [
-      'M29 -55C21 -58 12 -57 5 -57C5 -38 3 -18 1 -3C1 0 4 1 7 0',
+      'M29 -55C21 -58 12 -57 5 -57C5 -38 3 -18 1 0',
       'M-1 -31C8 -32 16 -32 24 -31',
-      'M6 -1C14 1 23 0 31 -3',
+      'M0 -1C9 1 21 0 31 -3',
     ],
     advance: 35,
   },
   F: {
-    paths: ['M27 -55C20 -58 12 -57 5 -57C5 -38 3 -18 1 -3C1 0 4 1 7 0', 'M-1 -31C7 -32 15 -32 22 -30'],
+    paths: ['M27 -55C20 -58 12 -57 5 -57C5 -38 3 -18 1 0', 'M-1 -31C7 -32 15 -32 22 -30'],
     advance: 30,
   },
   G: {
@@ -109,17 +108,17 @@ const GLYPHS: Record<string, Glyph> = {
     advance: 38,
   },
   H: {
-    paths: ['M5 -58C5 -38 3 -18 1 -3C1 0 4 1 7 -1', 'M27 -55C27 -36 26 -18 26 -1', 'M2 -29C10 -30 20 -30 29 -29'],
+    paths: ['M5 -58C5 -38 3 -18 1 0', 'M27 -55C27 -36 26 -18 26 -1', 'M2 -29C10 -30 20 -30 29 -29'],
     advance: 37,
   },
   I: { paths: ['M6 -56C6 -38 4 -18 2 0'], advance: 18 },
   J: { paths: ['M14 -57C14 -38 14 -14 10 -4C7 3 0 4 -3 -2'], advance: 22 },
-  K: { paths: ['M5 -58C5 -38 3 -18 1 -3C1 0 4 1 7 -1', 'M27 -57C20 -46 11 -36 2 -28C11 -21 21 -10 29 1'], advance: 35 },
+  K: { paths: ['M5 -58C5 -38 3 -18 1 0', 'M27 -57C20 -46 11 -36 2 -28C11 -21 21 -10 29 1'], advance: 35 },
   L: { paths: ['M5 -58C5 -38 3 -18 2 -5C2 0 8 1 14 0C20 -1 25 -3 30 -4'], advance: 33 },
   M: { paths: ['M0 1C1 -19 2 -38 3 -58C8 -42 13 -26 17 -13C21 -28 26 -43 31 -54C32 -36 33 -18 32 0'], advance: 40 },
   N: { paths: ['M1 1C1 -19 2 -38 3 -58C12 -38 20 -18 29 -1C29 -18 30 -38 32 -56'], advance: 38 },
   O: { paths: ['M20 -57C7 -58 -1 -46 0 -29C1 -10 10 1 20 0C30 -1 38 -14 37 -31C36 -47 28 -57 17 -56C15 -55 14 -54 13 -53'], advance: 43 },
-  P: { paths: ['M5 -58C5 -38 3 -18 1 -3C1 0 4 1 7 -1', 'M3 -57C15 -60 29 -55 28 -43C27 -31 15 -27 4 -29'], advance: 35 },
+  P: { paths: ['M5 -58C5 -38 3 -18 1 0', 'M3 -57C15 -60 29 -55 28 -43C27 -31 15 -27 4 -29'], advance: 35 },
   Q: {
     paths: [
       'M20 -57C7 -58 -1 -46 0 -29C1 -10 10 1 20 0C30 -1 38 -14 37 -31C36 -47 28 -57 17 -56C15 -55 14 -54 13 -53',
@@ -129,7 +128,7 @@ const GLYPHS: Record<string, Glyph> = {
   },
   R: {
     paths: [
-      'M5 -58C5 -38 3 -18 1 -3C1 0 4 1 7 -1',
+      'M5 -58C5 -38 3 -18 1 0',
       'M3 -57C15 -60 29 -55 28 -43C27 -31 15 -27 4 -29',
       'M15 -28C20 -19 25 -9 30 1',
     ],
@@ -141,7 +140,7 @@ const GLYPHS: Record<string, Glyph> = {
   V: { paths: ['M0 -56C6 -38 12 -18 17 1C22 -18 28 -40 36 -60'], advance: 38 },
   W: { paths: ['M0 -56C4 -37 8 -18 12 1C16 -16 19 -28 23 -37C27 -22 31 -10 35 1C40 -18 45 -38 51 -58'], advance: 56 },
   X: { paths: ['M0 -56C10 -38 22 -16 33 1', 'M33 -57C22 -38 9 -16 -1 0'], advance: 38 },
-  Y: { paths: ['M-1 -56C6 -44 12 -34 18 -25', 'M35 -58C28 -38 21 -16 16 -1'], advance: 38 },
+  Y: { paths: ['M-1 -56C7 -45 15 -34 24 -25', 'M35 -58C28 -38 21 -16 16 -1'], advance: 38 },
   Z: { paths: ['M0 -55C10 -58 21 -57 31 -56C21 -38 10 -16 -1 -1C10 1 22 0 33 2'], advance: 38 },
   '0': { paths: ['M12 -46C4 -47 0 -33 1 -21C2 -8 7 1 14 0C21 -1 26 -12 25 -25C24 -37 20 -46 12 -46C10 -45 9 -44 8 -42'], advance: 33 },
   '1': { paths: ['M1 -34C6 -40 11 -44 14 -48C14 -32 13 -14 12 -3C12 0 15 1 17 0'], advance: 25 },
@@ -165,26 +164,9 @@ const GLYPHS: Record<string, Glyph> = {
   '?': { paths: ['M0 -48C4 -56 16 -56 18 -47C20 -38 10 -34 8 -26C8 -22 8 -20 8 -18', 'M8 -3C8 -2 8 -1 8 0'], advance: 26 },
   '!': { paths: ['M4 -56C4 -42 3 -28 2 -17', 'M2 -3C2 -2 2 -1 2 0'], advance: 14 },
   '-': { paths: ['M0 -12C5 -13 11 -13 16 -12'], advance: 22 },
-  '+': { paths: ['M8 -23C8 -16 8 -9 7 -2', 'M0 -12C5 -13 11 -13 16 -12'], advance: 24 },
-  // a cup of coffee, drawn the way she draws the smiley: a few loose strokes, steam last
-  // a mug as tall as the tall letters, set a little apart from the word before it: rim, body, handle, saucer, three wisps of steam
-  '☕': {
-    paths: [
-      move('M0 -30C10 -32 24 -32 34 -30', 8),
-      move('M0 -29C1 -14 4 -2 13 0C20 1 28 -2 31 -12C33 -18 34 -24 34 -29', 8),
-      move('M33 -24C42 -26 44 -16 38 -12C36 -11 34 -11 32 -12', 8),
-      move('M-4 3C10 5 28 5 40 3', 8),
-      move('M10 -38C7 -44 13 -48 10 -56', 8),
-      move('M19 -38C16 -45 22 -50 19 -60', 8),
-      move('M28 -38C25 -44 31 -48 28 -55', 8),
-    ],
-    advance: 60,
-  },
-  '→': { paths: ['M0 -10C10 -12 20 -11 31 -10', 'M23 -17C26 -14 29 -12 32 -10C29 -8 26 -6 23 -3'], advance: 42 },
   "'": { paths: ['M2 -46C2 -42 1 -38 0 -35'], advance: 12 },
   // a comma on the baseline: a short tick that hooks down and left, like the apostrophe but lower
   ',': { paths: ['M3 -3C3 1 2 5 0 8'], advance: 12 },
-  '☺': { paths: ['M5 -19C5 -18 5 -17 5 -16', 'M17 -20C17 -19 17 -18 17 -17', 'M0 -9C5 0 18 0 23 -9'], advance: 30 },
 };
 
 /** The gap between words: from the rightmost ink of a word to the first ink of the next, in letter units. */

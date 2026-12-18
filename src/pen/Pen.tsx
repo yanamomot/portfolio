@@ -5,7 +5,7 @@ import { registerPen } from './writer';
 
 /**
  * Makes `root` a pen root: its strokes are hidden and written once the reader reaches them (writer.ts). A root inside
- * another root is written by the outer one, as one gesture (the home hero: underline, arrow, note). The root's element
+ * another root is written by the outer one, as one gesture. The root's element
  * carries `data-pen-root` in the markup, so an inner root knows it is inside one before anything has run.
  */
 export function usePen(root: RefObject<HTMLElement | null>): void {
@@ -28,7 +28,7 @@ type PenProps = {
 };
 
 /**
- * A pen root around drawings rendered on the server (HandNote, Plate, PortraitMark): the strokes and letters are built
+ * A pen root around drawings rendered on the server (HandTitle, HandNote, Plate, the step loop): the strokes and letters are built
  * there, so the browser gets finished paths and only this wrapper's few lines of script.
  */
 export function Pen({ as: Tag = 'span', first = false, most, className, style, children }: PenProps) {

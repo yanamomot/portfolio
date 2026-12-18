@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { CLOSING_LINE, FACTORY, HERO, HOME_LABELS, HOW_I_WORK, HOW_I_WORK_TITLE, REPEATS, VOICE } from '@/content/home';
-import { ROUTES } from '@/content/common';
-import { CTO, CTO_STRENGTH_LINE, PEER } from '@/content/testimonials';
+import { FACTORY, HERO, HOME_LABELS, HOW_I_WORK, HOW_I_WORK_TITLE, REPEATS, VOICE } from '@/content/home';
+import { PORTRAIT, ROUTES } from '@/content/common';
+import { CTO, CTO_STRENGTH_LINE, CVO } from '@/content/testimonials';
 import { HandTitle } from '@/pen/HandTitle';
 import { Underlined } from '@/pen/Underlined';
 import { ArrowLink, CvLink, EmailLink } from '@/ui/Links';
@@ -19,7 +19,7 @@ const HOME_H1_MOST_SECONDS = 1.4;
 export const Home: FC = () => (
   <>
     <section className={styles.first} aria-label={HOME_LABELS.intro}>
-      <HandTitle as="h1" size="display" first text={HERO.title} most={HOME_H1_MOST_SECONDS} wide={HERO.wide} narrow={HERO.narrow} />
+      <HandTitle as="h1" size="display" first text={HERO.title} most={HOME_H1_MOST_SECONDS} lines={HERO.lines} />
       <div className={styles.under}>
         <p className={styles.lead}>{HERO.lead}</p>
         <div className={styles.quote}>
@@ -75,17 +75,17 @@ export const Home: FC = () => (
     <section className={styles.voice} aria-label={HOME_LABELS.voice}>
       <div className={styles.portrait}>
         <Picture
-          base="/about/portrait"
-          widths={[320, 480, 614]}
-          width={614}
-          height={768}
-          alt={VOICE.portraitAlt}
+          base={PORTRAIT.base}
+          widths={PORTRAIT.widths}
+          width={PORTRAIT.width}
+          height={PORTRAIT.height}
+          alt={PORTRAIT.alt}
           sizes="(min-width: 640px) 200px, 62vw"
           className={styles.photo}
         />
       </div>
       <div className={styles.voiceText}>
-        <Recommendation author={PEER} text={PEER.text} size="lead" />
+        <Recommendation author={CVO} text={CVO.text} size="lead" />
         <p className={styles.body}>{VOICE.text}</p>
         <p className={styles.body}>
           <ArrowLink href={ROUTES.about}>{VOICE.linkLabel}</ArrowLink>
@@ -94,7 +94,7 @@ export const Home: FC = () => (
     </section>
 
     <div className={styles.closing}>
-      <Closing line={CLOSING_LINE} second="book" profiles />
+      <Closing />
     </div>
   </>
 );

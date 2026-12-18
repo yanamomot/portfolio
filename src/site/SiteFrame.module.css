@@ -4,9 +4,10 @@
   --gutter: 32px;
   /* stylelint-disable-next-line unit-disallowed-list -- page geometry follows the window, not the font size */
   --edge: 80px;
-  max-width: calc(80rem + 2 * var(--edge));
+  max-width: calc(var(--frame-w) + 2 * var(--edge));
   margin-inline: auto;
-  padding: var(--sp-56) var(--edge) 0;
+  /* nothing above the header: its own height (--header-h) is the space at the top */
+  padding: 0 var(--edge);
 }
 
 @media (max-width: 73.75em) {
@@ -22,6 +23,5 @@
   .frame {
     /* stylelint-disable-next-line unit-disallowed-list -- page geometry follows the window, not the font size */
     --edge: 20px;
-    padding-block-start: var(--sp-32);
   }
 }

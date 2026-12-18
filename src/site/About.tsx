@@ -1,10 +1,11 @@
 import type { FC } from 'react';
-import { CONTACTS } from '@/content/common';
+import { CONTACTS, PORTRAIT } from '@/content/common';
 import { ABOUT_HERO, BEST_WORK, FACTS, FACTS_TITLE, HOW_I_GOT_HERE, OFF_WORK, QUESTIONS, QUESTIONS_TITLE, SAY } from '@/content/about';
-import { CTO, PEER } from '@/content/testimonials';
+import { CTO, CVO } from '@/content/testimonials';
 import { H1_MOST_SECONDS, HandTitle } from '@/pen/HandTitle';
 import { Picture } from '@/ui/Picture';
 import { ArrowLink, CvLink } from '@/ui/Links';
+import { Closing } from './Closing';
 import { Facts } from './Facts';
 import { Recommendation } from './Recommendation';
 import { PrintTitle, Row, Rows } from './Row';
@@ -16,19 +17,19 @@ export const About: FC = () => (
     <header className={styles.hero}>
       <div className={styles.portrait}>
         <Picture
-          base="/about/portrait"
-          widths={[320, 480, 614]}
-          width={614}
-          height={768}
-          alt={ABOUT_HERO.portraitAlt}
-          sizes="(min-width: 960px) 300px, 62vw"
+          base={PORTRAIT.base}
+          widths={PORTRAIT.widths}
+          width={PORTRAIT.width}
+          height={PORTRAIT.height}
+          alt={PORTRAIT.alt}
+          sizes="(min-width: 1440px) 300px, (min-width: 640px) 25vw, 62vw"
           className={styles.photo}
           loading="eager"
           fetchPriority="high"
         />
       </div>
       <div className={styles.intro}>
-        <HandTitle as="h1" size="title" first text={ABOUT_HERO.title} most={H1_MOST_SECONDS} wide={[ABOUT_HERO.written]} narrow={[ABOUT_HERO.written]} />
+        <HandTitle as="h1" size="title" first text={ABOUT_HERO.title} most={H1_MOST_SECONDS} lines={ABOUT_HERO.lines} />
         {ABOUT_HERO.paragraphs.map((text) => (
           <p key={text} className={styles.big}>
             {text}
@@ -57,7 +58,7 @@ export const About: FC = () => (
       </div>
       <div className={styles.say}>
         <Recommendation author={CTO} text={CTO.text} />
-        <Recommendation author={PEER} text={PEER.text} />
+        <Recommendation author={CVO} text={CVO.text} />
       </div>
       <p className={styles.linkedin}>
         <ArrowLink href={`${CONTACTS.linkedin}/details/recommendations/`}>{SAY.linkLabel}</ArrowLink>
@@ -88,6 +89,10 @@ export const About: FC = () => (
       <Row as="h2" title={OFF_WORK.title}>
         <p>{OFF_WORK.text}</p>
       </Row>
+    </div>
+
+    <div className={styles.closing}>
+      <Closing />
     </div>
   </>
 );

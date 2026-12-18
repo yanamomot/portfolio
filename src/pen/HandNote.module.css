@@ -1,27 +1,30 @@
-/* A note in her hand ; the stroke is pen.css's. The drawing is sized in letter units:
-   --note-unit is one unit on screen, a small letter being 22 units high. */
+/* A note in her hand, one size at every width (a small letter 12.5px); the stroke is pen.css's. The drawing is sized
+   in letter units: --note-unit is one unit on screen, a small letter being 22 units high. */
 .root {
   display: inline-block;
   max-width: 100%;
   line-height: 0;
   vertical-align: bottom;
-}
-
-.sm {
-  --note-unit: calc(0.625rem / 22);
-}
-
-.md {
   --note-unit: calc(0.78125rem / 22);
-}
-
-.lg {
-  --note-unit: calc(1.25rem / 22);
 }
 
 .drawing {
   display: block;
-  max-width: 100%;
   height: auto;
   overflow: visible;
+}
+
+/* a note that breaks where one line does not fit (HandNote.tsx): its place is the container it measures */
+.place {
+  display: block;
+  container-type: inline-size;
+}
+
+/* the one-line drawing, hidden by the note's container query where the broken one shows */
+.oneLine {
+  display: block;
+}
+
+.broken {
+  display: none;
 }

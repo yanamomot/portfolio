@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { CONTACTS, NAV, ROUTES } from '@/content/common';
+import { BRAND, CLOSE_LABEL, CONTACTS, MENU_LABEL, NAV, ROUTES, emailHref } from '@/content/common';
 import { NOT_FOUND_PATH, PATHS, watchProblems } from './helpers';
 
 for (const path of PATHS) {
@@ -51,24 +51,81 @@ for (const { label, href } of NAV) {
   });
 }
 
+// on a phone the pages are in the menu panel (and in the footer, at the page's end)
+test('on a phone the menu opens, Esc closes it back to its button, and a page link leads there and closes it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(ROUTES.home);
+  const menu = page.locator('header').getByRole('button', { name: MENU_LABEL, exact: true });
+  const panel = page.getByRole('dialog', { name: MENU_LABEL });
+
+  // from the keyboard, whose user needs the focus back (Safari does not focus a button on a click, so there is none to return)
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await expect(panel).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.getByRole('button', { name: CLOSE_LABEL })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(menu).toBeFocused();
+
+  await menu.click();
+  await panel.getByRole('link', { name: 'Work', exact: true }).click();
+  await expect(page).toHaveURL(ROUTES.work);
+  await expect(panel).toBeHidden();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+
+  // widened past the point where the header's line fits, the panel has no place and closes
+  await menu.click();
+  await expect(panel).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await expect(panel).toBeHidden();
+});
+
+test('the case study opens from Work, and the header marks Work as its section', async ({ page }) => {
+  await page.goto(ROUTES.work);
+  await page.locator(`main a[href="${ROUTES.case}"]`).click();
+  await expect(page).toHaveURL(ROUTES.case);
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('header nav a[aria-current]')).toHaveCount(1);
+  await expect(page.locator('header nav a[aria-current="true"]')).toHaveText('Work');
+});
+
+test.describe('without scripts on a phone', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  // the menu button needs a script, so the footer is the way between the pages
+  for (const { label, href } of NAV) {
+    test(`the footer link "${label}" leads to ${href}`, async ({ page }) => {
+      await page.goto(href === ROUTES.home ? ROUTES.about : ROUTES.home);
+      await page.locator('footer nav').getByRole('link', { name: label, exact: true }).click();
+      await expect(page).toHaveURL(href);
+      await expect(page.locator('h1')).toHaveCount(1);
+    });
+  }
+});
+
 test('the name in the header leads home', async ({ page }) => {
   await page.goto(ROUTES.about);
-  await page.locator('header').getByRole('link', { name: /Yana Momot/ }).first().click();
+  await page.locator('header').getByRole('link', { name: new RegExp(BRAND) }).first().click();
   await expect(page).toHaveURL(ROUTES.home);
   await expect(page.locator('h1')).toHaveCount(1);
 });
 
-// the CV file itself is checked in links.spec.ts
-const FOOTER_LINKS = [
-  { name: 'LinkedIn', href: CONTACTS.linkedin },
-  { name: 'GitHub', href: CONTACTS.github },
-  { name: 'CV', href: CONTACTS.cv },
-  { name: 'email', href: `mailto:${CONTACTS.email}` },
-];
+/** The ways to reach her, in this order and no others: the email with its subject, the CV, LinkedIn. The CV file itself is checked in links.spec.ts. */
+const REACH = [emailHref(), CONTACTS.cv, CONTACTS.linkedin];
 
-for (const { name, href } of FOOTER_LINKS) {
-  test(`the footer links to the ${name}`, async ({ page }) => {
-    await page.goto(ROUTES.home);
-    await expect(page.locator(`footer a[href^="${href}"]`)).toHaveCount(1);
-  });
-}
+test('the footer offers the ways to reach her and no others', async ({ page }) => {
+  await page.goto(ROUTES.home);
+  const hrefs = await page.locator('footer section a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(hrefs).toEqual(REACH);
+});
+
+test('on a phone the menu panel offers the same ways to reach her', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(ROUTES.home);
+  await page.locator('header').getByRole('button', { name: MENU_LABEL, exact: true }).click();
+  const panel = page.getByRole('dialog', { name: MENU_LABEL });
+  await expect(panel).toBeVisible();
+  const hrefs = await panel.locator('nav ~ p a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(hrefs).toEqual(REACH);
+});

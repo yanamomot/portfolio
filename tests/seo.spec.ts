@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { BOOKING_LABEL, BRAND, CONTACTS, ROLE, ROUTES, type Route } from '@/content/common';
+import { BRAND, CONTACTS, ROLE, ROUTES, SCHOOL, UNIVERSITY, type Route } from '@/content/common';
+import { CASE_HERO } from '@/content/case';
 import { PATHS, SITE_ORIGIN } from './helpers';
 import { CHROMIUM_ONLY } from './tags';
 
@@ -70,17 +71,40 @@ for (const path of PATHS) {
   });
 }
 
-/** The nodes each page's graph holds: its own page type, plus the Person (and on Home the WebSite). */
+/** The nodes each page's graph holds: its own page type, plus the Person and the WebSite every page points at. */
 const NODE_TYPES = {
   [ROUTES.home]: ['Person', 'WebPage', 'WebSite'],
-  [ROUTES.work]: ['CollectionPage', 'Person'],
-  [ROUTES.case]: ['Person', 'TechArticle'],
-  [ROUTES.about]: ['Person', 'ProfilePage'],
-  [ROUTES.contact]: ['ContactPage', 'Person'],
+  [ROUTES.work]: ['CollectionPage', 'Person', 'WebSite'],
+  [ROUTES.case]: ['BreadcrumbList', 'Person', 'TechArticle', 'WebSite'],
+  [ROUTES.about]: ['Person', 'ProfilePage', 'WebSite'],
+  [ROUTES.contact]: ['ContactPage', 'Person', 'WebSite'],
 } satisfies Record<Route, string[]>;
 
 test('every route has its node types listed', { tag: CHROMIUM_ONLY }, () => {
   expect(Object.keys(NODE_TYPES).sort()).toEqual([...PATHS].sort());
+});
+
+test('the case\'s breadcrumbs lead Home, Work, the case, on the site origin', { tag: CHROMIUM_ONLY }, async ({ page }) => {
+  await page.goto(ROUTES.case);
+  const crumbs = graphOf(await readHead(page)).find((node) => node['@type'] === 'BreadcrumbList');
+  expect(crumbs?.['itemListElement']).toEqual([
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}${ROUTES.home}` },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_ORIGIN}${ROUTES.work}` },
+    { '@type': 'ListItem', position: 3, name: CASE_HERO.title, item: `${SITE_ORIGIN}${ROUTES.case}` },
+  ]);
+});
+
+test('About: the Person adds the facts the page shows, her schools, languages and country', { tag: CHROMIUM_ONLY }, async ({ page }) => {
+  await page.goto(ROUTES.about);
+  const person = graphOf(await readHead(page)).find((node) => node['@type'] === 'Person');
+  expect(person).toMatchObject({
+    address: { '@type': 'PostalAddress', addressCountry: 'UA' },
+    knowsLanguage: ['en', 'fi', 'uk'],
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: UNIVERSITY },
+      { '@type': 'EducationalOrganization', name: SCHOOL },
+    ],
+  });
 });
 
 for (const [path, types] of Object.entries(NODE_TYPES)) {
@@ -89,14 +113,17 @@ for (const [path, types] of Object.entries(NODE_TYPES)) {
     const graph = graphOf(await readHead(page));
     expect(graph.every((node) => typeof node['@type'] === 'string'), 'every node has an @type').toBe(true);
     expect(graph.map((node) => node['@type']).sort()).toEqual(types);
+    // a search engine reads one page at a time: every @id the graph points at is a node of this same graph
+    const nodes = new Set(graph.map((node) => node['@id']));
+    expect(idsIn(graph).filter((id) => !nodes.has(id)), '@ids pointing outside the page').toEqual([]);
     const person = graph.find((node) => node['@type'] === 'Person');
     expect(person).toMatchObject({
       name: BRAND,
       jobTitle: ROLE,
       url: `${SITE_ORIGIN}/`,
+      image: `${SITE_ORIGIN}/about/portrait-614.webp`,
       email: `mailto:${CONTACTS.email}`,
-      contactPoint: { url: CONTACTS.booking, contactType: BOOKING_LABEL },
-      sameAs: [CONTACTS.linkedin, CONTACTS.github],
+      sameAs: [CONTACTS.linkedin],
     });
   });
 }
