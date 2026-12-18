@@ -56,6 +56,7 @@
   --sp-48: 3rem;
   --sp-64: 4rem;
   --sp-72: 4.5rem;
+  --sp-80: 5rem;
   --sp-96: 6rem;
   --sp-120: 7.5rem;
   --sp-160: 10rem;
@@ -70,7 +71,7 @@
   --tap: 44px;
   /* the header's height: one spacing step, the only number the header's layout, the menu panel's top line and the
      scroll padding read (SiteHeader.module.css); a step less on a phone, below */
-  --header-h: var(--sp-96);
+  --header-h: var(--sp-80);
   --hairline: 1px;
   --radius-2: 2px;
   --radius-pill: 999px;
