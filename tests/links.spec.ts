@@ -42,7 +42,7 @@ for (const path of PATHS) {
     expect(emails.length, `email links on ${path}`).toBeGreaterThan(0);
     for (const href of emails) expect(href, `email link on ${path}`).toBe(`mailto:${CONTACTS.email}?subject=Frontend%20role`);
 
-    // The CV is saved under the same name as the file Yana sends, not as "cv.pdf".
+    // The CV is saved under the same name as the file Yana sends.
     const cvLinks = page.locator(`a[href="${CONTACTS.cv}"]`);
     expect(await cvLinks.count(), `CV links on ${path}`).toBeGreaterThan(0);
     for (const link of await cvLinks.all()) {

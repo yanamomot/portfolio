@@ -91,12 +91,15 @@ export const LINKEDIN_LABEL = 'LinkedIn';
 export const SUMMARY =
   `${BRAND} is a ${ROLE} moving to Finland. She turns complex business rules into apps people use every day. She owned the frontend of a ${FACTORY_APP} from the first commit, and through two years of changing rules it never needed a rewrite. She starts by understanding the business, builds the shared parts other screens are made from, keeps each business rule in one place, and wrote a Claude Code skill that gives each of five projects a design system developers and AI agents both build from.`;
 
+/** The CV's file in public/, named as the file Yana sends (2026-12-16), so it keeps that name when opened or saved. */
+const CV_FILE = 'Yana_Momot_Frontend_Developer_CV.pdf';
+
 export const CONTACTS = {
   email: 'yana.momot.dev@gmail.com',
   linkedin: 'https://www.linkedin.com/in/yana-momot',
-  cv: '/cv.pdf',
-  /** The name the CV is saved under when downloaded, the same as the file Yana sends (2026-12-16). */
-  cvFileName: 'Yana_Momot_Frontend_Developer_CV.pdf',
+  cv: `/${CV_FILE}`,
+  /** The name the CV is saved under when downloaded. */
+  cvFileName: CV_FILE,
 } as const;
 
 const EMAIL_SUBJECT = 'Frontend role';

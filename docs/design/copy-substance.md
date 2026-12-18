@@ -36,4 +36,4 @@ State what she did and what it gave, plainly, and let the facts carry the weight
 
 ## Site and CV support each other
 
-The CV in `public/cv.pdf` is correct; the site does not question or contradict it. Both state the same facts, but not in the same words, so each one is worth opening. The site may be lighter and tell more of the how; it is never weaker.
+The CV in `public/Yana_Momot_Frontend_Developer_CV.pdf` is correct; the site does not question or contradict it. Both state the same facts, but not in the same words, so each one is worth opening. The site may be lighter and tell more of the how; it is never weaker.

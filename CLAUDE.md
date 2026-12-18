@@ -17,7 +17,7 @@ Personal portfolio of Yana Momot, Frontend Developer. English only. Next.js 15 A
 - NDA: never the client company's name, never personal data from the client's project, in text, screenshots, file names, URLs, metadata or commit messages. Only masked captures go into `public/`.
 - The blue pen and its motion are the idea of the site. Do not cut them to win scores; keep the page complete without JavaScript (the pen only adds to it).
 - `DESIGN.md` and `docs/design/` are current; if the code and a part disagree, fix the part.
-- `public/cv.pdf` is replaced only with the PDF of the updated CV.
+- `public/Yana_Momot_Frontend_Developer_CV.pdf` is replaced only with the PDF of the updated CV.
 
 ## Commands
 
