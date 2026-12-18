@@ -6,6 +6,8 @@ import { strokes } from '@/pen/paths';
 import styles from './Steps.module.css';
 
 const LOOP = strokes.loop;
+/** The note breaks after its comma at every width, so its two lines fit the narrowest column and it never shrinks. */
+const TRUCK_PLAN_NOTE_WIDTH = 360;
 
 if (STEPS.filter(({ marked }) => marked).length !== 1) throw new Error('Exactly one of the steps must be marked');
 
@@ -36,7 +38,7 @@ function stepContent(step: (typeof STEPS)[number], { variant, marked }: Required
         </svg>
       </div>
       <div className={styles.note} role="note">
-        <HandNote text={TRUCK_PLAN_NOTE} size="lg" />
+        <HandNote text={TRUCK_PLAN_NOTE} maxWidth={TRUCK_PLAN_NOTE_WIDTH} />
       </div>
     </Pen>
   );

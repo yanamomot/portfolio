@@ -2,7 +2,7 @@
    Name and title are as written there. The Ukrainian recommendation is shown in English and marked `translated`; the component adds `TRANSLATED_LABEL` under its author.
    Every displayed text must match the recommendation as written. */
 
-/** `post` is the author's post under the name (03/home.md), as the copy gives it; `avatar` is the author's LinkedIn picture, a 100 px WebP in `public/about/`. */
+/** `post` is the author's post under the name, as the copy gives it; `avatar` is the author's LinkedIn picture, a 100 px WebP in `public/about/`. */
 export type Testimonial = { name: string; post: string; avatar: string; text: string; translated: boolean };
 
 export const TRANSLATED_LABEL = 'Translated from Ukrainian';
@@ -20,11 +20,11 @@ const TESTIMONIALS: readonly [Testimonial, Testimonial] = [
     post: 'CVO & Co-founder, AltSolution',
     avatar: '/about/avatar-dmytro.webp',
     translated: true,
-    text: 'I recommend Yana as a specialist and as a person who is very focused on the work, consistent and organised. She doesn’t just do tasks; she really thinks about the project and the product as a whole.',
+    text: 'I recommend Yana as a specialist and as a person who is very focused on the work, consistent and organized. She doesn’t just do tasks but really thinks about the project and the product as a whole.',
   },
 ];
 
-export const [CTO, PEER] = TESTIMONIALS;
+export const [CTO, CVO] = TESTIMONIALS;
 
 /** One whole sentence of the CTO's recommendation; fails the build if the text no longer has it. */
 function ctoSentence(index: number): string {

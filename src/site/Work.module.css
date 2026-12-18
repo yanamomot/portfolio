@@ -13,38 +13,87 @@
   padding-block-start: var(--sp-120);
 }
 
-.meta {
+/* the job's facts and a project's dates, as the case's facts: 15 px, each label grey above its value, side by side */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16) var(--sp-48);
+  margin: 0;
   font-size: var(--fs-15);
   line-height: var(--lh-15);
+}
+
+.details > div {
+  display: grid;
+  row-gap: var(--sp-4);
+}
+
+/* the job's facts on the page's grid, laid out as the case's (Case.module.css .facts): two columns each */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--sp-24);
+  margin: 0;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+
+.fact {
+  display: grid;
+  align-content: start;
+  row-gap: var(--sp-4);
+  grid-column: span 2;
+}
+
+.label {
   color: var(--i-print-soft);
 }
 
-.end {
-  padding-block-start: var(--sp-120);
-  font-size: var(--fs-22);
-  line-height: var(--lh-13);
+.value {
+  margin: 0;
+}
+
+/* The closing block at the end, as on Home (Home.module.css .closing) */
+.closing {
+  padding-block-start: var(--sp-200);
+}
+
+/* narrower: the three facts still fit one row, four columns each (the case's five go two a row) */
+@media (max-width: 73.75em) {
+  .fact {
+    grid-column: span 4;
+  }
 }
 
 @media (max-width: 39.99875em) {
+  /* on a phone: role and company side by side, the period on its own row, as the case's */
+  .facts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .fact {
+    grid-column: span 1;
+  }
+
+  .fact:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
   .hero {
     gap: var(--sp-20);
   }
 
   .lead {
-    font-size: var(--fs-19);
+    font-size: var(--fs-20);
   }
 
   .projects {
     padding-block-start: var(--sp-72);
   }
 
-  .end {
-    padding-block-start: var(--sp-72);
-    font-size: var(--fs-20);
+  .closing {
+    padding-block-start: var(--sp-120);
   }
 }
 
-/* "55" has no descenders, so its stroke sits just under the figures and keeps clear of the next line */
-.figure {
-  --pen-underline-drop: calc(var(--sp-2) * -1);
-}

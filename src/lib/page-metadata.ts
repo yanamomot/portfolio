@@ -9,7 +9,7 @@ export function pageMetadata({ title, description, path }: PageMetadata): Metada
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { type: 'website', siteName: BRAND, locale: 'en_GB', title, description, url: path },
+    openGraph: { type: 'website', siteName: BRAND, locale: 'en_US', title, description, url: path },
     twitter: { card: 'summary_large_image', title, description },
   };
 }

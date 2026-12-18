@@ -1,49 +1,56 @@
-/* The home page's words, verbatim from 03/home.md; title and description from 03/contact-meta.md. */
+/* The home page's words, approved by Yana (CLAUDE.md). */
 import type { OgText } from '@/og/ogImage';
-import { DESIGN_SYSTEM_HOURS, FACTORY_APP, FOUR_MORE_PROJECTS, MATTRESSES_PER_DAY, ROLE_WITH_STACK } from './common';
+import { BRAND, FACTORY_APP, MATTRESSES_PER_DAY, PERMIT, ROLE_WITH_STACK } from './common';
 
 export const HOME_META = {
-  title: `Yana Momot, ${ROLE_WITH_STACK}`,
-  description:
-    `I find what a new feature will break before anyone builds it. Two years leading the frontend of the ${FACTORY_APP}. Moving to Finland.`,
-  og: { byline: `${ROLE_WITH_STACK}, moving to Finland`, title: 'I find what a new feature will break before anyone builds it.', subtitle: `Two years leading the frontend of the ${FACTORY_APP}.` } satisfies OgText,
+  title: `${BRAND}, ${ROLE_WITH_STACK}`,
+  description: `I turn complex business rules into apps people use every day. I owned the frontend of a ${FACTORY_APP} from the first commit. Moving to Finland.`,
+  og: { byline: `${ROLE_WITH_STACK}, moving to Finland`, title: 'I turn complex business rules into apps people use every day', subtitle: `I owned the frontend of a ${FACTORY_APP}, from the first commit.` } satisfies OgText,
 } as const;
 
 export const HERO = {
-  title: 'I find what a new feature will break before anyone builds it.',
-  wide: ['I find what a new feature', 'will break before anyone builds it.'],
-  narrow: ['I find what', 'a new feature', 'will break before', 'anyone builds it.'],
-  lead: `For two years I led the React and TypeScript frontend of the ${FACTORY_APP}, from its first line of code.`,
-  status: 'Moving to Finland. I can start once my residence permit is ready.',
+  title: 'I turn complex business rules into apps people use every day',
+  /** The lines the hand writes, widest first: the title shows the first that fits its column (HandTitle). */
+  lines: [
+    ['I turn complex business rules', 'into apps people use every day'],
+    ['I turn complex', 'business rules into apps', 'people use every day'],
+    ['I turn complex', 'business rules', 'into apps people', 'use every day'],
+  ],
+  lead: 'From the first commit, I owned the React and TypeScript frontend of a mattress factory’s ERP. For two years its production rules kept changing, and the frontend never needed a rewrite.',
+  status: `Moving from Ukraine to Finland, ready to start once my ${PERMIT} is granted.`,
 } as const;
 
 /** A point's text with the result the pen underlines: `before`, the result, `after`. */
 export const HOW_I_WORK = [
   {
-    title: 'I ask the awkward question before the code.',
-    before:
-      'Before a feature is built, I check the plan against the real data and look for the case nobody described. Found then, it costs a question; found after release, it costs a rework. In the factory app, one such question meant an order already in production ',
-    result: 'can no longer be changed by mistake',
-    after: '.',
+    title: 'Understand the business before the code.',
+    before: 'On the order editor, ',
+    result: '11 of my 14 questions',
+    after: ' changed the specification. One of them made sure the recipe of an order already in production can’t be changed by mistake. Found before the code, a gap costs a question. Found after release, it costs a rework.',
   },
   {
-    title: 'I build the parts everyone else builds with.',
-    before: 'I start with the parts every screen will need: tables, forms, dialogs. Within two years ',
-    result: 'most new screens',
-    after: ' in the app were put together from them.',
+    title: 'Build the parts everyone else builds with.',
+    before: 'I wrote the shared code ',
+    result: 'every screen',
+    after: ' in the app is built on, including its tables, forms, dialogs and data stores. The team puts new screens together from it instead of starting from scratch, because it was built to scale.',
   },
   {
-    title: 'A business rule lives in one place.',
-    before:
-      'When the factory moved to a new twelve-step production flow, I took the step numbers out of the individual screens and put them into one shared definition. Every route a mattress can take through the factory is covered by automated tests, so the next change to the steps is made in one place and ',
+    title: 'Keep each business rule in one place.',
+    before: 'A change to the factory’s production steps is now made once and ',
     result: 'checked everywhere',
-    after: '.',
+    after: ' by automated tests. When the factory switched to a new twelve-step flow, my refactor moved the steps out of each screen and into one shared definition.',
+  },
+  {
+    title: 'Bring AI into how the team works.',
+    before: 'On each of ',
+    result: 'five projects',
+    after: ', developers and AI agents build from one design system. A Claude Code skill I wrote sets it up, and screens built by AI use the parts everyone else uses.',
   },
 ] as const;
 
 export const FACTORY = {
-  title: `The ${FACTORY_APP}`,
-  lead: `Orders, production, the shop floor and shipping, in one app used by the office and the workers. About ${MATTRESSES_PER_DAY} go through it.`,
+  title: 'My main project, a mattress factory’s ERP',
+  lead: `My screens replaced the factory’s old desktop software without stopping production, and today about ${MATTRESSES_PER_DAY} go through it.`,
   linkLabel: 'See what I decided, and why',
 } as const;
 
@@ -62,18 +69,17 @@ export const STEPS: readonly Step[] = [
   { name: 'Reports', text: 'production and workers’ pay' },
 ];
 
-/** The pen's note beside the step it circles (03/contact-meta.md, the pen's notes). */
-export const TRUCK_PLAN_NOTE = "looks simple. it isn't.";
+/** The pen's note beside the step it circles. */
+export const TRUCK_PLAN_NOTE = 'all planners, one live plan';
 
 export const REPEATS = {
-  title: 'The same way of working, on other projects',
-  text: `The shared screen parts and rules I set up for the factory app took ${DESIGN_SYSTEM_HOURS} hours. I wrote down how I did it, and ${FOUR_MORE_PROJECTS} got theirs in a few hours each.`,
+  title: 'Other projects',
+  text: 'For a Ukrainian fabric chain, I got the price and stock of 40,000+ products shown in Google search, where buyers see them before they click. A guest-post marketplace stopped charging its customers twice after I fixed its double payments.',
   linkLabel: 'All work',
 } as const;
 
 export const VOICE = {
-  portraitAlt: 'Yana Momot',
-  text: 'How I work, how I got here, and why Finland.',
+  text: 'How I got here, what the people who managed me say, and why Finland.',
   linkLabel: 'More about me',
 } as const;
 
@@ -82,4 +88,3 @@ export const HOME_LABELS = { intro: 'Introduction', projects: 'Other projects', 
 
 export const HOW_I_WORK_TITLE = 'How I work';
 
-export const CLOSING_LINE = 'One email is enough to start.';

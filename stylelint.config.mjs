@@ -41,6 +41,18 @@ export default {
       'text-underline-offset': [RAW_LENGTH],
       'text-decoration-thickness': [RAW_LENGTH],
       '/^border(-[a-z]+)*-width$/': [RAW_LENGTH],
+      // the rest of the system: weight, tracking, sizes, measure, the photo's tone, timing and icon lines are tokens too
+      'font-weight': ['/^\\d+$/', '/^(normal|bold|bolder|lighter)$/'],
+      'letter-spacing': [RAW_LENGTH],
+      'text-indent': [RAW_LENGTH],
+      '/^(min-|max-)?(width|height|inline-size|block-size)$/': [RAW_LENGTH, '/\\d+ch\\b/'],
+      // any function but var(): a token, never a raw saturate() or blur(), also after a token
+      filter: ['/\\b(?!var\\b)[a-z-]+\\(/'],
+      // a duration written out, but not the fallback inside var(--x, 0.4s): the pen's timing is set from script (writer.ts)
+      '/^(transition|animation)(-duration|-delay)?$/': ['/(?<!var\\(--[\\w-]+,\\s?)(^|[\\s,(*/+-])[\\d.]+m?s\\b/i'],
+      // the shorthand may only inherit or take tokens: a number in it is a raw weight, size or line-height
+      '/^font$/': ['/\\d/'],
+      'stroke-width': ['/^[\\d.]+$/'],
     },
   },
   overrides: [

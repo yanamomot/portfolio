@@ -11,7 +11,6 @@
     "build": "next build",
     "lint": "eslint . && npm run lint:css",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test",
     "budget": "node scripts/check-js-budget.mjs",
     "test": "npm run lint:css && NEXT_PUBLIC_SITE_URL=http://localhost:4800 next build && npm run budget && playwright test",
     "lint:css": "stylelint \"app/**/*.css\" \"src/**/*.css\""

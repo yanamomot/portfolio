@@ -1,4 +1,4 @@
-import { BOOKING_LABEL, BRAND, CONTACTS, ROLE, ROUTES, SCHOOL, STACK, SUMMARY, type Route } from '@/content/common';
+import { BRAND, CONTACTS, COUNTRY, LANGUAGE_CODES, NAV, PORTRAIT, ROLE, ROUTES, SCHOOL, STACK, SUMMARY, UNIVERSITY, type Route } from '@/content/common';
 import { ABOUT_META } from '@/content/about';
 import { CASE_HERO, CASE_META } from '@/content/case';
 import { CONTACT_META } from '@/content/contact';
@@ -8,7 +8,7 @@ import { siteUrl } from './site-url';
 
 /* Structured data for search engines. Every value is a text the site already shows (nothing is added). One graph per page;
    the nodes share @ids, so Home, About and the case describe the same person and the same site. A search engine reads one
-   page at a time, so every graph names the person in full instead of pointing at the About page. */
+   page at a time, so every graph names the person and the site in full instead of pointing at another page. */
 
 /** The address of a page, or of something on it (`suffix`: a fragment or a path under the page). */
 const at = (path: Route, suffix = '') => `${siteUrl}${path}${suffix}`;
@@ -23,20 +23,24 @@ const personNode = {
   name: BRAND,
   jobTitle: ROLE,
   url: at(ROUTES.home),
+  /* the portrait Home and About both show */
+  image: `${siteUrl}${PORTRAIT.base}-${PORTRAIT.width}.webp`,
   email: `mailto:${CONTACTS.email}`,
-  contactPoint: { '@type': 'ContactPoint', contactType: BOOKING_LABEL, url: CONTACTS.booking },
-  sameAs: [CONTACTS.linkedin, CONTACTS.github],
+  sameAs: [CONTACTS.linkedin],
+};
+
+/* the site every page is part of, in every graph */
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': website,
+  url: at(ROUTES.home),
+  name: BRAND,
+  inLanguage: 'en',
+  publisher: { '@id': person },
 };
 
 export const homeGraph = [
-  {
-    '@type': 'WebSite',
-    '@id': website,
-    url: at(ROUTES.home),
-    name: BRAND,
-    inLanguage: 'en',
-    publisher: { '@id': person },
-  },
+  websiteNode,
   personNode,
   {
     '@type': 'WebPage',
@@ -50,6 +54,7 @@ export const homeGraph = [
 ];
 
 export const aboutGraph = [
+  websiteNode,
   {
     '@type': 'ProfilePage',
     '@id': at(ROUTES.about, '#profilepage'),
@@ -61,35 +66,51 @@ export const aboutGraph = [
   },
   {
     ...personNode,
-    image: at(ROUTES.about, '/portrait-614.webp'),
     description: SUMMARY,
     /* the About page's Facts: Location, Languages, Education */
     address: {
       '@type': 'PostalAddress',
-      addressCountry: 'UA',
+      addressCountry: COUNTRY.code,
     },
-    knowsLanguage: ['en', 'fi', 'uk'],
+    knowsLanguage: LANGUAGE_CODES,
     knowsAbout: STACK,
-    alumniOf: { '@type': 'EducationalOrganization', name: SCHOOL },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: UNIVERSITY },
+      { '@type': 'EducationalOrganization', name: SCHOOL },
+    ],
   },
 ];
 
 export const caseGraph = [
+  websiteNode,
   {
     '@type': 'TechArticle',
     '@id': at(ROUTES.case, '#article'),
     url: at(ROUTES.case),
     headline: CASE_HERO.title,
     description: CASE_META.description,
+    datePublished: CASE_META.published,
+    dateModified: CASE_META.modified,
     inLanguage: 'en',
     image: at(ROUTES.case, '/opengraph-image'),
+    mainEntityOfPage: at(ROUTES.case),
     author: { '@id': person },
+    publisher: { '@id': person },
     isPartOf: { '@id': website },
+  },
+  {
+    /* the way to the case through the header's menu: Home, Work, then the case under its heading */
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      ...NAV.filter(({ href }) => href === ROUTES.home || href === ROUTES.work).map(({ label, href }) => ({ name: label, item: at(href) })),
+      { name: CASE_HERO.title, item: at(ROUTES.case) },
+    ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
   },
   personNode,
 ];
 
 export const workGraph = [
+  websiteNode,
   {
     '@type': 'CollectionPage',
     '@id': at(ROUTES.work, '#webpage'),
@@ -104,6 +125,7 @@ export const workGraph = [
 ];
 
 export const contactGraph = [
+  websiteNode,
   {
     '@type': 'ContactPage',
     '@id': at(ROUTES.contact, '#webpage'),

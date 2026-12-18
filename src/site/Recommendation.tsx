@@ -20,7 +20,7 @@ export const Recommendation: FC<RecommendationProps> = ({ author, text, size = '
         <p>“{text}”</p>
       </blockquote>
       <figcaption className={styles.cite}>
-        {/* decorative: the name is beside it. Lazy: far below the first screen, so the browser must not preload it (React preloads an eager img). */}
+        {/* decorative: the name is beside it. Lazy even on the home page's first screen: an image in view still loads right after layout, and an eager one would be preloaded by React ahead of the font. */}
         <img className={styles.avatar} src={author.avatar} width={100} height={100} alt="" loading="lazy" />
         <span>
           <span className={styles.name}>{author.name}</span>

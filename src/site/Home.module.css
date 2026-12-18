@@ -67,7 +67,7 @@
 .erpHead {
   display: grid;
   gap: var(--sp-16);
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .big {
@@ -91,7 +91,7 @@
 
 .portrait {
   grid-column: 1 / span 3;
-  /* stylelint-disable-next-line unit-disallowed-list -- an image size in the grid, not text */
+  /* stylelint-disable-next-line unit-disallowed-list, declaration-property-value-disallowed-list -- an image size in the grid, not text */
   max-width: 200px;
 }
 
@@ -100,7 +100,7 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-2);
-  filter: saturate(0.9);
+  filter: var(--photo-tone);
 }
 
 .voiceText {
@@ -161,7 +161,7 @@
   }
 
   .lead {
-    font-size: var(--fs-19);
+    font-size: var(--fs-20);
   }
 
   /* on a phone the way to reach her comes before the quote, inside the first screen */
@@ -190,7 +190,7 @@
   }
 
   .big {
-    font-size: var(--fs-19);
+    font-size: var(--fs-20);
   }
 
   .body {
@@ -204,7 +204,7 @@
   }
 
   .portrait {
-    max-width: 62%;
+    max-width: var(--portrait-phone);
   }
 
   .closing {

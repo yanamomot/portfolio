@@ -14,8 +14,9 @@
 
 .underline {
   left: 0;
-  /* under the descenders; a mark under figures only, which have none, sets the drop smaller (--pen-underline-drop) */
-  bottom: var(--pen-underline-drop, calc(var(--sp-6) * -1));
+  /* just under the descenders, whatever the size and leading: the box is a whole line tall, so the stroke rises by the
+     half-leading */
+  bottom: calc(var(--pen-half-leading) - var(--sp-4));
   width: 100%;
   height: var(--sp-8);
 }
@@ -29,7 +30,7 @@
 
 .line {
   height: var(--sp-8);
-  translate: 0 calc(var(--pen-underline-drop, calc(var(--sp-6) * -1)) * -1 - var(--sp-8));
+  translate: 0 calc((var(--pen-half-leading) - var(--sp-4)) * -1 - var(--sp-8));
 }
 
 /* A window narrower than 20em (under 320 px at the default size, so only a large browser font on a phone; a 320 px phone at the default is exactly 20em and its phrases fit) can hold a phrase for

@@ -1,6 +1,6 @@
 .primary {
   color: var(--i-ink);
-  font-weight: 700;
+  font-weight: var(--fw-700);
   text-decoration: none;
 }
 
@@ -10,22 +10,22 @@ button.primary {
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--fw-700);
   cursor: pointer;
-}
-
-.primary:hover {
-  text-decoration: underline;
-  text-decoration-thickness: var(--hairline);
-  text-underline-offset: var(--sp-5);
 }
 
 .secondary {
   color: var(--i-print);
-  font-weight: 600;
+  font-weight: var(--fw-600);
   text-decoration: underline;
   text-decoration-thickness: var(--hairline);
-  text-underline-offset: var(--sp-5);
+  text-underline-offset: var(--sp-6);
+}
+
+/* a link among navigation (LinkedIn in the menu panel and the footer): print colour, no underline, blue under a pointer */
+.quiet {
+  color: var(--i-print);
+  text-decoration: none;
 }
 
 .plain {
@@ -35,13 +35,24 @@ button.primary {
   text-underline-offset: var(--sp-3);
 }
 
-.secondary:hover,
-.plain:hover {
-  color: var(--i-ink);
+/* hover only where a pointer can rest: a tap on a phone must not leave the colour behind */
+@media (hover: hover) {
+  .primary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline);
+    text-underline-offset: var(--sp-6);
+  }
+
+  .secondary:hover,
+  .plain:hover,
+  .quiet:hover {
+    color: var(--i-ink);
+  }
 }
 
 .primary:focus-visible,
 .secondary:focus-visible,
+.quiet:focus-visible,
 .plain:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--sp-4);
@@ -55,12 +66,14 @@ button.primary {
    share a target. */
 @media (max-width: 39.99875em) {
   .primary,
-  .secondary {
+  .secondary,
+  .quiet {
     position: relative;
   }
 
   .primary::after,
-  .secondary::after {
+  .secondary::after,
+  .quiet::after {
     content: '';
     position: absolute;
     inset: min(0rem, calc((100% - var(--tap)) / 2)) 0;
@@ -75,5 +88,20 @@ button.primary {
     content: '';
     position: absolute;
     inset: 0 calc(var(--sp-12) * -1);
+  }
+}
+
+/* a touch screen wider than a phone keeps the wider layout, where the page's own Email me and Download CV stand in a
+   row: their target grows to --tap the same way. Only in the page's content: in the footer and the menu the links stand
+   in a column a few pixels apart, and grown targets there would overlap. */
+@media (min-width: 40em) and (pointer: coarse) {
+  main .action {
+    position: relative;
+  }
+
+  main .action::after {
+    content: '';
+    position: absolute;
+    inset: min(0rem, calc((100% - var(--tap)) / 2)) 0;
   }
 }

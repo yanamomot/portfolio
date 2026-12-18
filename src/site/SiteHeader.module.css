@@ -1,28 +1,69 @@
+/* Sticky: the header stays at the top of the window over the page, on the page's paper, which reaches out to the
+   window's edges over the frame's margins (::before). It takes the frame's top space (SiteFrame.module.css), so the page
+   starts where it did. Once the page scrolls under it, a hairline rule shows along its bottom edge (where scroll-driven
+   animations exist; elsewhere the paper alone). Its height is one token, --header-h (globals.css), and its line of text
+   is centred in it, so the line lies at the same place at the top of the page and once scrolled.
+
+   One line where it fits (54em, ROW_FITS in SiteHeader.tsx): byline, the four pages, Download CV. Narrower: byline and a
+   Menu button; the menu is a panel on the same paper, a column on the right of a tablet, the whole screen of a phone. */
 .root {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  block-size: var(--header-h);
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--sp-8) var(--sp-32);
+  gap: var(--sp-32);
   margin-block-end: var(--sp-48);
+  border-block-end: var(--hairline) solid transparent;
   font-size: var(--fs-18);
   line-height: var(--lh-14);
+}
+
+.root::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--edge) * -1);
+  background: var(--i-paper);
+}
+
+/* The rule under it is the root's bottom border, so it is as wide as the text column, as every rule on the site is (the
+   footer's, the rows'): one line, one length. */
+@supports (animation-timeline: scroll()) {
+  .root {
+    animation: header-rule linear both;
+    animation-timeline: scroll();
+    animation-range: 0 var(--sp-16);
+  }
+}
+
+@keyframes header-rule {
+  to {
+    border-block-end-color: var(--i-rule);
+  }
 }
 
 .byline {
   color: var(--i-print);
   text-decoration: none;
-  font-weight: 400;
+  font-weight: var(--fw-400);
 }
 
 .byline strong {
-  font-weight: 600;
+  font-weight: var(--fw-600);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-32);
 }
 
 .menu {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--sp-32);
+  gap: var(--sp-32);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -35,50 +76,197 @@
   text-decoration: none;
 }
 
-.item:hover {
-  color: var(--i-ink);
+/* The header's links follow the site's one rule for a pointer: a link turns blue under it, and blue means only that.
+   The current page looks as the others (aria-current tells a screen reader; the page's handwritten title tells the eye).
+   Only where a pointer hovers: on a touch screen a tap would leave the colour stuck. Download CV keeps its underline, as
+   on the pages (CvLink). */
+@media (hover: hover) {
+  .item:hover,
+  .entry:hover,
+  .toggle:hover {
+    color: var(--i-ink);
+  }
 }
 
-.item[aria-current='page'],
-.item[aria-current='true'] {
-  color: var(--i-ink);
-  text-decoration: underline;
-  text-decoration-thickness: var(--hairline);
-  text-underline-offset: var(--sp-5);
+/* Menu and Close: a square 44 px target (--tap) around a 24 px mark; the negative margin keeps the mark on the frame's
+   edge */
+.toggle {
+  display: none;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  margin: calc((var(--tap) - var(--sp-24)) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--i-print);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* the lines in the text's colour, 1.5 thick (--icon-line), a little lighter than the pen's marks; round ends, as a pen leaves them */
+.icon {
+  display: block;
+  inline-size: var(--sp-24);
+  block-size: var(--sp-24);
+  margin: auto;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--icon-line);
+  stroke-linecap: round;
 }
 
 .byline:focus-visible,
-.item:focus-visible {
+.item:focus-visible,
+.entry:focus-visible,
+.toggle:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--sp-4);
   border-radius: var(--radius-2);
 }
 
+/* the panel: a modal dialog on the page's paper; the page under it stays still and is dimmed a little, so the panel
+   reads as on top and a tap beside it as a way out (on a phone the panel covers it all) */
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--i-paper);
+  color: var(--i-print);
+}
+
+.panel::backdrop {
+  background: var(--i-scrim);
+}
+
+:global(html):has(.panel[open]) {
+  overflow: hidden;
+  /* a classic scrollbar (Windows) keeps its room while hidden, so the page behind the scrim does not shift sideways */
+  scrollbar-gutter: stable;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100%;
+  padding: 0 var(--panel-edge) var(--sp-40);
+  font-size: var(--fs-18);
+  line-height: var(--lh-14);
+}
+
+/* the top line of the panel is the header's, as tall: the cross lands on the menu's lines */
+.top {
+  display: flex;
+  align-self: stretch;
+  block-size: var(--header-h);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+}
+
+.top .toggle {
+  display: grid;
+  margin-inline-start: auto;
+}
+
+.list {
+  display: grid;
+  gap: var(--sp-8);
+  margin: var(--sp-40) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-24);
+  line-height: var(--lh-13);
+}
+
+.entry {
+  display: inline-block;
+  padding-block: var(--sp-6);
+  color: var(--i-print);
+  text-decoration: none;
+}
+
+/* The ways to reach her right under the pages, a column of three as the footer's: Email me, Download CV,
+   LinkedIn. No caption: the space tells the groups apart, 48 px between them against some 20 px between rows. Rows 20 px
+   apart leave each its 44 px target. One blue word, Email me. */
+.actions {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-20);
+  margin: var(--sp-48) 0 0;
+  font-size: var(--fs-20);
+  line-height: var(--lh-13);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel[open] {
+    transition:
+      translate var(--motion-panel),
+      opacity var(--motion-panel);
+  }
+
+  @starting-style {
+    .panel[open] {
+      translate: var(--sp-24) 0;
+      opacity: 0;
+    }
+  }
+
+  .panel[open]::backdrop {
+    transition: background-color var(--motion-panel);
+  }
+
+  @starting-style {
+    .panel[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+}
+
+@media (max-width: 53.99875em) {
+  .row {
+    display: none;
+  }
+
+  .toggle {
+    display: grid;
+  }
+}
+
+/* tablet: a column on the right edge, a hairline between it and the page; the header's byline stays in sight beside it */
+@media (min-width: 40em) and (max-width: 53.99875em) {
+  .panel {
+    --panel-edge: var(--sp-48);
+    width: var(--panel-w);
+    border-inline-start: var(--hairline) solid var(--i-rule);
+  }
+
+  .top .byline {
+    display: none;
+  }
+}
+
 @media (max-width: 39.99875em) {
   .root {
-    flex-direction: column;
-    gap: var(--sp-4);
     margin-block-end: var(--sp-32);
     font-size: var(--fs-15);
   }
 
-  .menu {
-    gap: 0 var(--sp-24);
+  .panel {
+    --panel-edge: var(--sp-20);
   }
 
-  .item {
-    position: relative;
-    padding-block: var(--sp-10);
+  .sheet {
+    font-size: var(--fs-15);
   }
 
-  /* a 44px tap target without moving the line: the 21px text plus its padding is 41px tall; the brand link above has no
-     padding, so its invisible box takes the 4px of the column gap and the rest above, where the page is empty */
-  .item::after {
-    content: '';
-    position: absolute;
-    inset: 0 calc(var(--sp-12) * -1) calc(var(--sp-3) * -1);
-  }
-
+  /* a 44 px tap target on the byline without moving the line */
   .byline {
     position: relative;
   }

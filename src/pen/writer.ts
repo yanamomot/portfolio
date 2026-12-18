@@ -131,6 +131,7 @@ export function registerPen(root: HTMLElement): () => void {
   const finish = () => {
     if (done) return;
     done = true;
+    stopWatching?.();
     window.clearTimeout(timer);
     finishers.delete(finish);
     root.querySelectorAll<SVGPathElement>(STROKE).forEach((path) => STEP_PROPERTIES.forEach((name) => path.style.removeProperty(name)));
@@ -142,7 +143,7 @@ export function registerPen(root: HTMLElement): () => void {
 
   const write = () =>
     new Promise<void>((resolve) => {
-      if (!live || started) return resolve();
+      if (!live || started || done) return resolve();
       started = true;
       written.add(root);
       settled = resolve;
@@ -165,12 +166,11 @@ export function registerPen(root: HTMLElement): () => void {
 
   let firstReport = true;
   stopWatching = watchInView(root, ({ inView, passed, onScreen }) => {
-    // a first-screen mark (data-pen-first) on screen on load is written then, even below the line: the case's hero
-    // plate on a phone, whose note's room would otherwise stay empty until a scroll
+    // a first-screen mark (data-pen-first) on screen on load is written then, even below the line: a first-screen
+    // title that starts low on a short phone would otherwise stay empty until a scroll
     const onLoad = firstReport && (inView || (onScreen && root.hasAttribute('data-pen-first')));
     firstReport = false;
     if (passed) {
-      stopWatching?.();
       finish();
       return;
     }

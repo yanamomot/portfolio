@@ -1,11 +1,24 @@
 import Link from 'next/link';
-import { Fragment, type FC, type ReactNode } from 'react';
-import { BOOKING_LABEL, CONTACTS, CV_LABEL, EMAIL_LABEL, PROFILE_LABELS, emailHref } from '@/content/common';
+import type { FC, ReactNode } from 'react';
+import { CONTACTS, CV_LABEL, EMAIL_LABEL, NEW_TAB_LABEL, emailHref } from '@/content/common';
 import styles from './Links.module.css';
+
+/** Every <a> of the site: a link to another site opens in a new tab and says so; the site's own pages, the CV and email open in place. */
+const Anchor: FC<{ className: string | undefined; href: string; children: ReactNode }> = ({ className, href, children }) =>
+  /^https?:\/\//.test(href) ? (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="visually-hidden"> ({NEW_TAB_LABEL})</span>
+    </a>
+  ) : (
+    <a className={className} href={href}>
+      {children}
+    </a>
+  );
 
 /** The main action: the one blue text on a page. The email carries the site's subject. */
 export const EmailLink: FC = () => (
-  <a className={styles.primary} href={emailHref()}>
+  <a className={`${styles.primary} ${styles.action}`} href={emailHref()}>
     {EMAIL_LABEL}
   </a>
 );
@@ -26,20 +39,14 @@ export const PrimaryButton: FC<{ onClick: () => void; children: ReactNode }> = (
 
 /** A second action that leaves the page, underlined, no arrow. */
 export const SecondaryLink: FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
-  <a className={styles.secondary} href={href}>
+  <Anchor className={styles.secondary} href={href}>
     {children}
-  </a>
+  </Anchor>
 );
 
 export const CvLink: FC = () => (
-  <a className={styles.secondary} href={CONTACTS.cv}>
+  <a className={`${styles.secondary} ${styles.action}`} href={CONTACTS.cv} download={CONTACTS.cvFileName}>
     {CV_LABEL}
-  </a>
-);
-
-export const BookLink: FC = () => (
-  <a className={styles.secondary} href={CONTACTS.booking}>
-    {BOOKING_LABEL}
   </a>
 );
 
@@ -55,36 +62,22 @@ export const ArrowLink: FC<{ href: string; children: ReactNode }> = ({ href, chi
       {content}
     </Link>
   ) : (
-    <a className={styles.secondary} href={href}>
+    <Anchor className={styles.secondary} href={href}>
       {content}
-    </a>
+    </Anchor>
   );
 };
 
-/** Small links in one line, a middle dot between them. */
-export const DotList: FC<{ items: readonly ReactNode[] }> = ({ items }) => (
-  <>
-    {items.map((item, index) => (
-      <Fragment key={index}>
-        {/* the dot is read as the pause it is: hidden, the items run together for a reader and a text extractor ("DeveloperWhen:") */}
-        {index > 0 ? <span> · </span> : null}
-        {item}
-      </Fragment>
-    ))}
-  </>
+/** A link inside running text: the text's own colour, a thin underline. */
+export const TextLink: FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
+  <Anchor className={styles.plain} href={href}>
+    {children}
+  </Anchor>
 );
 
-const plain = (href: string, label: string) => (
-  <a className={styles.plain} href={href}>
-    {label}
-  </a>
+/** A link among navigation (LinkedIn in the menu panel and the footer): print colour, no underline, blue under a pointer. */
+export const QuietLink: FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
+  <Anchor className={styles.quiet} href={href}>
+    {children}
+  </Anchor>
 );
-
-/** CV · LinkedIn · GitHub. */
-export const PROFILE_LINKS = [
-  plain(CONTACTS.cv, PROFILE_LABELS.cv),
-  plain(CONTACTS.linkedin, PROFILE_LABELS.linkedin),
-  plain(CONTACTS.github, PROFILE_LABELS.github),
-] as const;
-
-export const EMAIL_PLAIN = plain(`mailto:${CONTACTS.email}`, PROFILE_LABELS.email);

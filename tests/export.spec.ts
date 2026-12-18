@@ -13,9 +13,9 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
 const htmlFile = (path: string): string => (path === ROUTES.home ? 'index.html' : `${path.slice(1)}.html`);
 
 // the loops below run over PATHS and NAV: if either came up empty they would pass having checked nothing
-test('the site has five routes and three menu links', () => {
+test('the site has five routes and four menu links', () => {
   expect(PATHS).toHaveLength(5);
-  expect(NAV).toHaveLength(3);
+  expect(NAV).toHaveLength(4);
 });
 
 test('out/ holds every route\'s html, the 404 page and the root files', () => {
@@ -31,13 +31,13 @@ test('sitemap.xml lists the five routes on the site origin', () => {
 });
 
 test('robots.txt allows crawling and points to the sitemap on the site origin', () => {
-  const robots = read('robots.txt');
-  expect(robots).toMatch(/^Allow: \/$/m);
-  expect(robots).toMatch(/^Sitemap: \S+$/m);
-  expect(/^Sitemap: (\S+)$/m.exec(robots)?.[1]).toBe(`${SITE_ORIGIN}/sitemap.xml`);
+  // one group for every crawler, the Content-Signal line inside it
+  expect(read('robots.txt')).toBe(
+    `User-Agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
+  );
 });
 
-test('llms.txt links the five pages and the profiles, all absolute on the site origin', async ({ request }) => {
+test('llms.txt links the five pages and the ways to reach her, all absolute on the site origin', async ({ request }) => {
   const text = read('llms.txt');
   const pages = [...text.matchAll(/^- \[[^\]]+\]\((\S+)\):/gm)].map((match) => match[1] ?? '');
   expect(pages.map((url) => new URL(url).origin), 'origins of the page links').toEqual(pages.map(() => SITE_ORIGIN));
@@ -46,9 +46,9 @@ test('llms.txt links the five pages and the profiles, all absolute on the site o
     const { pathname } = new URL(url);
     expect((await request.get(pathname)).status(), `${pathname} listed in llms.txt`).toBe(200);
   }
-  // every other address in the file is one of the profiles
+  // every other address in the file is a way to reach her
   const others = [...text.matchAll(/https?:\/\/[^\s)]+/g)].map((match) => match[0]).filter((url) => !pages.includes(url));
-  expect(others.sort()).toEqual([CONTACTS.github, CONTACTS.linkedin].sort());
+  expect(others).toEqual([CONTACTS.linkedin]);
 });
 
 for (const path of PATHS) {

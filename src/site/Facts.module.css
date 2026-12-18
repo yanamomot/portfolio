@@ -27,6 +27,11 @@
   text-wrap: pretty;
 }
 
+.lines {
+  display: grid;
+  row-gap: var(--sp-8);
+}
+
 @media (max-width: 73.75em) {
   .value {
     grid-column: 4 / -1;

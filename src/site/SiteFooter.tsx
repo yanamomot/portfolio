@@ -1,13 +1,39 @@
+import Link from 'next/link';
 import type { FC } from 'react';
-import { BRAND, ROLE } from '@/content/common';
-import { DotList, EMAIL_PLAIN, PROFILE_LINKS } from '@/ui/Links';
+import { BRAND, CONTACTS, LINKEDIN_LABEL, NAV, PAGES_LABEL, REACH_LABEL, ROLE } from '@/content/common';
+import { CvLink, EmailLink, QuietLink } from '@/ui/Links';
 import styles from './SiteFooter.module.css';
 
-/** One line of small print: name, post, the three profiles and the email. */
+/** The menu panel laid out across the page's foot: name and post, then two named columns, the four pages and the
+ *  three ways to reach her (Email me, Download CV, LinkedIn). */
 export const SiteFooter: FC = () => (
   <footer className={styles.root}>
-    <p className={styles.line}>
-      <DotList items={[BRAND, ROLE, ...PROFILE_LINKS, EMAIL_PLAIN]} />
+    <p className={styles.byline}>
+      <strong>{BRAND}</strong>, {ROLE}
     </p>
+    <nav className={styles.group} aria-labelledby="footer-pages">
+      <p id="footer-pages" className={styles.label}>
+        {PAGES_LABEL}
+      </p>
+      <ul className={styles.list}>
+        {NAV.map(({ label, href }) => (
+          <li key={href}>
+            <Link className={styles.page} href={href}>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <section className={styles.group} aria-labelledby="footer-reach">
+      <p id="footer-reach" className={styles.label}>
+        {REACH_LABEL}
+      </p>
+      <p className={styles.list}>
+        <EmailLink />
+        <CvLink />
+        <QuietLink href={CONTACTS.linkedin}>{LINKEDIN_LABEL}</QuietLink>
+      </p>
+    </section>
   </footer>
 );
