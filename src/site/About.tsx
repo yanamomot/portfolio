@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { CONTACTS, PORTRAIT } from '@/content/common';
 import { ABOUT_HERO, BEST_WORK, FACTS, FACTS_TITLE, HOW_I_GOT_HERE, OFF_WORK, QUESTIONS, QUESTIONS_TITLE, SAY } from '@/content/about';
 import { CTO, CVO } from '@/content/testimonials';
-import { H1_MOST_SECONDS, HandTitle } from '@/pen/HandTitle';
+import { HandTitle } from '@/pen/HandTitle';
 import { Picture } from '@/ui/Picture';
 import { ArrowLink, CvLink, EmailLink } from '@/ui/Links';
 import { Closing } from './Closing';
@@ -29,7 +29,7 @@ export const About: FC = () => (
         />
       </div>
       <div className={styles.intro}>
-        <HandTitle as="h1" size="title" first text={ABOUT_HERO.title} most={H1_MOST_SECONDS} lines={ABOUT_HERO.lines} />
+        <HandTitle as="h1" size="title" first text={ABOUT_HERO.title} lines={ABOUT_HERO.lines} />
         {ABOUT_HERO.paragraphs.map((text) => (
           <p key={text} className={styles.big}>
             {text}

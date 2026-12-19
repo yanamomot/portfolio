@@ -12,14 +12,11 @@ import { PrintTitle, Row, Rows } from './Row';
 import { Steps } from './Steps';
 import styles from './Home.module.css';
 
-/** The home headline is written a little quicker than the other pages' (H1_MOST_SECONDS). */
-const HOME_H1_MOST_SECONDS = 1.4;
-
 /** The home page: the hand writes the headline, print carries the rest, and the pen marks a few places. */
 export const Home: FC = () => (
   <>
     <section className={styles.first} aria-label={HOME_LABELS.intro}>
-      <HandTitle as="h1" size="display" first text={HERO.title} most={HOME_H1_MOST_SECONDS} lines={HERO.lines} />
+      <HandTitle as="h1" size="display" first text={HERO.title} lines={HERO.lines} />
       <div className={styles.under}>
         <p className={styles.lead}>{HERO.lead}</p>
         <div className={styles.quote}>

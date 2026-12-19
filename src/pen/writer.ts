@@ -6,8 +6,9 @@ import { planPen, STROKE_KINDS, type PenStroke, type StrokeKind } from './penPla
  * The pen. The finished drawing is in the server's markup; this module only hides a mark (data-pen-state "waiting",
  * pen.css) and writes it once, when the reader reaches it: every stroke has pathLength="1", so pen.css draws it by one
  * CSS transition of stroke-dashoffset from 1 to 0, and this module only says when each stroke starts and how long it
- * takes (penPlan.ts). A root may cap its whole writing time (data-pen-most, in seconds); without it the shared limit
- * holds. Nothing is measured on load: when a mark is written, each of its drawings is read once (its box and its paths'
+ * takes (penPlan.ts). A root may set its pace in letter units per second (data-pen-pace, the titles): its time is then
+ * its length in letter units over the pace, the same on every screen; without it the hand's speed and the shared limit
+ * hold. Nothing is measured on load: when a mark is written, each of its drawings is read once (its box and its paths'
  * CTM) to turn path lengths, computed from the path data, into screen pixels.
  * Reduced motion and no script leave the drawing finished; nothing here runs for them.
  */
@@ -164,8 +165,11 @@ export function registerPen(root: HTMLElement): () => void {
       written.add(root);
       settled = resolve;
       try {
-        const most = Number(root.dataset.penMost);
-        const plan = Number.isFinite(most) && most > 0 ? planPen(strokesOf(root), most) : planPen(strokesOf(root));
+        const strokes = strokesOf(root);
+        const pace = Number(root.dataset.penPace);
+        // a title's paths are drawn in letter units, so their length in the path data is its length in letters
+        const letters = () => strokes.reduce((sum, { item }) => sum + pathLength(item.getAttribute('d') ?? ''), 0);
+        const plan = pace > 0 ? planPen(strokes, letters() / pace) : planPen(strokes);
         plan.steps.forEach(({ item, start, seconds, ease }) => {
           item.style.setProperty('--pen-at', `${start.toFixed(3)}s`);
           item.style.setProperty('--pen-for', `${seconds.toFixed(3)}s`);

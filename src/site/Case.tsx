@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { CAPTURE_HEIGHT, CASE_FACTS, CASE_HERO, DECIDED_TITLE, DECISIONS, GLANCE_TITLE } from '@/content/case';
 import { CTO, CTO_CLOSING_LINE } from '@/content/testimonials';
-import { H1_MOST_SECONDS, HandTitle } from '@/pen/HandTitle';
+import { HandTitle } from '@/pen/HandTitle';
 import { Plate } from '@/pen/Plate';
 import { Underlined } from '@/pen/Underlined';
 import { Closing } from './Closing';
@@ -65,7 +65,7 @@ export const Case: FC = () => (
   <>
     <header className={styles.hero}>
       <p className={styles.kind}>{CASE_HERO.kind}</p>
-      <HandTitle as="h1" size="display" first text={CASE_HERO.title} most={H1_MOST_SECONDS} lines={CASE_HERO.lines} />
+      <HandTitle as="h1" size="display" first text={CASE_HERO.title} lines={CASE_HERO.lines} />
       <div className={styles.under}>
         <p className={styles.intro}>{CASE_HERO.intro}</p>
         <p className={styles.claim}>{CASE_HERO.claim}</p>

@@ -4,8 +4,9 @@ import { ASCENT, lettering, toHand } from './letters';
 import { Pen } from './Pen';
 import styles from './HandTitle.module.css';
 
-/** The first screen's H1 is written in at most this many seconds (docs/design/pen.md). */
-export const H1_MOST_SECONDS = 1.6;
+/** Every title is written at this pace, in letter units per second (a small letter is 22): one hand on every page and
+ *  screen, so a title's time follows its length alone, the home H1 in about 2 s (docs/design/pen.md). */
+const TITLE_UNITS_PER_SECOND = 1725;
 
 /** Written lines: at least one. */
 type TitleLines = readonly [string, ...string[]];
@@ -25,8 +26,6 @@ type HandTitleProps = {
   size: keyof typeof HAND_SIZES;
   /** On the first screen: written on load (Pen). */
   first?: boolean;
-  /** The whole title is written in at most this many seconds. */
-  most?: number;
   /** `center` centres each written line under the widest, for a title in a centred block (Closing); lines start at the left by default. */
   align?: 'start' | 'center';
 };
@@ -103,7 +102,7 @@ const Lines: FC<{ lines: TitleLines; way?: number; align: 'start' | 'center' }> 
  * for screen readers and search; the drawing is written once when the reader reaches it, and with reduced motion or no
  * script it is simply there.
  */
-export const HandTitle: FC<HandTitleProps> = ({ as: Tag, id, text, lines = [[text]], size, first = false, most, align = 'start' }) => {
+export const HandTitle: FC<HandTitleProps> = ({ as: Tag, id, text, lines = [[text]], size, first = false, align = 'start' }) => {
   // the drawing is what the page shows and `text` what is read: a title edited in one place only fails the build
   for (const way of lines) {
     if (way.join(' ') !== toHand(text)) throw new Error(`HandTitle: the drawn lines "${way.join(' ')}" do not read as the text "${text}"`);
@@ -116,7 +115,7 @@ export const HandTitle: FC<HandTitleProps> = ({ as: Tag, id, text, lines = [[tex
     <>
       <Tag id={id} className={[styles.root, styles[size], lines.length > 1 ? styles.fits : ''].filter(Boolean).join(' ')} data-hand-title={key}>
         <span className="visually-hidden">{text}</span>
-        <Pen first={first} most={most} className={styles.pen}>
+        <Pen first={first} pace={TITLE_UNITS_PER_SECOND} className={styles.pen}>
           {lines.length === 1 ? <Lines lines={lines[0]} align={align} /> : lines.map((way, index) => <Lines key={index} lines={way} way={index} align={align} />)}
         </Pen>
       </Tag>

@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { PERIOD_LABEL, ROUTES } from '@/content/common';
 import { DESIGN_SYSTEM, FACTORY_PROJECT, OTHER_PROJECTS, TEXTILE_CONTACT, WORK_HERO } from '@/content/work';
-import { H1_MOST_SECONDS, HandTitle } from '@/pen/HandTitle';
+import { HandTitle } from '@/pen/HandTitle';
 import { Underlined } from '@/pen/Underlined';
 import { ArrowLink, TextLink } from '@/ui/Links';
 import { Closing } from './Closing';
@@ -46,7 +46,7 @@ const Period: FC<{ value: string }> = ({ value }) => <Details items={[[PERIOD_LA
 export const Work: FC = () => (
   <>
     <header className={styles.hero}>
-      <HandTitle as="h1" size="display" first text={WORK_HERO.title} most={H1_MOST_SECONDS} />
+      <HandTitle as="h1" size="display" first text={WORK_HERO.title} />
       <p className={styles.lead}>{WORK_HERO.lead}</p>
       <Details items={WORK_HERO.facts} onGrid />
     </header>
