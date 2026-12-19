@@ -83,6 +83,7 @@
    Only where a pointer hovers: on a touch screen a tap would leave the colour stuck. Download CV keeps its underline, as
    on the pages (CvLink). */
 @media (hover: hover) {
+  .byline:hover,
   .item:hover,
   .entry:hover,
   .toggle:hover {
