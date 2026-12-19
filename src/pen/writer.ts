@@ -28,6 +28,21 @@ const written = new WeakSet<Element>();
 const finishers = new Set<() => void>();
 /** The first screen's marks, written one after another after the fonts and the beat. */
 let firstScreen: Promise<void> | undefined;
+/**
+ * Whether the marks registering now belong to the page's load: its first render registers them all in one commit, and
+ * the next task ends the load. Only then can a drawing already be on screen (pen-late, a slow phone); on a page reached
+ * by a link the drawing has never been painted, though pen-late, left on <html> since the load, no longer hides it.
+ */
+let loading: boolean | undefined;
+const onLoad = (): boolean => {
+  if (loading === undefined) {
+    loading = true;
+    window.setTimeout(() => {
+      loading = false;
+    });
+  }
+  return loading;
+};
 
 /** Appends to the first screen's queue; a queue that has run out starts again with the fonts and the beat (a client navigation). */
 const queueFirstScreen = (run: () => Promise<void>) => {
@@ -98,6 +113,7 @@ function strokesOf(root: HTMLElement): PenStroke<SVGPathElement>[] {
 /**
  * On a slow load the script comes after pen.css has stopped holding the drawing back: a mark the reader already sees
  * finished is left as it is, rather than hidden and written again. Marks off screen are still written when reached.
+ * Asked on load only (`onLoad`).
  */
 function shownOnScreen(root: HTMLElement): boolean {
   // a drawing hidden by its layout (the wide or narrow lines of a title) runs no animation, so ask a visible stroke
@@ -114,7 +130,7 @@ function shownOnScreen(root: HTMLElement): boolean {
  */
 export function registerPen(root: HTMLElement): () => void {
   if (written.has(root) || window.matchMedia(REDUCED).matches) return () => undefined;
-  if (shownOnScreen(root)) {
+  if (onLoad() && shownOnScreen(root)) {
     written.add(root);
     return () => undefined;
   }

@@ -41,7 +41,7 @@ Stroke width at rest is `--pen-mark-width`, 2px at every window width (`src/pen/
 
 ## No script, reduced motion, slow phones
 
-With no script the drawing is simply there, finished. With `prefers-reduced-motion: reduce`, `registerPen` returns at once and nothing is hidden (`writer.ts`); a switch to reduced motion mid-page finishes every live mark. On a slow phone the server's finished drawing is held back from the first paint only until the script arms it, and if the script is late or never comes it shows after 1.5 s (the inline script in `app/layout.tsx` adds `pen-late`; a timer, because WebKit holds back CSS animations while a page loads) and is not redrawn: a mark already visible on load is left as it is (`shownOnScreen`).
+With no script the drawing is simply there, finished. With `prefers-reduced-motion: reduce`, `registerPen` returns at once and nothing is hidden (`writer.ts`); a switch to reduced motion mid-page finishes every live mark. On a slow phone the server's finished drawing is held back from the first paint only until the script arms it, and if the script is late or never comes it shows after 1.5 s (the inline script in `app/layout.tsx` adds `pen-late`; a timer, because WebKit holds back CSS animations while a page loads) and is not redrawn: a mark already visible on load is left as it is (`shownOnScreen`). That holds on load only: a page reached by a link has never been painted, so its marks are written as on a load, though `pen-late` stays on `<html>` (`onLoad` in `writer.ts`).
 
 ## How to add a mark
 

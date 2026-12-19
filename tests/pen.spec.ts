@@ -31,11 +31,8 @@ const expectDrawn = async (page: Page) => {
   expect(undrawn(strokes)).toEqual([]);
 };
 
-/**
- * Scrolls the open page to its end and checks every mark is written, the drawing complete and the h1 uncovered. After a
- * move by a link a mark already on screen and drawn is left as it is, with no state (writer.ts registerPen): `shownAsIs`.
- */
-const expectWrittenToTheEnd = async (page: Page, path: string, { shownAsIs = false } = {}) => {
+/** Scrolls the open page to its end and checks every mark is written, the drawing complete and the h1 uncovered. */
+const expectWrittenToTheEnd = async (page: Page, path: string) => {
   const step = await page.evaluate(() => Math.round(window.innerHeight * 0.6));
   for (let steps = 0; steps < MAX_SCROLL_STEPS && !(await atBottom(page)); steps += 1) {
     await page.mouse.wheel(0, step);
@@ -43,7 +40,7 @@ const expectWrittenToTheEnd = async (page: Page, path: string, { shownAsIs = fal
   }
   expect(await atBottom(page), `the end of ${path} is not reached in ${MAX_SCROLL_STEPS} steps`).toBe(true);
 
-  const settled = (state: string | null) => state === 'done' || (shownAsIs && state === null);
+  const settled = (state: string | null) => state === 'done';
   const notDone = async () => (await readRoots(page)).filter(({ state }) => !settled(state)).map(({ index, state }) => `root ${index}: ${state}`);
   await expect.poll(notDone, { timeout: 20_000 }).toEqual([]);
   const roots = await readRoots(page);
@@ -77,12 +74,16 @@ test('after moving to another page by a link, and back, its marks are written', 
   const problems = await watchProblems(page);
   await page.goto(ROUTES.home);
   await page.waitForLoadState('networkidle');
+  // a reader who stays a moment: the load's fallback (pen-late) is on <html> by the time they follow a link
+  await expect(page.locator('html')).toHaveClass(/pen-late/);
   await page.locator('header nav').getByRole('link', { name: 'Work', exact: true }).click();
   await expect(page).toHaveURL(ROUTES.work);
-  await expectWrittenToTheEnd(page, ROUTES.work, { shownAsIs: true });
+  // the first screen's marks are written, not shown as the server drew them (pen-late stays on <html> after the load)
+  await expect(page.locator('main [data-pen-root]').first()).toHaveAttribute('data-pen-state', /waiting|writing/);
+  await expectWrittenToTheEnd(page, ROUTES.work);
   await page.goBack();
   await expect(page).toHaveURL(ROUTES.home);
-  await expectWrittenToTheEnd(page, ROUTES.home, { shownAsIs: true });
+  await expectWrittenToTheEnd(page, ROUTES.home);
   expect(problems).toEqual([]);
 });
 

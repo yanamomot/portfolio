@@ -11,6 +11,14 @@ import styles from './SiteHeader.module.css';
  *  width as the media queries in SiteHeader.module.css. */
 const ROW_FITS = '(min-width: 54em)';
 
+declare global {
+  /** `focusVisible`, an HTML focus option, is not in TypeScript 5.9's DOM types yet. A browser without it ignores it and
+   *  keeps its own rule for the ring. */
+  interface FocusOptions {
+    focusVisible?: boolean;
+  }
+}
+
 type Current = 'page' | 'true' | undefined;
 
 /** The page itself is "page"; on a page under it (the case under Work) its section is "true". The page's segments, not
@@ -56,6 +64,8 @@ export const SiteHeader: FC = () => {
   const open = openOn === pathname;
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  /** Whether the open menu was opened by a click or a tap (a press of Enter or Space on the button has detail 0). */
+  const openedByPointer = useRef(false);
   const panelId = useId();
   const close = (): void => setOpenOn(null);
 
@@ -65,8 +75,10 @@ export const SiteHeader: FC = () => {
     if (!element) return;
     if (open && !element.open) {
       element.showModal();
-      // the dialog would focus its first link, the byline; the button that closes it is where the thumb already is
-      closeButton.current?.focus();
+      // the dialog would focus its first link, the byline; the button that closes it is where the thumb already is.
+      // A ring only after the keyboard: a scripted focus would otherwise get one after a tap in Safari (it does not
+      // focus a tapped button) and in every browser after a keyboard step earlier on the page.
+      closeButton.current?.focus({ focusVisible: !openedByPointer.current });
     } else if (!open && element.open) {
       element.close();
     }
@@ -109,7 +121,10 @@ export const SiteHeader: FC = () => {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={MENU_LABEL}
-        onClick={() => setOpenOn(pathname)}
+        onClick={(event) => {
+          openedByPointer.current = event.detail > 0;
+          setOpenOn(pathname);
+        }}
       >
         <Icon name="menu" />
       </button>

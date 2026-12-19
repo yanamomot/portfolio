@@ -64,10 +64,19 @@ test('on a phone the menu opens, Esc closes it back to its button, and a page li
   await page.keyboard.press('Enter');
   await expect(panel).toBeVisible();
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel.getByRole('button', { name: CLOSE_LABEL })).toBeFocused();
+  const closeButton = panel.getByRole('button', { name: CLOSE_LABEL });
+  await expect(closeButton).toBeFocused();
+  // opened from the keyboard: the ring shows where the focus went
+  expect(await closeButton.evaluate((button) => button.matches(':focus-visible'))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(menu).toBeFocused();
+
+  // opened by a click or a tap: the focus is on the cross, but no ring (Safari drew one, taking the scripted focus for the keyboard's)
+  await menu.click();
+  await expect(closeButton).toBeFocused();
+  expect(await closeButton.evaluate((button) => button.matches(':focus-visible'))).toBe(false);
+  await page.keyboard.press('Escape');
 
   await menu.click();
   await panel.getByRole('link', { name: 'Work', exact: true }).click();
