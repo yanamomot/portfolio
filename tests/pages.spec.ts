@@ -11,7 +11,8 @@ for (const path of PATHS) {
 
     await expect(page.locator('h1')).toHaveCount(1);
     expect((await page.title()).trim()).not.toBe('');
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
+    // whole sentences: a description joined from pen lines (which end without a full stop) once read "…building One email…"
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^\S.*[.?!]$/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https?:\/\//);
 
     expect(problems).toEqual([]);

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { BRAND, CONTACTS, ROLE, ROUTES, SCHOOL, UNIVERSITY, type Route } from '@/content/common';
-import { CASE_HERO } from '@/content/case';
+import { CASE_HERO, CASE_META } from '@/content/case';
 import { PATHS, SITE_ORIGIN } from './helpers';
 import { CHROMIUM_ONLY } from './tags';
 
@@ -148,3 +148,17 @@ for (const path of PATHS) {
     expect(missing, 'anchors with no element').toEqual([]);
   });
 }
+
+test('the case is an Open Graph article with its dates, the other pages are websites', async ({ page }) => {
+  const og = (property: string) => page.locator(`meta[property="${property}"]`);
+  for (const path of PATHS) {
+    await page.goto(path);
+    if (path !== ROUTES.case) {
+      await expect(og('og:type'), path).toHaveAttribute('content', 'website');
+      continue;
+    }
+    await expect(og('og:type'), path).toHaveAttribute('content', 'article');
+    await expect(og('article:published_time')).toHaveAttribute('content', CASE_META.published);
+    await expect(og('article:modified_time')).toHaveAttribute('content', CASE_META.modified);
+  }
+});

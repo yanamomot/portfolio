@@ -5,7 +5,8 @@ export const CONTACT_LINE = 'Tell me about your team and what you are building';
 
 export const CONTACT_META = {
   title: pageTitle('Contact'),
-  description: `${CONTACT_LINE} ${CLOSING_LINE}`,
+  /* the two pen lines carry no full stop of their own (pen texts end without one), so the print adds them */
+  description: `${CONTACT_LINE}. ${CLOSING_LINE}.`,
 } as const;
 
 export const CONTACT_FACTS = [

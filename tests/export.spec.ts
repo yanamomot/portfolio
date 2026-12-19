@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CASE_META } from '@/content/case';
 import { CONTACTS, NAV, ROUTES } from '@/content/common';
 import { PATHS, SITE_ORIGIN } from './helpers';
 
@@ -28,6 +29,11 @@ test('sitemap.xml lists the five routes on the site origin', () => {
   const listed = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1] ?? ''));
   expect(listed.map((url) => url.origin), 'origins of the <loc>s').toEqual(listed.map(() => SITE_ORIGIN));
   expect(listed.map((url) => url.pathname).sort()).toEqual([...PATHS].sort());
+});
+
+test('sitemap.xml dates only the case, with the day its text last changed', () => {
+  const dated = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((match) => [new URL(match[1] ?? '').pathname, match[2]]);
+  expect(dated).toEqual([[ROUTES.case, CASE_META.modified]]);
 });
 
 test('robots.txt allows crawling and points to the sitemap on the site origin', () => {

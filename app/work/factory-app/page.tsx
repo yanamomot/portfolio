@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 import { Case } from '@/site/Case';
 import { JsonLd } from '@/ui/JsonLd';
 
-export const metadata = pageMetadata({ ...CASE_META, path: ROUTES.case });
+export const metadata = pageMetadata({ ...CASE_META, path: ROUTES.case, article: CASE_META });
 
 export default function CasePage() {
   return (
