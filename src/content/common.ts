@@ -55,7 +55,7 @@ export const LANGUAGE_CODES = SPOKEN.map(({ code }) => code);
 /** Where she lives, with the code the structured data gives it. */
 export const COUNTRY = { name: 'Ukraine', code: 'UA' } as const;
 export const SCHOOL = 'Mate Academy';
-export const UNIVERSITY = 'Dragomanov Ukrainian State University';
+export const UNIVERSITY = 'National Pedagogical Dragomanov University';
 
 /** The permit she will apply for, in the words Home, About, Contact and llms.txt share. */
 export const PERMIT = 'work-based residence permit';

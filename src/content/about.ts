@@ -44,7 +44,7 @@ export const FACTS = [
   ['Stack', STACK.join(', ')],
   ['Languages', LANGUAGES],
   ['Location', `${COUNTRY.name}, the same time zone as Finland`],
-  ['Education', [`Bachelor’s in Management of Socio-Cultural Activities, ${UNIVERSITY}, 2021–2025`, `${SCHOOL}, full-stack web development, 2024`]],
+  ['Education', [`Bachelor’s in Management, ${UNIVERSITY}, 2021–2025`, `${SCHOOL}, full-stack web development, 2024`]],
 ] as const;
 
 export const QUESTIONS_TITLE = 'Questions people ask';
