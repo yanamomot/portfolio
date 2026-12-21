@@ -54,7 +54,7 @@ test('llms.txt links the five pages and the ways to reach her, all absolute on t
   }
   // every other address in the file is a way to reach her
   const others = [...text.matchAll(/https?:\/\/[^\s)]+/g)].map((match) => match[0]).filter((url) => !pages.includes(url));
-  expect(others).toEqual([CONTACTS.linkedin]);
+  expect(others).toEqual([CONTACTS.linkedin, CONTACTS.github]);
 });
 
 for (const path of PATHS) {

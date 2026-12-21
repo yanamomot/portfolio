@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import type { FC } from 'react';
-import { BRAND, CONTACTS, LINKEDIN_LABEL, NAV, PAGES_LABEL, REACH_LABEL, ROLE } from '@/content/common';
+import { BRAND, CONTACTS, GITHUB_LABEL, LINKEDIN_LABEL, NAV, PAGES_LABEL, REACH_LABEL, ROLE } from '@/content/common';
 import { CvLink, EmailLink, QuietLink } from '@/ui/Links';
 import styles from './SiteFooter.module.css';
 
 /** The menu panel laid out across the page's foot: name and post, then two named columns, the four pages and the
- *  three ways to reach her (Email me, Download CV, LinkedIn). */
+ *  four ways to reach her (Email me, Download CV, LinkedIn, GitHub). */
 export const SiteFooter: FC = () => (
   <footer className={styles.root}>
     <p className={styles.byline}>
@@ -33,6 +33,7 @@ export const SiteFooter: FC = () => (
         <EmailLink />
         <CvLink />
         <QuietLink href={CONTACTS.linkedin}>{LINKEDIN_LABEL}</QuietLink>
+        <QuietLink href={CONTACTS.github}>{GITHUB_LABEL}</QuietLink>
       </p>
     </section>
   </footer>

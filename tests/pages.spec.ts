@@ -121,8 +121,8 @@ test('the name in the header leads home', async ({ page }) => {
   await expect(page.locator('h1')).toHaveCount(1);
 });
 
-/** The ways to reach her, in this order and no others: the email with its subject, the CV, LinkedIn. The CV file itself is checked in links.spec.ts. */
-const REACH = [emailHref(), CONTACTS.cv, CONTACTS.linkedin];
+/** The ways to reach her, in this order and no others: the email with its subject, the CV, LinkedIn, GitHub. The CV file itself is checked in links.spec.ts. */
+const REACH = [emailHref(), CONTACTS.cv, CONTACTS.linkedin, CONTACTS.github];
 
 test('the footer offers the ways to reach her and no others', async ({ page }) => {
   await page.goto(ROUTES.home);

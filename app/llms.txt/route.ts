@@ -40,6 +40,7 @@ The factory is not named on this site, and every screen shown uses demo data.
 
 - Email: ${CONTACTS.email}
 - LinkedIn: ${CONTACTS.linkedin}
+- GitHub: ${CONTACTS.github}
 `;
 
 export function GET(): Response {

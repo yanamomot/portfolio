@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useSelectedLayoutSegments } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type FC } from 'react';
-import { BRAND, CLOSE_LABEL, CONTACTS, MAIN_NAV_LABEL, MENU_LABEL, NAV, LINKEDIN_LABEL, ROLE, ROUTES } from '@/content/common';
+import { BRAND, CLOSE_LABEL, CONTACTS, GITHUB_LABEL, MAIN_NAV_LABEL, MENU_LABEL, NAV, LINKEDIN_LABEL, ROLE, ROUTES } from '@/content/common';
 import { CvLink, EmailLink, QuietLink } from '@/ui/Links';
 import styles from './SiteHeader.module.css';
 
@@ -54,7 +54,7 @@ const Byline: FC<{ onClick?: () => void }> = ({ onClick }) => (
  * The byline as the header, sticky. Where the line fits: name and post on the left, the four pages and Download CV on the
  * right. Narrower (tablets, phones): name and post with a menu icon that opens a panel on the page's own paper, a
  * column on the right edge of a tablet and the whole screen of a phone. Under the pages, the ways to reach her: Email me,
- * Download CV, LinkedIn.
+ * Download CV, LinkedIn, GitHub.
  */
 export const SiteHeader: FC = () => {
   const current = useCurrent();
@@ -166,6 +166,7 @@ export const SiteHeader: FC = () => {
               <EmailLink />
               <CvLink />
               <QuietLink href={CONTACTS.linkedin}>{LINKEDIN_LABEL}</QuietLink>
+              <QuietLink href={CONTACTS.github}>{GITHUB_LABEL}</QuietLink>
             </p>
           </div>
         ) : null}

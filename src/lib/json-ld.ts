@@ -26,7 +26,7 @@ const personNode = {
   /* the portrait Home and About both show */
   image: `${siteUrl}${PORTRAIT.base}-${PORTRAIT.width}.webp`,
   email: `mailto:${CONTACTS.email}`,
-  sameAs: [CONTACTS.linkedin],
+  sameAs: [CONTACTS.linkedin, CONTACTS.github],
 };
 
 /* the site every page is part of, in every graph */

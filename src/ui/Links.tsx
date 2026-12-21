@@ -75,7 +75,7 @@ export const TextLink: FC<{ href: string; children: ReactNode }> = ({ href, chil
   </Anchor>
 );
 
-/** A link among navigation (LinkedIn in the menu panel and the footer): print colour, no underline, blue under a pointer. */
+/** A link among navigation (LinkedIn and GitHub in the menu panel and the footer): print colour, no underline, blue under a pointer. */
 export const QuietLink: FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
   <Anchor className={styles.quiet} href={href}>
     {children}

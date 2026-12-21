@@ -86,6 +86,7 @@ export const MENU_LABEL = 'Menu';
 export const CLOSE_LABEL = 'Close menu';
 export const HANDWRITTEN_NOTE_LABEL = 'Handwritten note';
 export const LINKEDIN_LABEL = 'LinkedIn';
+export const GITHUB_LABEL = 'GitHub';
 
 /** The site in a few sentences: llms.txt and the Person in the structured data. */
 export const SUMMARY =
@@ -97,6 +98,7 @@ const CV_FILE = 'Yana_Momot_Frontend_Developer_CV.pdf';
 export const CONTACTS = {
   email: 'yana.momot.dev@gmail.com',
   linkedin: 'https://www.linkedin.com/in/yana-momot',
+  github: 'https://github.com/yanamomot',
   cv: `/${CV_FILE}`,
   /** The name the CV is saved under when downloaded. */
   cvFileName: CV_FILE,

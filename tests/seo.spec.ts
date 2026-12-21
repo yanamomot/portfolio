@@ -123,7 +123,7 @@ for (const [path, types] of Object.entries(NODE_TYPES)) {
       url: `${SITE_ORIGIN}/`,
       image: `${SITE_ORIGIN}/about/portrait-614.webp`,
       email: `mailto:${CONTACTS.email}`,
-      sameAs: [CONTACTS.linkedin],
+      sameAs: [CONTACTS.linkedin, CONTACTS.github],
     });
   });
 }
